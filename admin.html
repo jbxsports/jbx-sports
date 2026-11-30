@@ -2295,7 +2295,16 @@ table.dir-t{font-size:11.5px;}
 .orc-gal-fil{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 16px;}
 .orc-chip.f-real.on{background:#16a34a;border-color:#16a34a;}
 .orc-chip.f-estudo.on{background:#dc2626;border-color:#dc2626;}
-.orc-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;}
+.orc-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;align-items:start;}/* pilha de orçamentos do mesmo evento: cada card de trás mostra só o topo (data, selo e nome) */
+.orc-pilha{display:flex;flex-direction:column;position:relative;}
+.orc-pilha .pl-n{font-size:11px;font-weight:700;color:var(--muted);margin:-2px 0 6px 4px;letter-spacing:.02em;}
+.orc-pilha .pl{position:relative;height:76px;}
+.oc-mini{display:none;font-size:12px;color:var(--muted);margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.oc-mini b.pos{color:#16a34a;} .oc-mini b.neg{color:#dc2626;}
+.orc-pilha .pl:not(.ult) .oc-mini{display:block;}
+.orc-pilha .pl.ult{height:auto;}
+.orc-pilha .pl .orc-card{box-shadow:0 -4px 14px rgba(42,37,32,.10),0 2px 10px rgba(42,37,32,.06);}
+.orc-pilha .pl:not(.ult) .orc-card:hover{transform:translateY(-8px);}
 .orc-card{min-height:270px;border-radius:16px;padding:18px;display:flex;flex-direction:column;cursor:pointer;border:2px solid var(--c);background:var(--bg);box-shadow:0 2px 10px rgba(42,37,32,.06);transition:transform .15s,box-shadow .15s;position:relative;overflow:hidden;}
 .orc-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(42,37,32,.12);}
 .orc-card.real{--c:#16a34a;--bg:#f0fdf4;}
@@ -4335,13 +4344,37 @@ function orcGaleria(){
   [['todos','Todos'],['real','<i style="color:#16a34a;font-style:normal;">●</i> Reais'],['estudo','<i style="color:#dc2626;font-style:normal;">●</i> Em estudo'],['modelo','⭐ Modelos']].forEach(function(x){
     h+='<button class="orc-chip'+(orcGalFiltro===x[0]?' on':'')+' f-'+x[0]+'" onclick="orcGalFiltro=\''+x[0]+'\';orcGaleria()">'+x[1]+' ('+n[x[0]]+')</button>'; });
   h+='</div><div class="orc-gal">';
+  /* orçamentos do mesmo evento do Calendário viram uma pilha (um card atrás do outro, como cartas):
+     na frente fica o Real mais recente; atrás, as versões em estudo — de cada uma aparece o topo */
+  const pilhas=[], porEv={};
   lista.forEach(function(o){
+    const k=!o.modelo&&o.calendario_id?'c:'+o.calendario_id:'o:'+o.id;
+    if(!porEv[k]){ porEv[k]=[]; pilhas.push(porEv[k]); }
+    porEv[k].push(o);
+  });
+  const quando=function(o){ return String(o.atualizado_em||o.criado_em||''); };
+  pilhas.forEach(function(p){
+    if(p.length===1){ h+=orcCardHtml(p[0]); return; }
+    p.sort(function(a,b){ const ra=a.status==='real'?1:0, rb=b.status==='real'?1:0; return ra-rb||quando(a).localeCompare(quando(b)); });
+    h+='<div class="orc-pilha"><div class="pl-n">🃏 '+p.length+' orçamentos deste evento</div>';
+    p.forEach(function(o,i){ h+='<div class="pl'+(i===p.length-1?' ult':'')+'" style="z-index:'+(i+1)+'">'+orcCardHtml(o)+'</div>'; });
+    h+='</div>';
+  });
+  h+='<div class="orc-card novo" onclick="orcNovoAbrir()"><span>＋</span><b>Novo orçamento</b></div></div>';
+  corpo.innerHTML=h;
+}
+function orcCardHtml(o){
+    let h='';
     const cls=o.modelo?'modelo':(o.status==='real'?'real':'estudo');
     const pc=o.total?Math.round((Number(o.pago)||0)/Number(o.total)*100):0;
     const id=orcEsc(o.id);
     h+='<div class="orc-card '+cls+'" onclick="orcAbrir(\''+id+'\')" title="Abrir orçamento">'
       +'<div class="oc-top"><span class="oc-data">'+(o.modelo?'⭐ Modelo':(o.evento_data?orcDataBR(o.evento_data):'Sem data'))+'</span>'
       +'<span class="oc-tag">'+(o.modelo?'Base':(o.status==='real'?'Real':'Em estudo'))+'</span></div>'
+      +(function(){ /* resumo de uma linha: só aparece quando o card está atrás, numa pilha */
+        const R=orcResultado(o,Number(o.total)||0);
+        return '<div class="oc-mini">'+(o.atletas?Number(o.atletas).toLocaleString('pt-BR')+' atletas · ':'')
+          +(R.tem?'resultado <b class="'+(R.resultado<0?'neg':'pos')+'">'+orcR0(R.resultado)+'</b>':'custo '+orcR0(o.total))+'</div>'; })()
       +'<div class="oc-nome">'+orcEsc(o.nome)+'</div>'
       +(o.modelo?'':'<div class="oc-tipo">'+(o.tipo_contrato==='interno'?'🏃 Evento interno':'🤝 Preço global')+'</div>')
       +'<div class="oc-sub">'+(o.proposta_id?'📝 '+orcEsc(o.protocolo||'Proposta')+(o.empresa?' · '+orcEsc(o.empresa):''):(o.atletas?Number(o.atletas).toLocaleString('pt-BR')+' atletas':''))+'</div>'
@@ -4367,9 +4400,7 @@ function orcGaleria(){
         +'<button class="g'+(o.status==='real'?' on':'')+'" title="Verde — orçamento real / aprovado" onclick="orcCor(\''+id+'\',\'real\')"></button>'
         +'<button class="r'+(o.status!=='real'?' on':'')+'" title="Vermelho — versão em estudo / não aprovada" onclick="orcCor(\''+id+'\',\'estudo\')"></button></div>')
       +'</div></div>';
-  });
-  h+='<div class="orc-card novo" onclick="orcNovoAbrir()"><span>＋</span><b>Novo orçamento</b></div></div>';
-  corpo.innerHTML=h;
+    return h;
 }
 async function orcCor(id,st){
   const o=orcLista.find(function(x){return x.id===id;}); if(!o||o.status===st)return;
