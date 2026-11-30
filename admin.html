@@ -4241,8 +4241,11 @@ function orcTotalItem(i){ if(i.v_unit==null||i.v_unit==='')return 0; if(i.qtde==
 /* contrato + extras: receita = contrato + extras + imposto dos extras; resultado = receita − custo − imposto dos extras */
 /* evento interno vinculado ao Calendário: os números vêm da Diretoria (mesma fonte, os dois lugares mostram igual)
    inscritos e ticket = META · patrocínio = REAL (funil + histórico) · FOTOP = projetado */
-function orcDirVals(o){
-  if(!orcLigado(o)||!dirCarregadoEm||typeof dirCalc!=='function') return null;
+function orcDirVals(o,soLeitura){
+  /* soLeitura: orçamento vermelho (estudo) também LÊ da Diretoria (fotos e cashback, para o resultado final ficar certo),
+     mas continua sem gravar nada no Calendário/Diretoria — isso só o verde (orcLigado) faz */
+  const pode=soLeitura?!!(o&&!o.modelo&&o.calendario_id):orcLigado(o);
+  if(!pode||!dirCarregadoEm||typeof dirCalc!=='function') return null;
   const ev=(dirCal||[]).filter(function(e){return String(e.id)===String(o.calendario_id);})[0]; if(!ev) return null;
   const c=dirCalc(ev);
   return {inscritos:Number(c.metaQ)||0, ticket:Number(c.metaT)||0, pat:Number(c.projPat)||0, patFunil:!!c.patFunil, aliqPat:Number(c.aliqPct)||0, nfPat:Math.round((Number(c.metaPat)||0)*(Number(c.aliqPct)||0))/100, foto:Number(c.fotoRec)||0, cash:Number(c.cashRec)||0};
@@ -4259,7 +4262,7 @@ function orcResultado(o,custo){
       resultado:rec-custo-nf, margem:rec?(rec-custo-nf)/rec*100:null};
   }
   /* preço global: contrato + extras + FOTOP e cashback lançados na Diretoria (orçamento verde vinculado) */
-  const dv=orcDirVals(o), foto=dv?dv.foto:0, cash=dv?dv.cash:0;
+  const dv=orcDirVals(o,true), foto=dv?dv.foto:0, cash=dv?dv.cash:0;
   const ct=Number(o.valor_contrato)||0, ex=Number(o.extras_valor)||0, im=Number(o.extras_imposto)||0;
   const tem=ct!==0||ex!==0, base=ct+ex+foto+cash;
   /* imposto da NF do contrato: % sobre o valor do contrato, sai do resultado */
@@ -4497,7 +4500,7 @@ function orcRender(){
   /* contrato x custo (eventos de terceiros) */
   if(!c.modelo){
     const interno=c.tipo_contrato==='interno';
-    const nIn=interno?3:(orcDirVals(c)?5:4);
+    const nIn=interno?3:(orcDirVals(c,true)?5:4);
     h+='<div class="orc-res" id="orc-res" style="--n:'+nIn+'">'
       +'<div class="orc-tipo-sel"><label>Modelo do contrato</label>'
       +'<button class="'+(interno?'':'on')+'" onclick="orcTipo(\'global\')">🤝 Preço global<small>evento para cliente</small></button>'
@@ -4515,7 +4518,7 @@ function orcRender(){
          +'<div class="orc-res-in"><label title="% de imposto sobre o valor do contrato">Imposto NF (%)</label><input value="'+(c.nf_aliquota==null||c.nf_aliquota===''?'':Number(c.nf_aliquota).toLocaleString('pt-BR',{maximumFractionDigits:2})+'%')+'" placeholder="0%" onchange="orcCabPct(\'nf_aliquota\',this)"><div class="orc-res-dica" id="orc-nf-v"></div></div>'
          +'<div class="orc-res-in"><label>Extras</label><input value="'+orcNumFmt(c.extras_valor,2)+'" placeholder="R$ 0,00" onchange="orcCabNum(\'extras_valor\',this)"></div>'
          +'<div class="orc-res-in"><label>Imposto dos extras</label><input value="'+orcNumFmt(c.extras_imposto,2)+'" placeholder="R$ 0,00" onchange="orcCabNum(\'extras_imposto\',this)"></div>'
-         +(orcDirVals(c)?'<div class="orc-res-in orc-res-ro"><label>Da Diretoria</label><div><span>Fotos (FOTOP)</span><b>'+orcR(orcDirVals(c).foto)+'</b></div><div><span>Cashback</span><b>'+orcR(orcDirVals(c).cash)+'</b></div></div>':''))
+         +(orcDirVals(c,true)?'<div class="orc-res-in orc-res-ro"><label>Da Diretoria</label><div><span>Fotos (FOTOP)</span><b>'+orcR(orcDirVals(c,true).foto)+'</b></div><div><span>Cashback</span><b>'+orcR(orcDirVals(c,true).cash)+'</b></div></div>':''))
       +'<div class="orc-res-out" id="orc-res-out"></div></div>';
   }
   /* KPIs */
