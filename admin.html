@@ -4938,6 +4938,7 @@ function orcNovoAbrir(){
   b+='<option value="">Em branco (sem itens)</option>';
   base.innerHTML=b;
   ['on-nome','on-atl','on-data'].forEach(function(id){document.getElementById(id).value='';});
+  document.getElementById('on-pag').checked=true;
   document.getElementById('on-msg').textContent='';
   document.getElementById('orc-ov').classList.add('aberto');
 }
@@ -4952,7 +4953,8 @@ async function orcNovoCriar(){
   const msg=document.getElementById('on-msg');
   const d={nome:document.getElementById('on-nome').value.trim(),calendario_id:document.getElementById('on-ev').value,
     evento_data:document.getElementById('on-data').value,atletas:document.getElementById('on-atl').value,
-    copiar_de:document.getElementById('on-base').value,manter_fornecedor:document.getElementById('on-forn').checked};
+    copiar_de:document.getElementById('on-base').value,manter_fornecedor:document.getElementById('on-forn').checked,
+    copiar_pagamentos:document.getElementById('on-pag').checked};
   if(d.nome.length<2){ msg.style.color='#e74c3c'; msg.textContent='Informe o nome do orçamento.'; return; }
   msg.style.color='var(--muted)'; msg.textContent='Criando…';
   try{ const r=await rpc('orc_criar',{p_dados:d});
@@ -21583,7 +21585,8 @@ document.addEventListener('DOMContentLoaded',function(){
           </div>
           <div class="form-g"><label>Começar com os itens de</label><select id="on-base"></select></div>
           <label class="ck"><input type="checkbox" id="on-forn" checked> Manter os fornecedores da base</label>
-          <div style="font-size:12px;color:var(--muted);margin-bottom:14px;">Os itens são copiados; mudar este orçamento não altera a base. Nenhum item vem marcado como pago.</div>
+          <label class="ck"><input type="checkbox" id="on-pag" checked> Trazer os pagamentos já feitos da base (pagos e parciais, com data e valor)</label>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:14px;">Os itens são copiados; mudar este orçamento não altera a base. Desmarque a opção acima para começar com nada pago.</div>
           <div style="display:flex;gap:10px;">
             <button class="mkt-btn primary" onclick="orcNovoCriar()">Criar orçamento</button>
             <button class="mkt-btn" onclick="orcNovoFechar()">Cancelar</button>
