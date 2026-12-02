@@ -11184,7 +11184,6 @@ function calBuildLista(){
       +'onclick="calIdVisualToggle(this,\''+eKey+'\')" '
       +'title="ID. Visual">'+(idvVal?'✓':'')+'</button>';
     return '<tr'+trStyle+'><td>'+datafmt+'</td><td class="cal-col-evt">'+e.evento+'</td><td>'+e.cidade+'</td>'
-      +'<td class="col-conf">'+confTxt+'</td>'
       +'<td class="col-lanc">'+lancBtn+'</td>'
       +'<td class="col-status">'+alvSel+'</td>'
       +'<td>'+pub+'</td>'
@@ -11193,7 +11192,7 @@ function calBuildLista(){
       +'<td class="col-status">'+perSel+'</td>'
       +'</tr>';
   }).join('');
-  return '<div class="cal-tab-wrap"><table class="cal-lista"><thead><tr><th>Data</th><th>Evento</th><th>Cidade</th><th class="col-conf">Confiança</th><th class="col-lanc">Lançamento</th><th class="col-status">Alvará</th><th>Público</th><th>Largada</th><th class=\"col-check\">ID. Visual</th><th class=\"col-status\">Percurso/Arena</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+  return '<div class="cal-tab-wrap"><table class="cal-lista"><thead><tr><th>Data</th><th>Evento</th><th>Cidade</th><th class="col-lanc">Lançamento</th><th class="col-status">Alvará</th><th>Público</th><th>Largada</th><th class=\"col-check\">ID. Visual</th><th class=\"col-status\">Percurso/Arena</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
 }
 
 // ── Lista 100% editável (modo Supabase) ──
@@ -11241,7 +11240,6 @@ function calBuildListaDB(){
       +'<td style="min-width:118px;">'+dataInp+'</td>'
       +'<td class="cal-col-evt">'+evInp+'</td>'
       +'<td>'+cidInp+'</td>'
-      +'<td class="col-conf">'+confInp+'</td>'
       +'<td class="col-lanc">'+lancBtn+'</td>'
       +'<td class="col-status">'+alvSel+'</td>'
       +'<td>'+pubInp+'</td>'
@@ -11256,7 +11254,7 @@ function calBuildListaDB(){
   }).join('');
   return '<div style="display:flex;justify-content:flex-end;margin-bottom:10px;">'
     +'<button onclick="calAdicionarEvento()" style="font-family:\'Ubuntu\',sans-serif;font-size:12px;font-weight:700;color:var(--orange);background:rgba(255,117,31,.1);border:1px dashed var(--orange);border-radius:6px;padding:7px 16px;cursor:pointer;">+ Adicionar evento</button></div>'
-    +'<div class="cal-tab-wrap"><table class="cal-lista"><thead><tr><th>Data</th><th>Evento</th><th>Cidade</th><th class="col-conf">Confiança</th><th class="col-lanc">Lançamento</th><th class="col-status">Alvará</th><th>Público</th><th>Largada</th><th class="col-check">ID. Visual</th><th class="col-status">Percurso/Arena</th><th>Meta Patrocínio</th><th>Captado</th><th class="col-check">Realizado</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+    +'<div class="cal-tab-wrap"><table class="cal-lista"><thead><tr><th>Data</th><th>Evento</th><th>Cidade</th><th class="col-lanc">Lançamento</th><th class="col-status">Alvará</th><th>Público</th><th>Largada</th><th class="col-check">ID. Visual</th><th class="col-status">Percurso/Arena</th><th>Meta Patrocínio</th><th>Captado</th><th class="col-check">Realizado</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>';
 }
 function _filtrarOrdenado(){ return [...calFiltrarEventos()].sort((a,b)=>a.inicio.localeCompare(b.inicio)); }
 
