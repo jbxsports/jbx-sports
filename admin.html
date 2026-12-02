@@ -2317,7 +2317,10 @@ table.dir-t{--df:clamp(11.5px,.71vw,15px);font-size:var(--df);}
 .orc-pilha .pl{position:relative;height:76px;}
 .oc-mini{display:none;font-size:12px;color:var(--muted);margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .oc-mini b.pos{color:#16a34a;} .oc-mini b.neg{color:#dc2626;}
-.orc-pilha .pl:not(.ult) .oc-mini{display:block;}
+.orc-pilha .pl:not(.ult) .oc-mini{display:block;padding-right:52px;}
+/* nos cards de trás, as bolinhas de cor sobem para a faixa visível (senão ficam escondidas pelo card da frente) */
+.orc-pilha .pl:not(.ult) .oc-cor{top:46px;bottom:auto;right:12px;z-index:2;}
+.orc-pilha .pl:not(.ult) .oc-cor button{width:18px;height:18px;}
 .orc-pilha .pl.ult{height:auto;}
 .orc-pilha .pl .orc-card{box-shadow:0 -4px 14px rgba(42,37,32,.10),0 2px 10px rgba(42,37,32,.06);}
 .orc-pilha .pl:not(.ult) .orc-card:hover{transform:translateY(-8px);}
