@@ -444,8 +444,9 @@ body{font-family:'Ubuntu',sans-serif;background:var(--bg);color:var(--text);min-
 .cc-al-nome{font-size:15px;font-weight:700;margin:8px 0 6px;}
 .cc-al ul{list-style:none;padding:0;margin:0;font-size:12.5px;line-height:1.6;}.cc-al li span{color:var(--muted);}
 .cc-q-total{color:#D23A3A;}.cc-q-risco{color:#C27012;}
+.cc-tlwrap{max-width:960px;margin:0 auto;}
 .cc-tl{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
-.cc-row{display:grid;grid-template-columns:72px 1fr 1fr;border-top:1px solid var(--border);}
+.cc-row{display:grid;grid-template-columns:64px 1fr 1fr;border-top:1px solid var(--border);}
 .cc-row>div{padding:8px 12px;}
 .cc-head{background:#f5f3f0;border-top:none;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);position:sticky;top:0;z-index:2;}
 .cc-head>div{display:flex;align-items:center;gap:6px;}
@@ -12004,7 +12005,7 @@ function ccRender(){
   }
 
   // linha do tempo
-  h+='<div class="cc-sec cc-sec-flex"><span>Linha do tempo</span><label class="cc-chk"><input type="checkbox" '+(_ccSoRisco?'checked':'')+' onchange="ccToggleRisco(this.checked)"> só datas com risco</label></div>';
+  h+='<div class="cc-tlwrap"><div class="cc-sec cc-sec-flex"><span>Linha do tempo</span><label class="cc-chk"><input type="checkbox" '+(_ccSoRisco?'checked':'')+' onchange="ccToggleRisco(this.checked)"> só datas com risco</label></div>';
   if(!lista.length){
     h+='<div class="empty-state">'+(_ccSoRisco?'Nenhuma data com risco neste período. 🎉':'Nada neste período.')+(String(_calYear)==='2026'?' O calendário do Vai Correndo é de 2027 — <a href="#" onclick="calSetYear(2027);return false;">ver 2027</a>.':'')+'</div>';
   }else{
@@ -12019,6 +12020,7 @@ function ccRender(){
     });
     h+='</div>';
   }
+  h+='</div>';
   if(semData.length){
     h+='<div class="cc-sec">Vai Correndo · data a confirmar</div><div class="cc-semdata">'+semData.map(function(x){return ccCardExt(x,minVisto);}).join('')+'</div>';
   }
