@@ -426,6 +426,51 @@ body{font-family:'Ubuntu',sans-serif;background:var(--bg);color:var(--text);min-
     border-radius:20px;padding:7px 16px;cursor:pointer;transition:all .15s;
   }
   .cal-view-btn:hover{border-color:var(--orange);color:var(--orange);}
+.cc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:18px;}
+.cc-src{font-size:13px;font-weight:700;line-height:1.5;}.cc-src a{color:var(--text);}.cc-src span{font-size:11px;font-weight:400;color:var(--muted);}
+.cc-kpis{display:flex;gap:10px;flex-wrap:wrap;}
+.cc-kpi{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 14px;min-width:170px;}
+.cc-kpi b{font-size:26px;line-height:1;}.cc-kpi span{font-size:12px;font-weight:700;line-height:1.25;}.cc-kpi small{font-weight:400;color:var(--muted);font-size:10.5px;}
+.cc-k-total{border-left:4px solid #D23A3A;}.cc-k-total b{color:#D23A3A;}
+.cc-k-risco{border-left:4px solid #E8930C;}.cc-k-risco b{color:#C27012;}
+.cc-k-ok{border-left:4px solid #1D8A55;}.cc-k-ok b{color:#1D8A55;}
+.cc-sec{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:22px 0 10px;}
+.cc-sec-flex{display:flex;justify-content:space-between;align-items:center;gap:10px;}
+.cc-chk{text-transform:none;letter-spacing:0;font-weight:600;font-size:12px;color:var(--text);display:inline-flex;align-items:center;gap:6px;cursor:pointer;}
+.cc-alertas{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;}
+.cc-al{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;border-top:4px solid #E8930C;}
+.cc-al.cc-total{border-top-color:#D23A3A;background:#fff7f7;}
+.cc-al-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;}.cc-al-dt{font-size:12px;color:var(--muted);font-weight:700;}
+.cc-al-nome{font-size:15px;font-weight:700;margin:8px 0 6px;}
+.cc-al ul{list-style:none;padding:0;margin:0;font-size:12.5px;line-height:1.6;}.cc-al li span{color:var(--muted);}
+.cc-q-total{color:#D23A3A;}.cc-q-risco{color:#C27012;}
+.cc-tl{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+.cc-row{display:grid;grid-template-columns:72px 1fr 1fr;border-top:1px solid var(--border);}
+.cc-row>div{padding:8px 12px;}
+.cc-head{background:#f5f3f0;border-top:none;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);position:sticky;top:0;z-index:2;}
+.cc-head>div{display:flex;align-items:center;gap:6px;}
+.cc-mes{padding:10px 12px 6px;font-size:13px;font-weight:700;color:var(--orange);border-top:1px solid var(--border);background:#fffaf6;}
+.cc-row-risco{background:#fff8ec;}.cc-row-total{background:#fdeeee;}
+.cc-row-risco .cc-date{box-shadow:inset 4px 0 #E8930C;}.cc-row-total .cc-date{box-shadow:inset 4px 0 #D23A3A;}
+.cc-date{display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.cc-date b{font-size:20px;line-height:1;}.cc-date span{font-size:11px;color:var(--muted);text-transform:uppercase;}
+.cc-col{display:flex;flex-direction:column;gap:6px;}.cc-col-n{border-left:1px dashed var(--border);border-right:1px dashed var(--border);}
+.cc-vazio{color:#c8c4be;font-size:13px;align-self:flex-start;}
+.cc-card{display:flex;gap:8px;align-items:flex-start;background:#fff;border:1px solid var(--border);border-radius:8px;padding:7px 10px;}
+.cc-nosso{border-left:3px solid var(--orange);}.cc-ext{border-left:3px solid #3B6FB6;}
+.cc-card.cc-total{border-color:#e6a3a3;border-left-color:#D23A3A;}.cc-card.cc-risco{border-color:#f0cf98;border-left-color:#E8930C;}
+.cc-card.cc-mudo{opacity:.65;border-left-color:#c8c4be;}
+.cc-dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none;margin-top:4px;}
+.cc-c-main{min-width:0;}.cc-c-nome{font-size:13.5px;font-weight:700;}.cc-c-nome a{color:inherit;text-decoration:none;}.cc-c-nome a:hover{text-decoration:underline;}
+.cc-c-sub{font-size:11.5px;color:var(--muted);}
+.cc-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px;}
+.cc-badge{display:inline-block;font-size:10.5px;font-weight:700;border-radius:20px;padding:2px 8px;white-space:nowrap;}
+.cc-b-total{background:#D23A3A;color:#fff;}.cc-b-risco{background:#FBE3BC;color:#8a4f05;}
+.cc-b-ok{background:#E3F4EA;color:#1D8A55;}.cc-b-mudo{background:#f0ede8;color:var(--muted);}
+.cc-b-jbx{background:#FFE6D5;color:#b84a07;}.cc-b-novo{background:#3B6FB6;color:#fff;}
+.cc-semdata{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;}
+.cc-nota{margin-top:16px;font-size:11.5px;color:var(--muted);}
+@media(max-width:700px){.cc-row{grid-template-columns:52px 1fr;}.cc-col-x{grid-column:2;border-top:1px dashed var(--border);}.cc-col-n{border-right:none;}.cc-head>div:nth-child(3){display:none;}.cc-col:has(>.cc-vazio:only-child){display:none;}.cc-kpi{min-width:0;flex:1 1 140px;}}
   .cal-view-btn.cal-view-active{background:var(--orange);color:#fff;border-color:var(--orange);}
 
   table.cal-table{width:100%;border-collapse:collapse;table-layout:fixed;}
@@ -3520,7 +3565,7 @@ const RPC_PROTEGIDAS=['orc_status','orc_de_proposta','orc_itens_ordenar','orc_li
   'admin_proposta_versoes','admin_proposta_versao_criar','admin_proposta_versao_envio',
   'admin_proposta_versao_rotulo','admin_proposta_versoes_rotulos',
   'dir_dados','dir_evento_salvar','dir_config_salvar','insc_planos_listar','insc_plano_salvar','insc_plano_excluir',
-  'cupons_uso_listar','cupons_uso_salvar',
+  'cupons_uso_listar','cupons_uso_salvar','admin_corridas_ext_listar',
   'pat_prosp_listar','pat_prosp_salvar','pat_prosp_zerar'];
 async function rpc(fn,params={}){
   if(RPC_PROTEGIDAS.indexOf(fn)!==-1) params=Object.assign({},params,{p_token:admToken});
@@ -11770,7 +11815,7 @@ function calUpdateStats(){
 
 function calSetView(view){
   document.querySelectorAll('.cal-view-btn[data-view]').forEach(b=>b.classList.toggle('cal-view-active', b.dataset.view===view));
-  ['lista','resumido','prazos','tarefas','checklist','planos','completo'].forEach(v=>{
+  ['lista','resumido','prazos','tarefas','checklist','planos','concorrencia','completo'].forEach(v=>{
     document.getElementById('cal-pane-'+v).style.display = v===view ? '' : 'none';
   });
   document.getElementById('cal-btn-exportar').style.display = view==='lista' ? '' : 'none';
@@ -11786,7 +11831,194 @@ function calSetView(view){
   if(view==='tarefas'){ calTarefasInit(); }
   if(view==='checklist'){ calChecklistInit(); }
   if(view==='planos'){ cpInit(); }
+  if(view==='concorrencia'){ ccInit(); }
   calUpdateStats(); // atualiza stats em qualquer view
+}
+
+/* ══ CONCORRÊNCIA (Vai Correndo) ══
+   Nossos eventos lado a lado com as provas publicadas no calendário do Vai Correndo,
+   em ordem de data, com dois níveis de conflito — só para as NOSSAS CORRIDAS
+   (beach tennis, especiais e feriados não entram na checagem):
+     • Risco total → prova do Vai Correndo no MESMO dia;
+     • Risco       → prova do Vai Correndo no dia ANTERIOR ou POSTERIOR.
+   Provas do Vai Correndo que são nossas (mesma data + nome parecido) aparecem
+   do nosso lado com o selo "no Vai Correndo" e não contam como concorrente.
+   Banco: corridas_externas (+ corridas_externas_sync), lido por admin_corridas_ext_listar;
+   uma tarefa agendada diária lê o site e grava via corridas_ext_sync(). */
+let _ccDados=null, _ccSync=null, _ccSoRisco=false;
+const CC_URL='https://www.vaicorrendo.com/calendario-de-corridas-2027/';
+const CC_STOP=new Set(['run','corrida','corridas','etapa','de','da','do','das','dos','e','a','o','em','pela','pelo','para','ribeirao','preto','rp','edicao','sp','the','of']);
+const CC_WD=['dom','seg','ter','qua','qui','sex','sáb'];
+const CC_MES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+
+function ccEsc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function ccTokens(s){
+  return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().split(' ')
+    .filter(function(t){return t && t.length>=3 && !CC_STOP.has(t) && !/^\d+[aoº]?$/.test(t);});
+}
+function ccDia(iso){return Math.round(Date.UTC(+iso.slice(0,4),+iso.slice(5,7)-1,+iso.slice(8,10))/864e5);}
+function ccIso(d){const x=new Date(d*864e5);return x.toISOString().slice(0,10);}
+// distância em dias entre dois intervalos (0 = se encostam/sobrepõem no mesmo dia)
+function ccGap(a1,a2,b1,b2){ if(b1>a2) return b1-a2; if(a1>b2) return a1-b2; return 0; }
+function ccNivel(g){return g===0?'total':(g===1?'risco':'');}
+function ccQuando(g,ext,nosso){ if(g===0) return 'mesmo dia'; return ext<nosso?'dia anterior':'dia seguinte'; }
+
+async function ccInit(){
+  const pane=document.getElementById('cal-pane-concorrencia');
+  if(!_ccDados) pane.innerHTML='<div class="empty-state">Carregando calendário do Vai Correndo…</div>';
+  try{
+    const r=await rpc('admin_corridas_ext_listar');
+    _ccDados=(r&&r.itens)||[];
+    _ccSync=((r&&r.sync)||[]).find(function(s){return s.fonte==='vaicorrendo';})||null;
+  }catch(e){
+    console.error(e);
+    pane.innerHTML='<div class="empty-state">Erro ao carregar as provas do Vai Correndo.</div>';
+    return;
+  }
+  ccRender();
+}
+function ccToggleRisco(v){_ccSoRisco=!!v; ccRender();}
+
+function ccMontar(){
+  // nossos eventos (sem feriados)
+  const nossos=(_calDados||[]).filter(function(e){return e&&e.inicio&&e.tipo!=='feriado';}).map(function(e){
+    const a=ccDia(String(e.inicio).slice(0,10)), b=ccDia(String(e.fim||e.inicio).slice(0,10));
+    return {ev:e, a:a, b:Math.max(a,b), corrida:e.tipo==='corrida', tok:ccTokens(e.evento), conf:[], nivel:'', noVC:null};
+  });
+  const ext=(_ccDados||[]).map(function(x){
+    const a=x.inicio?ccDia(String(x.inicio).slice(0,10)):null;
+    const b=x.fim?ccDia(String(x.fim).slice(0,10)):a;
+    return {x:x, a:a, b:(a==null?null:Math.max(a,b)), tok:ccTokens(x.nome), nosso:null, jbx:/\bjbx\b/i.test(x.nome||''), conf:[], nivel:''};
+  });
+  // 1) provas do Vai Correndo que são nossas: mesma data + alguma palavra do nome em comum
+  ext.forEach(function(x){
+    if(x.a==null) return;
+    const m=nossos.find(function(n){return ccGap(n.a,n.b,x.a,x.b)===0 && n.tok.some(function(t){return x.tok.indexOf(t)!==-1;});});
+    if(m){ x.nosso=m; m.noVC=x; }
+  });
+  // 2) conflitos: só nossas corridas × provas que não são nossas
+  nossos.forEach(function(n){
+    if(!n.corrida) return;
+    ext.forEach(function(x){
+      if(x.a==null || x.nosso || x.jbx) return;
+      const g=ccGap(n.a,n.b,x.a,x.b);
+      if(g>1) return;
+      const nv=ccNivel(g);
+      n.conf.push({x:x,g:g,nivel:nv});
+      x.conf.push({n:n,g:g,nivel:nv});
+    });
+    n.conf.sort(function(p,q){return p.g-q.g||p.x.a-q.x.a;});
+    n.nivel=n.conf.some(function(c){return c.g===0;})?'total':(n.conf.length?'risco':'');
+  });
+  ext.forEach(function(x){ x.nivel=x.conf.some(function(c){return c.g===0;})?'total':(x.conf.length?'risco':''); });
+  return {nossos:nossos, ext:ext};
+}
+
+function ccNoAno(d){
+  if(_calYear==='hist') return false;
+  if(!_calYear) return true;
+  return ccIso(d).slice(0,4)===String(_calYear);
+}
+
+function ccCardNosso(n){
+  const e=n.ev, cls=n.corrida?(n.nivel?('cc-'+n.nivel):''):'cc-mudo';
+  const per=n.b>n.a?(' → '+fmtDS(ccIso(n.b)).slice(0,5)):'';
+  let tags='';
+  if(n.nivel==='total') tags+='<span class="cc-badge cc-b-total">⛔ Risco total</span>';
+  else if(n.nivel==='risco') tags+='<span class="cc-badge cc-b-risco">⚠ Risco</span>';
+  if(!n.corrida) tags+='<span class="cc-badge cc-b-mudo">'+(e.tipo==='beach'?'Beach Tennis · sem checagem':'Sem checagem')+'</span>';
+  if(n.noVC) tags+='<span class="cc-badge cc-b-ok" title="Esta prova aparece no calendário do Vai Correndo como “'+ccEsc(n.noVC.x.nome)+'”">✓ no Vai Correndo</span>';
+  else if(n.corrida) tags+='<span class="cc-badge cc-b-mudo" title="Não encontrada no calendário do Vai Correndo">fora do Vai Correndo</span>';
+  return '<div class="cc-card cc-nosso '+cls+'"><i class="cc-dot" style="background:'+(CAL_DOTCOLOR[e.tipo]||'#8A8A82')+'"></i><div class="cc-c-main">'
+    +'<div class="cc-c-nome">'+ccEsc(e.evento||'Evento')+per+'</div>'
+    +'<div class="cc-c-sub">'+ccEsc(e.cidade||'')+(e.publico?' · '+fmt(e.publico)+' atletas':'')+'</div>'
+    +(tags?'<div class="cc-tags">'+tags+'</div>':'')+'</div></div>';
+}
+function ccCardExt(x,minVisto){
+  const r=x.x, cls=x.nivel?('cc-'+x.nivel):'';
+  let tags='';
+  if(x.nivel==='total') tags+='<span class="cc-badge cc-b-total">⛔ mesmo dia que '+ccEsc(x.conf.filter(function(c){return c.g===0;})[0].n.ev.evento)+'</span>';
+  else if(x.nivel==='risco') tags+='<span class="cc-badge cc-b-risco">⚠ '+ccQuando(x.conf[0].g,x.a,x.conf[0].n.a)+' de '+ccEsc(x.conf[0].n.ev.evento)+'</span>';
+  if(x.jbx) tags+='<span class="cc-badge cc-b-jbx" title="Leva o nome JBX mas não está no nosso Calendário nesta data">JBX · não está no nosso calendário</span>';
+  const pv=r.primeiro_visto?Date.parse(r.primeiro_visto):0;
+  if(pv && minVisto && pv-minVisto>36e5 && Date.now()-pv<7*864e5) tags+='<span class="cc-badge cc-b-novo">Novo</span>';
+  const per=(x.b!=null&&x.b>x.a)?(' → '+fmtDS(ccIso(x.b)).slice(0,5)):'';
+  return '<div class="cc-card cc-ext '+cls+'"><div class="cc-c-main">'
+    +'<div class="cc-c-nome">'+(r.link?'<a href="'+ccEsc(r.link)+'" target="_blank" rel="noopener">'+ccEsc(r.nome)+' ↗</a>':ccEsc(r.nome))+per+'</div>'
+    +'<div class="cc-c-sub">'+ccEsc(r.cidade||'')+'</div>'
+    +(tags?'<div class="cc-tags">'+tags+'</div>':'')+'</div></div>';
+}
+
+function ccRender(){
+  const pane=document.getElementById('cal-pane-concorrencia');
+  if(!pane) return;
+  if(_calYear==='hist'){ pane.innerHTML='<div class="empty-state">A concorrência só vale para eventos futuros — escolha 2026, 2027 ou Todos.</div>'; return; }
+  const M=ccMontar();
+  const minVisto=(_ccDados||[]).reduce(function(m,r){const t=Date.parse(r.primeiro_visto||'');return t&&(!m||t<m)?t:m;},0);
+  const nossos=M.nossos.filter(function(n){return ccNoAno(n.a);});
+  const ext=M.ext.filter(function(x){return x.a!=null && !x.nosso && ccNoAno(x.a);});
+  const semData=M.ext.filter(function(x){return x.a==null;});
+  const nTotal=nossos.filter(function(n){return n.nivel==='total';}).length;
+  const nRisco=nossos.filter(function(n){return n.nivel==='risco';}).length;
+  const nOk=nossos.filter(function(n){return n.corrida && !n.nivel;}).length;
+
+  // agrupar por dia
+  const dias={};
+  function slot(d){return dias[d]||(dias[d]={d:d,n:[],x:[]});}
+  nossos.forEach(function(n){slot(n.a).n.push(n);});
+  ext.forEach(function(x){slot(x.a).x.push(x);});
+  let lista=Object.keys(dias).map(Number).sort(function(a,b){return a-b;}).map(function(d){return dias[d];});
+  lista.forEach(function(s){
+    const nv=s.n.concat(s.x).map(function(o){return o.nivel;});
+    s.nivel=nv.indexOf('total')!==-1?'total':(nv.indexOf('risco')!==-1?'risco':'');
+  });
+  if(_ccSoRisco) lista=lista.filter(function(s){return s.nivel;});
+
+  const sync=_ccSync?('atualizado em '+fmtData(_ccSync.em)+' · '+(_ccSync.total||0)+' provas lidas'):'ainda não sincronizado';
+  let h='<div class="cc-top">'
+    +'<div class="cc-src">Fonte: <a href="'+CC_URL+'" target="_blank" rel="noopener">Vai Correndo · Calendário de Corridas 2027 ↗</a><br><span>'+ccEsc(sync)+' · atualização automática diária</span></div>'
+    +'<div class="cc-kpis">'
+    +'<div class="cc-kpi cc-k-total"><b>'+nTotal+'</b><span>⛔ Risco total<br><small>prova no mesmo dia</small></span></div>'
+    +'<div class="cc-kpi cc-k-risco"><b>'+nRisco+'</b><span>⚠ Risco<br><small>prova no dia anterior/seguinte</small></span></div>'
+    +'<div class="cc-kpi cc-k-ok"><b>'+nOk+'</b><span>✓ Sem conflito<br><small>nossas corridas livres</small></span></div>'
+    +'</div></div>';
+
+  // alertas
+  const alert=nossos.filter(function(n){return n.nivel;}).sort(function(a,b){return (a.nivel===b.nivel?0:(a.nivel==='total'?-1:1))||a.a-b.a;});
+  if(alert.length){
+    h+='<div class="cc-sec">Nossas corridas em risco</div><div class="cc-alertas">';
+    alert.forEach(function(n){
+      h+='<div class="cc-al cc-'+n.nivel+'"><div class="cc-al-hd"><span class="cc-badge cc-b-'+n.nivel+'">'+(n.nivel==='total'?'⛔ Risco total':'⚠ Risco')+'</span><span class="cc-al-dt">'+fmtDS(ccIso(n.a))+' · '+CC_WD[new Date(n.a*864e5).getUTCDay()]+'</span></div>'
+        +'<div class="cc-al-nome">'+ccEsc(n.ev.evento)+'</div><ul>';
+      n.conf.forEach(function(c){
+        h+='<li><b class="cc-q-'+c.nivel+'">'+ccQuando(c.g,c.x.a,n.a)+'</b> '+fmtDS(ccIso(c.x.a)).slice(0,5)+' — '+ccEsc(c.x.x.nome)+' <span>('+ccEsc(c.x.x.cidade||'')+')</span></li>';
+      });
+      h+='</ul></div>';
+    });
+    h+='</div>';
+  }
+
+  // linha do tempo
+  h+='<div class="cc-sec cc-sec-flex"><span>Linha do tempo</span><label class="cc-chk"><input type="checkbox" '+(_ccSoRisco?'checked':'')+' onchange="ccToggleRisco(this.checked)"> só datas com risco</label></div>';
+  if(!lista.length){
+    h+='<div class="empty-state">'+(_ccSoRisco?'Nenhuma data com risco neste período. 🎉':'Nada neste período.')+(String(_calYear)==='2026'?' O calendário do Vai Correndo é de 2027 — <a href="#" onclick="calSetYear(2027);return false;">ver 2027</a>.':'')+'</div>';
+  }else{
+    h+='<div class="cc-tl"><div class="cc-row cc-head"><div>Data</div><div><i class="cc-dot" style="background:var(--orange)"></i>JBX Sports · nossos eventos</div><div><i class="cc-dot" style="background:#3B6FB6"></i>Vai Correndo · outras provas</div></div>';
+    let mes='';
+    lista.forEach(function(s){
+      const iso=ccIso(s.d), mk=iso.slice(0,7);
+      if(mk!==mes){ mes=mk; h+='<div class="cc-mes">'+CC_MES[+iso.slice(5,7)-1]+' '+iso.slice(0,4)+'</div>'; }
+      h+='<div class="cc-row'+(s.nivel?' cc-row-'+s.nivel:'')+'"><div class="cc-date"><b>'+iso.slice(8,10)+'</b><span>'+CC_WD[new Date(s.d*864e5).getUTCDay()]+'</span></div>'
+        +'<div class="cc-col cc-col-n">'+(s.n.map(ccCardNosso).join('')||'<span class="cc-vazio">—</span>')+'</div>'
+        +'<div class="cc-col cc-col-x">'+(s.x.map(function(x){return ccCardExt(x,minVisto);}).join('')||'<span class="cc-vazio">—</span>')+'</div></div>';
+    });
+    h+='</div>';
+  }
+  if(semData.length){
+    h+='<div class="cc-sec">Vai Correndo · data a confirmar</div><div class="cc-semdata">'+semData.map(function(x){return ccCardExt(x,minVisto);}).join('')+'</div>';
+  }
+  h+='<div class="cc-nota">Só as nossas <b>corridas</b> entram na checagem de conflito (Beach Tennis, especiais e feriados não). Provas do Vai Correndo com mesma data e nome parecido com um evento nosso são tratadas como nossas.</div>';
+  pane.innerHTML=h;
 }
 
 /* ══ CALENDÁRIOS DE PLANEJAMENTO ══
@@ -20784,6 +21016,7 @@ document.addEventListener('DOMContentLoaded',function(){
           <button class="cal-view-btn" data-view="checklist" onclick="calSetView('checklist')">Checklist pré-evento</button>
           <button class="cal-view-btn cal-view-active" data-view="completo" onclick="calSetView('completo')">Calendário completo</button>
           <button class="cal-view-btn" data-view="planos" onclick="calSetView('planos')" title="Calendários de estratégia, marketing, lançamento e assuntos específicos">🗓 Calendários de planejamento</button>
+          <button class="cal-view-btn" data-view="concorrencia" onclick="calSetView('concorrencia')" title="Nossos eventos × provas do Vai Correndo, com alertas de conflito">⚔ Concorrência</button>
           <span id="cal-save-ind" style="align-self:center;font-size:11px;font-weight:600;margin-left:auto;"></span>
           <button id="cal-btn-exportar" onclick="exportarCalendarioExcel()" style="display:none;font-family:'Ubuntu',sans-serif;font-size:12px;font-weight:700;color:#fff;background:var(--orange);border:none;border-radius:6px;padding:8px 16px;cursor:pointer;">⬇ Baixar Excel</button>
         </div>
@@ -20793,6 +21026,7 @@ document.addEventListener('DOMContentLoaded',function(){
         <div id="cal-pane-tarefas" style="display:none;"></div>
         <div id="cal-pane-checklist" style="display:none;"></div>
         <div id="cal-pane-planos" style="display:none;"></div>
+        <div id="cal-pane-concorrencia" style="display:none;"></div>
         <div id="cal-pane-completo">
           <div id="cal-grid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:20px;"></div>
         </div>
