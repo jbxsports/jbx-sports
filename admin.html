@@ -462,11 +462,11 @@ body{font-family:'Ubuntu',sans-serif;background:var(--bg);color:var(--text);min-
 .cc-it{display:flex;gap:8px;align-items:flex-start;padding:3px 6px;border-radius:6px;}
 .cc-it-n{background:#FFF3EA;}
 .cc-it-n.cc-it-mudo{background:none;opacity:.55;}
-.cc-src{flex:none;width:30px;text-align:center;font-size:9px;font-weight:800;letter-spacing:.03em;border-radius:4px;padding:2px 0;margin-top:1px;}
-.cc-src-n{background:var(--orange);color:#fff;}
-.cc-src-m{background:#E1EDE6;color:#1F5E4A;}
-.cc-src-x{background:#EDF1F7;color:#4A6488;}
-.cc-it-n.cc-it-mudo .cc-src-n{background:#c8c2ba;}
+.cc-fx{flex:none;width:30px;text-align:center;font-size:9px;font-weight:800;letter-spacing:.03em;border-radius:4px;padding:2px 0;margin-top:1px;}
+.cc-fx-n{background:var(--orange);color:#fff;}
+.cc-fx-m{background:#E1EDE6;color:#1F5E4A;}
+.cc-fx-x{background:#EDF1F7;color:#4A6488;}
+.cc-it-n.cc-it-mudo .cc-fx-n{background:#c8c2ba;}
 .cc-it-main{flex:1;min-width:0;line-height:1.3;}
 .cc-it-nome{font-size:12.5px;font-weight:500;}
 .cc-it-n .cc-it-nome{font-weight:700;}
@@ -11987,7 +11987,7 @@ function ccRiscoTxt(o){
   return '<span class="cc-rk cc-rk-'+o.nivel+'">'+(o.nivel==='total'?'mesmo dia':'dia vizinho')+'</span>';
 }
 function ccLinha(src,nome,sub,dir,cls,title){
-  return '<div class="cc-it cc-it-'+src+(cls||'')+'"'+(title?' title="'+ccEsc(title)+'"':'')+'><span class="cc-src cc-src-'+src+'">'+({n:'JBX',m:'MK',x:'VC'}[src])+'</span>'
+  return '<div class="cc-it cc-it-'+src+(cls||'')+'"'+(title?' title="'+ccEsc(title)+'"':'')+'><span class="cc-fx cc-fx-'+src+'">'+({n:'JBX',m:'MK',x:'VC'}[src])+'</span>'
     +'<div class="cc-it-main"><span class="cc-it-nome">'+nome+'</span>'+(sub?'<span class="cc-it-sub">'+sub+'</span>':'')+'</div>'
     +(dir?'<span class="cc-it-dir">'+dir+'</span>':'')+'</div>';
 }
@@ -12060,7 +12060,7 @@ function ccRender(){
       h+='<div class="cc-al cc-'+n.nivel+'"><div class="cc-al-hd"><span class="cc-badge cc-b-'+n.nivel+'">'+(n.nivel==='total'?'⛔ Risco total':'⚠ Risco')+'</span><span class="cc-al-dt">'+fmtDS(ccIso(n.a))+' · '+CC_WD[new Date(n.a*864e5).getUTCDay()]+'</span></div>'
         +'<div class="cc-al-nome">'+ccEsc(n.ev.evento)+'</div><ul>';
       n.conf.forEach(function(c){
-        h+='<li><b class="cc-q-'+c.nivel+'">'+ccQuando(c.g,c.x.a,n.a)+'</b> '+fmtDS(ccIso(c.x.a)).slice(0,5)+' — '+(c.x.mk?'<span class="cc-src cc-src-m" style="display:inline-block">MK</span> ':'<span class="cc-src cc-src-x" style="display:inline-block">VC</span> ')+ccEsc(ccNomeExt(c.x.x))+' <span>('+ccEsc(c.x.x.cidade||'')+')</span></li>';
+        h+='<li><b class="cc-q-'+c.nivel+'">'+ccQuando(c.g,c.x.a,n.a)+'</b> '+fmtDS(ccIso(c.x.a)).slice(0,5)+' — '+(c.x.mk?'<span class="cc-fx cc-fx-m" style="display:inline-block">MK</span> ':'<span class="cc-fx cc-fx-x" style="display:inline-block">VC</span> ')+ccEsc(ccNomeExt(c.x.x))+' <span>('+ccEsc(c.x.x.cidade||'')+')</span></li>';
       });
       h+='</ul></div>';
     });
@@ -12068,7 +12068,7 @@ function ccRender(){
   }
 
   // linha do tempo — um card por mês
-  h+='<div class="cc-sec cc-sec-flex"><span>Linha do tempo · <span class="cc-leg"><span class="cc-src cc-src-n">JBX</span>nosso</span><span class="cc-leg"><span class="cc-src cc-src-m">MK</span>Monkeys (C confirmado · R data confirmada · P proposta)</span><span class="cc-leg"><span class="cc-src cc-src-x">VC</span>Vai Correndo</span></span><label class="cc-chk"><input type="checkbox" '+(_ccSoRisco?'checked':'')+' onchange="ccToggleRisco(this.checked)"> só datas com risco</label></div>';
+  h+='<div class="cc-sec cc-sec-flex"><span>Linha do tempo · <span class="cc-leg"><span class="cc-fx cc-fx-n">JBX</span>nosso</span><span class="cc-leg"><span class="cc-fx cc-fx-m">MK</span>Monkeys (C confirmado · R data confirmada · P proposta)</span><span class="cc-leg"><span class="cc-fx cc-fx-x">VC</span>Vai Correndo</span></span><label class="cc-chk"><input type="checkbox" '+(_ccSoRisco?'checked':'')+' onchange="ccToggleRisco(this.checked)"> só datas com risco</label></div>';
   if(!lista.length){
     h+='<div class="empty-state">'+(_ccSoRisco?'Nenhuma data com risco neste período. 🎉':'Nada neste período.')+(String(_calYear)==='2026'?' O calendário do Vai Correndo é de 2027 — <a href="#" onclick="calSetYear(2027);return false;">ver 2027</a>.':'')+'</div>';
   }else{
