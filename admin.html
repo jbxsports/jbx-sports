@@ -471,6 +471,9 @@ body{font-family:'Ubuntu',sans-serif;background:var(--bg);color:var(--text);min-
 .cc-semdata{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;}
 .cc-nota{margin-top:16px;font-size:11.5px;color:var(--muted);}
 @media(max-width:700px){.cc-row{grid-template-columns:52px 1fr;}.cc-col-x{grid-column:2;border-top:1px dashed var(--border);}.cc-col-n{border-right:none;}.cc-head>div:nth-child(3){display:none;}.cc-col:has(>.cc-vazio:only-child){display:none;}.cc-kpi{min-width:0;flex:1 1 140px;}}
+  .cal-view-btn.cal-view-conc{background:#D23A3A;color:#fff;border-color:#D23A3A;}
+  .cal-view-btn.cal-view-conc:hover{background:#b82f2f;border-color:#b82f2f;color:#fff;}
+  .cal-view-btn.cal-view-conc.cal-view-active{background:#9e2323;border-color:#9e2323;box-shadow:0 0 0 2px rgba(210,58,58,.3);}
   .cal-view-btn.cal-view-active{background:var(--orange);color:#fff;border-color:var(--orange);}
 
   table.cal-table{width:100%;border-collapse:collapse;table-layout:fixed;}
@@ -10680,7 +10683,9 @@ async function calAtualizarCaptado(){
   }catch(e){ console.warn('Captado: não consegui somar o funil.',e); }
 }
 async function calInitCalendario(){
-  calRender(); // mostra imediatamente com o que tiver
+  // ao entrar na aba: sempre no modo Lista, no ano vigente
+  document.querySelectorAll('.cal-view-btn[data-view]').forEach(b=>b.classList.toggle('cal-view-active', b.dataset.view==='lista'));
+  calSetYear(new Date().getFullYear()); // mostra imediatamente com o que tiver
   if(_calCarregado){ calAtualizarCaptado(); return; }
   _calCarregado = true;
   try{
@@ -21016,7 +21021,7 @@ document.addEventListener('DOMContentLoaded',function(){
           <button class="cal-view-btn" data-view="checklist" onclick="calSetView('checklist')">Checklist pré-evento</button>
           <button class="cal-view-btn cal-view-active" data-view="completo" onclick="calSetView('completo')">Calendário completo</button>
           <button class="cal-view-btn" data-view="planos" onclick="calSetView('planos')" title="Calendários de estratégia, marketing, lançamento e assuntos específicos">🗓 Calendários de planejamento</button>
-          <button class="cal-view-btn" data-view="concorrencia" onclick="calSetView('concorrencia')" title="Nossos eventos × provas do Vai Correndo, com alertas de conflito">⚔ Concorrência</button>
+          <button class="cal-view-btn cal-view-conc" data-view="concorrencia" onclick="calSetView('concorrencia')" title="Nossos eventos × provas do Vai Correndo, com alertas de conflito">⚔ Concorrência</button>
           <span id="cal-save-ind" style="align-self:center;font-size:11px;font-weight:600;margin-left:auto;"></span>
           <button id="cal-btn-exportar" onclick="exportarCalendarioExcel()" style="display:none;font-family:'Ubuntu',sans-serif;font-size:12px;font-weight:700;color:#fff;background:var(--orange);border:none;border-radius:6px;padding:8px 16px;cursor:pointer;">⬇ Baixar Excel</button>
         </div>
