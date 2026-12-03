@@ -11916,7 +11916,7 @@ function ccMontar(){
     const b=x.fim?ccDia(String(x.fim).slice(0,10)):a;
     const mk=x.fonte==='monkeys';
     return {x:x, a:a, b:(a==null?null:Math.max(a,b)), tok:ccTokens(x.nome), nosso:null, jbx:!mk&&/\bjbx\b/i.test(x.nome||''), conf:[], nivel:'',
-      mk:mk, dup:null, vcDup:null, semCheck:mk&&/tennis|beach/i.test(x.marca||x.nome||'')};
+      mk:mk, dup:null, vcDup:null, semCheck:false};
   });
   // provas do Vai Correndo que são da Monkeys (mesma data + nome parecido) aparecem só uma vez, como Monkeys
   ext.forEach(function(v){
@@ -12107,7 +12107,7 @@ function ccRender(){
   if(semData.length){
     h+='<div class="cc-sec">Vai Correndo · data a confirmar</div><div class="cc-semdata">'+semData.map(function(x){return ccCardExt(x,minVisto);}).join('')+'</div>';
   }
-  h+='<div class="cc-nota">Só as nossas <b>corridas</b> entram na checagem de conflito (Beach Tennis, especiais e feriados não). Provas do Vai Correndo com mesma data e nome parecido com um evento nosso são tratadas como nossas; com um evento da Monkeys, aparecem uma vez só, como Monkeys. Tennis Club (Monkeys) fica sem checagem.</div>';
+  h+='<div class="cc-nota">Só as nossas <b>corridas</b> entram na checagem de conflito (Beach Tennis, especiais e feriados não). Provas do Vai Correndo com mesma data e nome parecido com um evento nosso são tratadas como nossas; com um evento da Monkeys, aparecem uma vez só, como Monkeys. Todos os eventos da Monkeys (inclusive o Tennis Club) entram na checagem.</div>';
   pane.innerHTML=h;
 }
 
