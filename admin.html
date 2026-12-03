@@ -435,7 +435,7 @@ body{font-family:'Ubuntu',sans-serif;background:var(--bg);color:var(--text);min-
 .cc-k-risco{border-left:4px solid #E8930C;}.cc-k-risco b{color:#C27012;}
 .cc-k-ok{border-left:4px solid #1D8A55;}.cc-k-ok b{color:#1D8A55;}
 .cc-sec{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:22px 0 10px;}
-.cc-sec-flex{display:flex;justify-content:space-between;align-items:center;gap:10px;}
+.cc-sec-flex{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 10px;}
 .cc-chk{text-transform:none;letter-spacing:0;font-weight:600;font-size:12px;color:var(--text);display:inline-flex;align-items:center;gap:6px;cursor:pointer;}
 .cc-alertas{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;}
 .cc-al{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;border-top:4px solid #E8930C;}
@@ -444,23 +444,43 @@ body{font-family:'Ubuntu',sans-serif;background:var(--bg);color:var(--text);min-
 .cc-al-nome{font-size:15px;font-weight:700;margin:8px 0 6px;}
 .cc-al ul{list-style:none;padding:0;margin:0;font-size:12.5px;line-height:1.6;}.cc-al li span{color:var(--muted);}
 .cc-q-total{color:#D23A3A;}.cc-q-risco{color:#C27012;}
-.cc-tlwrap{max-width:960px;margin:0 auto;}
-.cc-tl{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
-.cc-row{display:grid;grid-template-columns:64px 1fr 1fr;border-top:1px solid var(--border);}
-.cc-row>div{padding:8px 12px;}
-.cc-head{background:#f5f3f0;border-top:none;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);position:sticky;top:0;z-index:2;}
-.cc-head>div{display:flex;align-items:center;gap:6px;}
-.cc-mes{padding:10px 12px 6px;font-size:13px;font-weight:700;color:var(--orange);border-top:1px solid var(--border);background:#fffaf6;}
-.cc-row-risco{background:#fff8ec;}.cc-row-total{background:#fdeeee;}
-.cc-row-risco .cc-date{box-shadow:inset 4px 0 #E8930C;}.cc-row-total .cc-date{box-shadow:inset 4px 0 #D23A3A;}
-.cc-date{display:flex;flex-direction:column;align-items:center;justify-content:center;}
-.cc-date b{font-size:20px;line-height:1;}.cc-date span{font-size:11px;color:var(--muted);text-transform:uppercase;}
-.cc-col{display:flex;flex-direction:column;gap:6px;}.cc-col-n{border-left:1px dashed var(--border);border-right:1px dashed var(--border);}
-.cc-vazio{color:#c8c4be;font-size:13px;align-self:flex-start;}
-.cc-card{display:flex;gap:8px;align-items:flex-start;background:#fff;border:1px solid var(--border);border-radius:8px;padding:7px 10px;}
-.cc-nosso{border-left:3px solid var(--orange);}.cc-ext{border-left:3px solid #3B6FB6;}
-.cc-card.cc-total{border-color:#e6a3a3;border-left-color:#D23A3A;}.cc-card.cc-risco{border-color:#f0cf98;border-left-color:#E8930C;}
-.cc-card.cc-mudo{opacity:.65;border-left-color:#c8c4be;}
+.cc-leg{text-transform:none;letter-spacing:0;font-weight:600;color:var(--text);margin-left:8px;display:inline-flex;align-items:center;gap:5px;}
+.cc-meses{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;align-items:start;}
+.cc-mcard{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 1px 4px rgba(42,37,32,.06);border-top:4px solid #e6e1da;}
+.cc-mcard.cc-m-risco{border-top-color:#E8930C;}.cc-mcard.cc-m-total{border-top-color:#D23A3A;}
+.cc-mhd{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 8px;padding:12px 14px 10px;border-bottom:1px solid var(--border);}
+.cc-mhd>div:first-child{white-space:nowrap;}.cc-mhd b{font-size:17px;}.cc-mhd>div:first-child>span{font-size:13px;color:var(--muted);font-weight:700;}
+.cc-mcnt{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;}
+.cc-pill{font-size:10.5px;font-weight:700;border-radius:20px;padding:2px 8px;white-space:nowrap;}
+.cc-pill-j{background:#FFE6D5;color:#b84a07;}.cc-pill-x{background:#E5EDF8;color:#2C5A99;}
+.cc-pill-t{background:#D23A3A;color:#fff;}.cc-pill-r{background:#FBE3BC;color:#8a4f05;}
+.cc-mbody{padding:4px 0;}
+.cc-day{display:flex;gap:10px;padding:8px 14px;}
+.cc-day+.cc-day{border-top:1px dashed var(--border);}
+.cc-day-risco{background:#fff8ec;box-shadow:inset 3px 0 #E8930C;}.cc-day-total{background:#fdeeee;box-shadow:inset 3px 0 #D23A3A;}
+.cc-dd{width:34px;flex:none;text-align:center;padding-top:2px;}
+.cc-dd b{display:block;font-size:18px;line-height:1;}.cc-dd span{font-size:10px;color:var(--muted);text-transform:uppercase;font-weight:700;}
+.cc-items{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;}
+.cc-it{display:flex;gap:8px;align-items:flex-start;padding:5px 8px;border-radius:8px;}
+.cc-it-n{background:#FFF1E6;border:1px solid #FFD3B3;}
+.cc-it-n.cc-it-mudo{background:#f5f3f0;border-color:#ebe7e1;opacity:.75;}
+.cc-it-n.cc-it-total{border-color:#e6a3a3;}.cc-it-n.cc-it-risco{border-color:#f0cf98;}
+.cc-it-x{padding-left:10px;}
+.cc-it-m{background:#F1F5F2;border:1px solid #DCE6DF;box-shadow:inset 3px 0 var(--mk,#2E8B6E);padding-left:10px;}
+.cc-it-m.cc-it-total{background:#fbeeee;border-color:#e6a3a3;}.cc-it-m.cc-it-risco{background:#fff6e8;border-color:#f0cf98;}
+.cc-it-m.cc-it-mudo{opacity:.7;}
+.cc-tagm{font-size:9.5px;font-weight:800;letter-spacing:.04em;background:#1F5E4A;color:#fff;border-radius:4px;padding:2px 5px;flex:none;margin-top:1px;}
+.cc-it-obs{font-weight:500;color:var(--text);}
+.cc-pill-m{background:#DDEDE4;color:#1F5E4A;}
+.cc-b-st{background:#E3EEE8;color:#1F5E4A;}.cc-b-vc{background:#E5EDF8;color:#2C5A99;}
+.cc-tagj{font-size:9.5px;font-weight:800;letter-spacing:.04em;background:var(--orange);color:#fff;border-radius:4px;padding:2px 5px;flex:none;margin-top:1px;}
+.cc-it-n.cc-it-mudo .cc-tagj{background:#b3aca4;}
+.cc-it-main{min-width:0;}
+.cc-it-nome{font-size:13px;font-weight:700;line-height:1.3;}.cc-it-x .cc-it-nome{font-weight:600;}
+.cc-it-nome a{color:inherit;text-decoration:none;}.cc-it-nome a:hover{text-decoration:underline;}
+.cc-it-sub{font-size:11px;color:var(--muted);line-height:1.6;}
+.cc-it-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px;}
+.cc-it-tags .cc-badge{white-space:normal;}
 .cc-dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none;margin-top:4px;}
 .cc-c-main{min-width:0;}.cc-c-nome{font-size:13.5px;font-weight:700;}.cc-c-nome a{color:inherit;text-decoration:none;}.cc-c-nome a:hover{text-decoration:underline;}
 .cc-c-sub{font-size:11.5px;color:var(--muted);}
@@ -471,7 +491,7 @@ body{font-family:'Ubuntu',sans-serif;background:var(--bg);color:var(--text);min-
 .cc-b-jbx{background:#FFE6D5;color:#b84a07;}.cc-b-novo{background:#3B6FB6;color:#fff;}
 .cc-semdata{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;}
 .cc-nota{margin-top:16px;font-size:11.5px;color:var(--muted);}
-@media(max-width:700px){.cc-row{grid-template-columns:52px 1fr;}.cc-col-x{grid-column:2;border-top:1px dashed var(--border);}.cc-col-n{border-right:none;}.cc-head>div:nth-child(3){display:none;}.cc-col:has(>.cc-vazio:only-child){display:none;}.cc-kpi{min-width:0;flex:1 1 140px;}}
+@media(max-width:700px){.cc-meses{grid-template-columns:1fr;}.cc-kpi{min-width:0;flex:1 1 140px;}}
   .cal-view-btn.cal-view-conc{background:#D23A3A;color:#fff;border-color:#D23A3A;}
   .cal-view-btn.cal-view-conc:hover{background:#b82f2f;border-color:#b82f2f;color:#fff;}
   .cal-view-btn.cal-view-conc.cal-view-active{background:#9e2323;border-color:#9e2323;box-shadow:0 0 0 2px rgba(210,58,58,.3);}
@@ -11894,7 +11914,15 @@ function ccMontar(){
   const ext=(_ccDados||[]).map(function(x){
     const a=x.inicio?ccDia(String(x.inicio).slice(0,10)):null;
     const b=x.fim?ccDia(String(x.fim).slice(0,10)):a;
-    return {x:x, a:a, b:(a==null?null:Math.max(a,b)), tok:ccTokens(x.nome), nosso:null, jbx:/\bjbx\b/i.test(x.nome||''), conf:[], nivel:''};
+    const mk=x.fonte==='monkeys';
+    return {x:x, a:a, b:(a==null?null:Math.max(a,b)), tok:ccTokens(x.nome), nosso:null, jbx:!mk&&/\bjbx\b/i.test(x.nome||''), conf:[], nivel:'',
+      mk:mk, dup:null, vcDup:null, semCheck:mk&&/tennis|beach/i.test(x.marca||x.nome||'')};
+  });
+  // provas do Vai Correndo que são da Monkeys (mesma data + nome parecido) aparecem só uma vez, como Monkeys
+  ext.forEach(function(v){
+    if(v.mk||v.a==null) return;
+    const m=ext.find(function(k){return k.mk&&k.a!=null&&ccGap(k.a,k.b,v.a,v.b)===0&&k.tok.some(function(t){return v.tok.indexOf(t)!==-1;});});
+    if(m){ v.dup=m; m.vcDup=v; }
   });
   // 1) provas do Vai Correndo que são nossas: mesma data + alguma palavra do nome em comum
   ext.forEach(function(x){
@@ -11906,7 +11934,7 @@ function ccMontar(){
   nossos.forEach(function(n){
     if(!n.corrida) return;
     ext.forEach(function(x){
-      if(x.a==null || x.nosso || x.jbx) return;
+      if(x.a==null || x.nosso || x.jbx || x.dup || x.semCheck) return;
       const g=ccGap(n.a,n.b,x.a,x.b);
       if(g>1) return;
       const nv=ccNivel(g);
@@ -11955,6 +11983,50 @@ function ccCardExt(x,minVisto){
     +(tags?'<div class="cc-tags">'+tags+'</div>':'')+'</div></div>';
 }
 
+function ccItemNosso(n){
+  const e=n.ev, cls=n.corrida?(n.nivel?(' cc-it-'+n.nivel):''):' cc-it-mudo';
+  const per=n.b>n.a?(' → '+fmtDS(ccIso(n.b)).slice(0,5)):'';
+  let tags='';
+  if(n.nivel==='total') tags+='<span class="cc-badge cc-b-total">⛔ Risco total</span>';
+  else if(n.nivel==='risco') tags+='<span class="cc-badge cc-b-risco">⚠ Risco</span>';
+  if(!n.corrida) tags+='<span class="cc-badge cc-b-mudo">'+(e.tipo==='beach'?'Beach Tennis · sem checagem':'sem checagem')+'</span>';
+  else if(n.noVC) tags+='<span class="cc-badge cc-b-ok" title="No Vai Correndo como “'+ccEsc(n.noVC.x.nome)+'”">✓ no Vai Correndo</span>';
+  else tags+='<span class="cc-badge cc-b-mudo">fora do Vai Correndo</span>';
+  return '<div class="cc-it cc-it-n'+cls+'"><span class="cc-tagj">JBX</span><div class="cc-it-main"><div class="cc-it-nome">'+ccEsc(e.evento||'Evento')+per+'</div>'
+    +'<div class="cc-it-sub">'+ccEsc(e.cidade||'')+(e.publico?' · '+fmt(e.publico)+' atletas':'')+'</div>'+(tags?'<div class="cc-it-tags">'+tags+'</div>':'')+'</div></div>';
+}
+const CC_MK_COR={'brunch run':'#A87A2E','after run':'#C2477A','sym festival':'#2E8B6E','power race':'#4A6FB5','tennis club':'#7B5BB5'};
+const CC_MK_ST={C:'confirmado',R:'data confirmada, produto proposto',P:'proposta de planejamento'};
+const CC_MK_STC={C:'Confirmado',R:'Data confirmada',P:'Proposta'};
+function ccNomeExt(r){return (r.nome||'')+(r.obs?' · '+r.obs:'');}
+function ccItemMk(x){
+  const r=x.x, cor=CC_MK_COR[String(r.marca||r.nome||'').toLowerCase()]||'#2E8B6E';
+  const cls=x.semCheck?' cc-it-mudo':(x.nivel?(' cc-it-'+x.nivel):'');
+  let tags='';
+  if(r.status) tags+='<span class="cc-badge cc-b-st" title="'+ccEsc(CC_MK_ST[r.status]||'')+'">'+ccEsc(CC_MK_STC[r.status]||r.status)+'</span>';
+  if(x.nivel==='total') tags+='<span class="cc-badge cc-b-total">⛔ mesmo dia</span>';
+  else if(x.nivel==='risco') tags+='<span class="cc-badge cc-b-risco">⚠ '+ccQuando(x.conf[0].g,x.a,x.conf[0].n.a)+' da '+ccEsc(x.conf[0].n.ev.evento)+'</span>';
+  if(x.semCheck) tags+='<span class="cc-badge cc-b-mudo">sem checagem</span>';
+  if(x.vcDup) tags+='<span class="cc-badge cc-b-vc" title="No Vai Correndo como “'+ccEsc(x.vcDup.x.nome)+'”">também no Vai Correndo</span>';
+  const per=(x.b!=null&&x.b>x.a)?(' → '+fmtDS(ccIso(x.b)).slice(0,5)):'';
+  return '<div class="cc-it cc-it-m'+cls+'" style="--mk:'+cor+'"><span class="cc-tagm">MONKEYS</span><div class="cc-it-main"><div class="cc-it-nome"><span style="color:'+cor+'">'+ccEsc(r.nome)+'</span>'+(r.obs?' <span class="cc-it-obs">'+ccEsc(r.obs)+'</span>':'')+per+'</div>'
+    +'<div class="cc-it-sub">'+ccEsc(r.cidade||'')+'</div>'+(tags?'<div class="cc-it-tags">'+tags+'</div>':'')+'</div></div>';
+}
+function ccItemExt(x,minVisto){
+  if(x.mk) return ccItemMk(x);
+  const r=x.x, cls=x.nivel?(' cc-it-'+x.nivel):'';
+  let tags='';
+  if(x.nivel==='total') tags+='<span class="cc-badge cc-b-total">⛔ mesmo dia</span>';
+  else if(x.nivel==='risco') tags+='<span class="cc-badge cc-b-risco">⚠ '+ccQuando(x.conf[0].g,x.a,x.conf[0].n.a)+' da '+ccEsc(x.conf[0].n.ev.evento)+'</span>';
+  if(x.jbx) tags+='<span class="cc-badge cc-b-jbx" title="Leva o nome JBX mas não está no nosso Calendário nesta data">JBX? não está no calendário</span>';
+  const pv=r.primeiro_visto?Date.parse(r.primeiro_visto):0;
+  if(pv && minVisto && pv-minVisto>36e5 && Date.now()-pv<7*864e5) tags+='<span class="cc-badge cc-b-novo">Novo</span>';
+  const per=(x.b!=null&&x.b>x.a)?(' → '+fmtDS(ccIso(x.b)).slice(0,5)):'';
+  return '<div class="cc-it cc-it-x'+cls+'"><i class="cc-dot" style="background:#3B6FB6"></i><div class="cc-it-main"><div class="cc-it-nome">'
+    +(r.link?'<a href="'+ccEsc(r.link)+'" target="_blank" rel="noopener">'+ccEsc(r.nome)+' ↗</a>':ccEsc(r.nome))+per+'</div>'
+    +'<div class="cc-it-sub">'+ccEsc(r.cidade||'')+'</div>'+(tags?'<div class="cc-it-tags">'+tags+'</div>':'')+'</div></div>';
+}
+
 function ccRender(){
   const pane=document.getElementById('cal-pane-concorrencia');
   if(!pane) return;
@@ -11962,20 +12034,20 @@ function ccRender(){
   const M=ccMontar();
   const minVisto=(_ccDados||[]).reduce(function(m,r){const t=Date.parse(r.primeiro_visto||'');return t&&(!m||t<m)?t:m;},0);
   const nossos=M.nossos.filter(function(n){return ccNoAno(n.a);});
-  const ext=M.ext.filter(function(x){return x.a!=null && !x.nosso && ccNoAno(x.a);});
-  const semData=M.ext.filter(function(x){return x.a==null;});
+  const ext=M.ext.filter(function(x){return x.a!=null && !x.nosso && !x.dup && ccNoAno(x.a);});
+  const semData=M.ext.filter(function(x){return x.a==null && !x.mk;});
   const nTotal=nossos.filter(function(n){return n.nivel==='total';}).length;
   const nRisco=nossos.filter(function(n){return n.nivel==='risco';}).length;
   const nOk=nossos.filter(function(n){return n.corrida && !n.nivel;}).length;
 
   // agrupar por dia
   const dias={};
-  function slot(d){return dias[d]||(dias[d]={d:d,n:[],x:[]});}
+  function slot(d){return dias[d]||(dias[d]={d:d,n:[],m:[],x:[]});}
   nossos.forEach(function(n){slot(n.a).n.push(n);});
-  ext.forEach(function(x){slot(x.a).x.push(x);});
+  ext.forEach(function(x){slot(x.a)[x.mk?'m':'x'].push(x);});
   let lista=Object.keys(dias).map(Number).sort(function(a,b){return a-b;}).map(function(d){return dias[d];});
   lista.forEach(function(s){
-    const nv=s.n.concat(s.x).map(function(o){return o.nivel;});
+    const nv=s.n.concat(s.m,s.x).map(function(o){return o.nivel;});
     s.nivel=nv.indexOf('total')!==-1?'total':(nv.indexOf('risco')!==-1?'risco':'');
   });
   if(_ccSoRisco) lista=lista.filter(function(s){return s.nivel;});
@@ -11997,34 +12069,45 @@ function ccRender(){
       h+='<div class="cc-al cc-'+n.nivel+'"><div class="cc-al-hd"><span class="cc-badge cc-b-'+n.nivel+'">'+(n.nivel==='total'?'⛔ Risco total':'⚠ Risco')+'</span><span class="cc-al-dt">'+fmtDS(ccIso(n.a))+' · '+CC_WD[new Date(n.a*864e5).getUTCDay()]+'</span></div>'
         +'<div class="cc-al-nome">'+ccEsc(n.ev.evento)+'</div><ul>';
       n.conf.forEach(function(c){
-        h+='<li><b class="cc-q-'+c.nivel+'">'+ccQuando(c.g,c.x.a,n.a)+'</b> '+fmtDS(ccIso(c.x.a)).slice(0,5)+' — '+ccEsc(c.x.x.nome)+' <span>('+ccEsc(c.x.x.cidade||'')+')</span></li>';
+        h+='<li><b class="cc-q-'+c.nivel+'">'+ccQuando(c.g,c.x.a,n.a)+'</b> '+fmtDS(ccIso(c.x.a)).slice(0,5)+' — '+(c.x.mk?'<span class="cc-tagm">MONKEYS</span> ':'')+ccEsc(ccNomeExt(c.x.x))+' <span>('+ccEsc(c.x.x.cidade||'')+')</span></li>';
       });
       h+='</ul></div>';
     });
     h+='</div>';
   }
 
-  // linha do tempo
-  h+='<div class="cc-tlwrap"><div class="cc-sec cc-sec-flex"><span>Linha do tempo</span><label class="cc-chk"><input type="checkbox" '+(_ccSoRisco?'checked':'')+' onchange="ccToggleRisco(this.checked)"> só datas com risco</label></div>';
+  // linha do tempo — um card por mês
+  h+='<div class="cc-sec cc-sec-flex"><span>Linha do tempo · <span class="cc-leg"><span class="cc-tagj">JBX</span> nosso evento</span> <span class="cc-leg"><span class="cc-tagm">MONKEYS</span> C confirmado · R data confirmada · P proposta</span> <span class="cc-leg"><i class="cc-dot" style="background:#3B6FB6"></i>Vai Correndo</span></span><label class="cc-chk"><input type="checkbox" '+(_ccSoRisco?'checked':'')+' onchange="ccToggleRisco(this.checked)"> só datas com risco</label></div>';
   if(!lista.length){
     h+='<div class="empty-state">'+(_ccSoRisco?'Nenhuma data com risco neste período. 🎉':'Nada neste período.')+(String(_calYear)==='2026'?' O calendário do Vai Correndo é de 2027 — <a href="#" onclick="calSetYear(2027);return false;">ver 2027</a>.':'')+'</div>';
   }else{
-    h+='<div class="cc-tl"><div class="cc-row cc-head"><div>Data</div><div><i class="cc-dot" style="background:var(--orange)"></i>JBX Sports · nossos eventos</div><div><i class="cc-dot" style="background:#3B6FB6"></i>Vai Correndo · outras provas</div></div>';
-    let mes='';
-    lista.forEach(function(s){
-      const iso=ccIso(s.d), mk=iso.slice(0,7);
-      if(mk!==mes){ mes=mk; h+='<div class="cc-mes">'+CC_MES[+iso.slice(5,7)-1]+' '+iso.slice(0,4)+'</div>'; }
-      h+='<div class="cc-row'+(s.nivel?' cc-row-'+s.nivel:'')+'"><div class="cc-date"><b>'+iso.slice(8,10)+'</b><span>'+CC_WD[new Date(s.d*864e5).getUTCDay()]+'</span></div>'
-        +'<div class="cc-col cc-col-n">'+(s.n.map(ccCardNosso).join('')||'<span class="cc-vazio">—</span>')+'</div>'
-        +'<div class="cc-col cc-col-x">'+(s.x.map(function(x){return ccCardExt(x,minVisto);}).join('')||'<span class="cc-vazio">—</span>')+'</div></div>';
+    const meses=[], porMes={};
+    lista.forEach(function(sd){ const mk=ccIso(sd.d).slice(0,7); if(!porMes[mk]){porMes[mk]=[];meses.push(mk);} porMes[mk].push(sd); });
+    h+='<div class="cc-meses">';
+    meses.forEach(function(mk){
+      const ds=porMes[mk];
+      let nJ=0,nM=0,nX=0,nT=0,nR=0;
+      ds.forEach(function(sd){ nJ+=sd.n.length; nM+=sd.m.length; nX+=sd.x.length; sd.n.forEach(function(n){ if(n.nivel==='total')nT++; else if(n.nivel==='risco')nR++; }); });
+      const mn=nT?'total':(nR?'risco':'');
+      h+='<div class="cc-mcard'+(mn?' cc-m-'+mn:'')+'"><div class="cc-mhd"><div><b>'+CC_MES[+mk.slice(5,7)-1]+'</b> <span>'+mk.slice(0,4)+'</span></div><div class="cc-mcnt">'
+        +(nJ?'<span class="cc-pill cc-pill-j">'+nJ+' JBX</span>':'')
+        +(nM?'<span class="cc-pill cc-pill-m">'+nM+' Monkeys</span>':'')
+        +(nX?'<span class="cc-pill cc-pill-x">'+nX+' outra'+(nX>1?'s':'')+'</span>':'')
+        +(nT?'<span class="cc-pill cc-pill-t">'+nT+' risco total</span>':'')+(nR?'<span class="cc-pill cc-pill-r">'+nR+' risco</span>':'')
+        +'</div></div><div class="cc-mbody">';
+      ds.forEach(function(sd){
+        const iso=ccIso(sd.d);
+        h+='<div class="cc-day'+(sd.nivel?' cc-day-'+sd.nivel:'')+'"><div class="cc-dd"><b>'+iso.slice(8,10)+'</b><span>'+CC_WD[new Date(sd.d*864e5).getUTCDay()]+'</span></div><div class="cc-items">'
+          +sd.n.map(ccItemNosso).join('')+sd.m.map(ccItemMk).join('')+sd.x.map(function(x){return ccItemExt(x,minVisto);}).join('')+'</div></div>';
+      });
+      h+='</div></div>';
     });
     h+='</div>';
   }
-  h+='</div>';
   if(semData.length){
     h+='<div class="cc-sec">Vai Correndo · data a confirmar</div><div class="cc-semdata">'+semData.map(function(x){return ccCardExt(x,minVisto);}).join('')+'</div>';
   }
-  h+='<div class="cc-nota">Só as nossas <b>corridas</b> entram na checagem de conflito (Beach Tennis, especiais e feriados não). Provas do Vai Correndo com mesma data e nome parecido com um evento nosso são tratadas como nossas.</div>';
+  h+='<div class="cc-nota">Só as nossas <b>corridas</b> entram na checagem de conflito (Beach Tennis, especiais e feriados não). Provas do Vai Correndo com mesma data e nome parecido com um evento nosso são tratadas como nossas; com um evento da Monkeys, aparecem uma vez só, como Monkeys. Tennis Club (Monkeys) fica sem checagem.</div>';
   pane.innerHTML=h;
 }
 
