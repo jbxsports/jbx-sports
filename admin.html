@@ -444,43 +444,41 @@ body{font-family:'Ubuntu',sans-serif;background:var(--bg);color:var(--text);min-
 .cc-al-nome{font-size:15px;font-weight:700;margin:8px 0 6px;}
 .cc-al ul{list-style:none;padding:0;margin:0;font-size:12.5px;line-height:1.6;}.cc-al li span{color:var(--muted);}
 .cc-q-total{color:#D23A3A;}.cc-q-risco{color:#C27012;}
-.cc-leg{text-transform:none;letter-spacing:0;font-weight:600;color:var(--text);margin-left:8px;display:inline-flex;align-items:center;gap:5px;}
-.cc-meses{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;align-items:start;}
-.cc-mcard{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 1px 4px rgba(42,37,32,.06);border-top:4px solid #e6e1da;}
+.cc-meses{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;align-items:start;}
+.cc-mcard{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;border-top:3px solid #e6e1da;}
 .cc-mcard.cc-m-risco{border-top-color:#E8930C;}.cc-mcard.cc-m-total{border-top-color:#D23A3A;}
-.cc-mhd{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 8px;padding:12px 14px 10px;border-bottom:1px solid var(--border);}
-.cc-mhd>div:first-child{white-space:nowrap;}.cc-mhd b{font-size:17px;}.cc-mhd>div:first-child>span{font-size:13px;color:var(--muted);font-weight:700;}
-.cc-mcnt{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;}
-.cc-pill{font-size:10.5px;font-weight:700;border-radius:20px;padding:2px 8px;white-space:nowrap;}
-.cc-pill-j{background:#FFE6D5;color:#b84a07;}.cc-pill-x{background:#E5EDF8;color:#2C5A99;}
-.cc-pill-t{background:#D23A3A;color:#fff;}.cc-pill-r{background:#FBE3BC;color:#8a4f05;}
-.cc-mbody{padding:4px 0;}
-.cc-day{display:flex;gap:10px;padding:8px 14px;}
-.cc-day+.cc-day{border-top:1px dashed var(--border);}
-.cc-day-risco{background:#fff8ec;box-shadow:inset 3px 0 #E8930C;}.cc-day-total{background:#fdeeee;box-shadow:inset 3px 0 #D23A3A;}
-.cc-dd{width:34px;flex:none;text-align:center;padding-top:2px;}
-.cc-dd b{display:block;font-size:18px;line-height:1;}.cc-dd span{font-size:10px;color:var(--muted);text-transform:uppercase;font-weight:700;}
-.cc-items{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;}
-.cc-it{display:flex;gap:8px;align-items:flex-start;padding:5px 8px;border-radius:8px;}
-.cc-it-n{background:#FFF1E6;border:1px solid #FFD3B3;}
-.cc-it-n.cc-it-mudo{background:#f5f3f0;border-color:#ebe7e1;opacity:.75;}
-.cc-it-n.cc-it-total{border-color:#e6a3a3;}.cc-it-n.cc-it-risco{border-color:#f0cf98;}
-.cc-it-x{padding-left:10px;}
-.cc-it-m{background:#F1F5F2;border:1px solid #DCE6DF;box-shadow:inset 3px 0 var(--mk,#2E8B6E);padding-left:10px;}
-.cc-it-m.cc-it-total{background:#fbeeee;border-color:#e6a3a3;}.cc-it-m.cc-it-risco{background:#fff6e8;border-color:#f0cf98;}
-.cc-it-m.cc-it-mudo{opacity:.7;}
-.cc-tagm{font-size:9.5px;font-weight:800;letter-spacing:.04em;background:#1F5E4A;color:#fff;border-radius:4px;padding:2px 5px;flex:none;margin-top:1px;}
-.cc-it-obs{font-weight:500;color:var(--text);}
-.cc-pill-m{background:#DDEDE4;color:#1F5E4A;}
-.cc-b-st{background:#E3EEE8;color:#1F5E4A;}.cc-b-vc{background:#E5EDF8;color:#2C5A99;}
-.cc-tagj{font-size:9.5px;font-weight:800;letter-spacing:.04em;background:var(--orange);color:#fff;border-radius:4px;padding:2px 5px;flex:none;margin-top:1px;}
-.cc-it-n.cc-it-mudo .cc-tagj{background:#b3aca4;}
-.cc-it-main{min-width:0;}
-.cc-it-nome{font-size:13px;font-weight:700;line-height:1.3;}.cc-it-x .cc-it-nome{font-weight:600;}
+.cc-mhd{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 14px 0;}
+.cc-mhd b{font-size:16px;}
+.cc-mrisk{display:flex;gap:6px;}
+.cc-mcnt2{font-size:11px;color:var(--muted);padding:2px 14px 9px;border-bottom:1px solid var(--border);}
+.cc-mbody{padding:2px 0;}
+.cc-day{display:flex;gap:10px;padding:7px 14px;}
+.cc-day+.cc-day{border-top:1px solid #f1eee9;}
+.cc-day-risco{background:#fffaf1;box-shadow:inset 3px 0 #E8930C;}.cc-day-total{background:#fdf3f3;box-shadow:inset 3px 0 #D23A3A;}
+.cc-dd{width:30px;flex:none;text-align:center;padding-top:1px;}
+.cc-dd b{display:block;font-size:16px;line-height:1.1;}.cc-dd span{font-size:9.5px;color:var(--muted);text-transform:uppercase;font-weight:700;}
+.cc-day-total .cc-dd b{color:#C62F2F;}.cc-day-risco .cc-dd b{color:#B86A06;}
+.cc-items{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;}
+.cc-it{display:flex;gap:8px;align-items:flex-start;padding:3px 6px;border-radius:6px;}
+.cc-it-n{background:#FFF3EA;}
+.cc-it-n.cc-it-mudo{background:none;opacity:.55;}
+.cc-src{flex:none;width:30px;text-align:center;font-size:9px;font-weight:800;letter-spacing:.03em;border-radius:4px;padding:2px 0;margin-top:1px;}
+.cc-src-n{background:var(--orange);color:#fff;}
+.cc-src-m{background:#E1EDE6;color:#1F5E4A;}
+.cc-src-x{background:#EDF1F7;color:#4A6488;}
+.cc-it-n.cc-it-mudo .cc-src-n{background:#c8c2ba;}
+.cc-it-main{flex:1;min-width:0;line-height:1.3;}
+.cc-it-nome{font-size:12.5px;font-weight:500;}
+.cc-it-n .cc-it-nome{font-weight:700;}
 .cc-it-nome a{color:inherit;text-decoration:none;}.cc-it-nome a:hover{text-decoration:underline;}
-.cc-it-sub{font-size:11px;color:var(--muted);line-height:1.6;}
-.cc-it-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px;}
-.cc-it-tags .cc-badge{white-space:normal;}
+.cc-it-sub{font-size:11px;color:var(--muted);margin-left:6px;}
+.cc-it-dir{flex:none;display:flex;gap:6px;align-items:center;margin-top:1px;}
+.cc-st{font-size:10px;font-weight:700;color:var(--muted);width:12px;text-align:center;}
+.cc-rk{font-size:10.5px;font-weight:700;white-space:nowrap;}
+.cc-rk-total{color:#C62F2F;}.cc-rk-risco{color:#B86A06;}
+.cc-novo{font-size:9.5px;font-weight:700;color:#fff;background:#3B6FB6;border-radius:10px;padding:1px 6px;}
+.cc-jbxq{font-size:9.5px;font-weight:700;color:#b84a07;background:#FFE6D5;border-radius:10px;padding:1px 6px;}
+.cc-leg{text-transform:none;letter-spacing:0;font-weight:500;color:var(--text);margin-left:10px;display:inline-flex;align-items:center;gap:5px;}
 .cc-dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none;margin-top:4px;}
 .cc-c-main{min-width:0;}.cc-c-nome{font-size:13.5px;font-weight:700;}.cc-c-nome a{color:inherit;text-decoration:none;}.cc-c-nome a:hover{text-decoration:underline;}
 .cc-c-sub{font-size:11.5px;color:var(--muted);}
@@ -11983,48 +11981,41 @@ function ccCardExt(x,minVisto){
     +(tags?'<div class="cc-tags">'+tags+'</div>':'')+'</div></div>';
 }
 
-function ccItemNosso(n){
-  const e=n.ev, cls=n.corrida?(n.nivel?(' cc-it-'+n.nivel):''):' cc-it-mudo';
-  const per=n.b>n.a?(' → '+fmtDS(ccIso(n.b)).slice(0,5)):'';
-  let tags='';
-  if(n.nivel==='total') tags+='<span class="cc-badge cc-b-total">⛔ Risco total</span>';
-  else if(n.nivel==='risco') tags+='<span class="cc-badge cc-b-risco">⚠ Risco</span>';
-  if(!n.corrida) tags+='<span class="cc-badge cc-b-mudo">'+(e.tipo==='beach'?'Beach Tennis · sem checagem':'sem checagem')+'</span>';
-  else if(n.noVC) tags+='<span class="cc-badge cc-b-ok" title="No Vai Correndo como “'+ccEsc(n.noVC.x.nome)+'”">✓ no Vai Correndo</span>';
-  else tags+='<span class="cc-badge cc-b-mudo">fora do Vai Correndo</span>';
-  return '<div class="cc-it cc-it-n'+cls+'"><span class="cc-tagj">JBX</span><div class="cc-it-main"><div class="cc-it-nome">'+ccEsc(e.evento||'Evento')+per+'</div>'
-    +'<div class="cc-it-sub">'+ccEsc(e.cidade||'')+(e.publico?' · '+fmt(e.publico)+' atletas':'')+'</div>'+(tags?'<div class="cc-it-tags">'+tags+'</div>':'')+'</div></div>';
+function ccCidade(c){ c=String(c||'').trim(); return /^ribeir[aã]o preto(\/sp)?$/i.test(c)?'':c.replace(/\/SP$/,''); }
+function ccRiscoTxt(o){
+  if(!o.nivel) return '';
+  return '<span class="cc-rk cc-rk-'+o.nivel+'">'+(o.nivel==='total'?'mesmo dia':'dia vizinho')+'</span>';
 }
-const CC_MK_COR={'brunch run':'#A87A2E','after run':'#C2477A','sym festival':'#2E8B6E','power race':'#4A6FB5','tennis club':'#7B5BB5'};
+function ccLinha(src,nome,sub,dir,cls,title){
+  return '<div class="cc-it cc-it-'+src+(cls||'')+'"'+(title?' title="'+ccEsc(title)+'"':'')+'><span class="cc-src cc-src-'+src+'">'+({n:'JBX',m:'MK',x:'VC'}[src])+'</span>'
+    +'<div class="cc-it-main"><span class="cc-it-nome">'+nome+'</span>'+(sub?'<span class="cc-it-sub">'+sub+'</span>':'')+'</div>'
+    +(dir?'<span class="cc-it-dir">'+dir+'</span>':'')+'</div>';
+}
+function ccItemNosso(n){
+  const e=n.ev, per=n.b>n.a?(' → '+fmtDS(ccIso(n.b)).slice(0,5)):'';
+  const t=[(e.cidade||'')+(e.publico?' · '+fmt(e.publico)+' atletas':'')];
+  if(!n.corrida) t.push((e.tipo==='beach'?'Beach Tennis':'Evento')+' — fora da checagem de conflito');
+  else t.push(n.noVC?'Está no Vai Correndo':'Não está no Vai Correndo');
+  const dir=n.corrida?(n.nivel?'<span class="cc-rk cc-rk-'+n.nivel+'">'+(n.nivel==='total'?'⛔ risco total':'⚠ risco')+'</span>':''):'';
+  return ccLinha('n',ccEsc(e.evento||'Evento')+per,ccEsc(ccCidade(e.cidade)),dir,n.corrida?'':' cc-it-mudo',t.join('\n'));
+}
 const CC_MK_ST={C:'confirmado',R:'data confirmada, produto proposto',P:'proposta de planejamento'};
-const CC_MK_STC={C:'Confirmado',R:'Data confirmada',P:'Proposta'};
 function ccNomeExt(r){return (r.nome||'')+(r.obs?' · '+r.obs:'');}
 function ccItemMk(x){
-  const r=x.x, cor=CC_MK_COR[String(r.marca||r.nome||'').toLowerCase()]||'#2E8B6E';
-  const cls=x.semCheck?' cc-it-mudo':(x.nivel?(' cc-it-'+x.nivel):'');
-  let tags='';
-  if(r.status) tags+='<span class="cc-badge cc-b-st" title="'+ccEsc(CC_MK_ST[r.status]||'')+'">'+ccEsc(CC_MK_STC[r.status]||r.status)+'</span>';
-  if(x.nivel==='total') tags+='<span class="cc-badge cc-b-total">⛔ mesmo dia</span>';
-  else if(x.nivel==='risco') tags+='<span class="cc-badge cc-b-risco">⚠ '+ccQuando(x.conf[0].g,x.a,x.conf[0].n.a)+' da '+ccEsc(x.conf[0].n.ev.evento)+'</span>';
-  if(x.semCheck) tags+='<span class="cc-badge cc-b-mudo">sem checagem</span>';
-  if(x.vcDup) tags+='<span class="cc-badge cc-b-vc" title="No Vai Correndo como “'+ccEsc(x.vcDup.x.nome)+'”">também no Vai Correndo</span>';
-  const per=(x.b!=null&&x.b>x.a)?(' → '+fmtDS(ccIso(x.b)).slice(0,5)):'';
-  return '<div class="cc-it cc-it-m'+cls+'" style="--mk:'+cor+'"><span class="cc-tagm">MONKEYS</span><div class="cc-it-main"><div class="cc-it-nome"><span style="color:'+cor+'">'+ccEsc(r.nome)+'</span>'+(r.obs?' <span class="cc-it-obs">'+ccEsc(r.obs)+'</span>':'')+per+'</div>'
-    +'<div class="cc-it-sub">'+ccEsc(r.cidade||'')+'</div>'+(tags?'<div class="cc-it-tags">'+tags+'</div>':'')+'</div></div>';
+  const r=x.x, per=(x.b!=null&&x.b>x.a)?(' → '+fmtDS(ccIso(x.b)).slice(0,5)):'';
+  const sub=[r.obs,ccCidade(r.cidade)].filter(Boolean).map(ccEsc).join(' · ');
+  const st=r.status?'<span class="cc-st" title="'+ccEsc(CC_MK_ST[r.status]||'')+'">'+ccEsc(r.status)+'</span>':'';
+  const t='Monkeys · '+(CC_MK_ST[r.status]||'')+(x.vcDup?'\nTambém no Vai Correndo':'');
+  return ccLinha('m',ccEsc(r.nome)+per,sub,ccRiscoTxt(x)+st,'',t);
 }
 function ccItemExt(x,minVisto){
   if(x.mk) return ccItemMk(x);
-  const r=x.x, cls=x.nivel?(' cc-it-'+x.nivel):'';
-  let tags='';
-  if(x.nivel==='total') tags+='<span class="cc-badge cc-b-total">⛔ mesmo dia</span>';
-  else if(x.nivel==='risco') tags+='<span class="cc-badge cc-b-risco">⚠ '+ccQuando(x.conf[0].g,x.a,x.conf[0].n.a)+' da '+ccEsc(x.conf[0].n.ev.evento)+'</span>';
-  if(x.jbx) tags+='<span class="cc-badge cc-b-jbx" title="Leva o nome JBX mas não está no nosso Calendário nesta data">JBX? não está no calendário</span>';
+  const r=x.x, per=(x.b!=null&&x.b>x.a)?(' → '+fmtDS(ccIso(x.b)).slice(0,5)):'';
   const pv=r.primeiro_visto?Date.parse(r.primeiro_visto):0;
-  if(pv && minVisto && pv-minVisto>36e5 && Date.now()-pv<7*864e5) tags+='<span class="cc-badge cc-b-novo">Novo</span>';
-  const per=(x.b!=null&&x.b>x.a)?(' → '+fmtDS(ccIso(x.b)).slice(0,5)):'';
-  return '<div class="cc-it cc-it-x'+cls+'"><i class="cc-dot" style="background:#3B6FB6"></i><div class="cc-it-main"><div class="cc-it-nome">'
-    +(r.link?'<a href="'+ccEsc(r.link)+'" target="_blank" rel="noopener">'+ccEsc(r.nome)+' ↗</a>':ccEsc(r.nome))+per+'</div>'
-    +'<div class="cc-it-sub">'+ccEsc(r.cidade||'')+'</div>'+(tags?'<div class="cc-it-tags">'+tags+'</div>':'')+'</div></div>';
+  const novo=(pv && minVisto && pv-minVisto>36e5 && Date.now()-pv<7*864e5)?'<span class="cc-novo">novo</span>':'';
+  const jbx=x.jbx?'<span class="cc-jbxq" title="Leva o nome JBX mas não está no nosso Calendário nesta data">JBX?</span>':'';
+  const nome=(r.link?'<a href="'+ccEsc(r.link)+'" target="_blank" rel="noopener">'+ccEsc(r.nome)+'</a>':ccEsc(r.nome))+per;
+  return ccLinha('x',nome,ccEsc(ccCidade(r.cidade)),jbx+novo+ccRiscoTxt(x),'','Vai Correndo · '+(r.cidade||''));
 }
 
 function ccRender(){
@@ -12069,7 +12060,7 @@ function ccRender(){
       h+='<div class="cc-al cc-'+n.nivel+'"><div class="cc-al-hd"><span class="cc-badge cc-b-'+n.nivel+'">'+(n.nivel==='total'?'⛔ Risco total':'⚠ Risco')+'</span><span class="cc-al-dt">'+fmtDS(ccIso(n.a))+' · '+CC_WD[new Date(n.a*864e5).getUTCDay()]+'</span></div>'
         +'<div class="cc-al-nome">'+ccEsc(n.ev.evento)+'</div><ul>';
       n.conf.forEach(function(c){
-        h+='<li><b class="cc-q-'+c.nivel+'">'+ccQuando(c.g,c.x.a,n.a)+'</b> '+fmtDS(ccIso(c.x.a)).slice(0,5)+' — '+(c.x.mk?'<span class="cc-tagm">MONKEYS</span> ':'')+ccEsc(ccNomeExt(c.x.x))+' <span>('+ccEsc(c.x.x.cidade||'')+')</span></li>';
+        h+='<li><b class="cc-q-'+c.nivel+'">'+ccQuando(c.g,c.x.a,n.a)+'</b> '+fmtDS(ccIso(c.x.a)).slice(0,5)+' — '+(c.x.mk?'<span class="cc-src cc-src-m" style="display:inline-block">MK</span> ':'<span class="cc-src cc-src-x" style="display:inline-block">VC</span> ')+ccEsc(ccNomeExt(c.x.x))+' <span>('+ccEsc(c.x.x.cidade||'')+')</span></li>';
       });
       h+='</ul></div>';
     });
@@ -12077,7 +12068,7 @@ function ccRender(){
   }
 
   // linha do tempo — um card por mês
-  h+='<div class="cc-sec cc-sec-flex"><span>Linha do tempo · <span class="cc-leg"><span class="cc-tagj">JBX</span> nosso evento</span> <span class="cc-leg"><span class="cc-tagm">MONKEYS</span> C confirmado · R data confirmada · P proposta</span> <span class="cc-leg"><i class="cc-dot" style="background:#3B6FB6"></i>Vai Correndo</span></span><label class="cc-chk"><input type="checkbox" '+(_ccSoRisco?'checked':'')+' onchange="ccToggleRisco(this.checked)"> só datas com risco</label></div>';
+  h+='<div class="cc-sec cc-sec-flex"><span>Linha do tempo · <span class="cc-leg"><span class="cc-src cc-src-n">JBX</span>nosso</span><span class="cc-leg"><span class="cc-src cc-src-m">MK</span>Monkeys (C confirmado · R data confirmada · P proposta)</span><span class="cc-leg"><span class="cc-src cc-src-x">VC</span>Vai Correndo</span></span><label class="cc-chk"><input type="checkbox" '+(_ccSoRisco?'checked':'')+' onchange="ccToggleRisco(this.checked)"> só datas com risco</label></div>';
   if(!lista.length){
     h+='<div class="empty-state">'+(_ccSoRisco?'Nenhuma data com risco neste período. 🎉':'Nada neste período.')+(String(_calYear)==='2026'?' O calendário do Vai Correndo é de 2027 — <a href="#" onclick="calSetYear(2027);return false;">ver 2027</a>.':'')+'</div>';
   }else{
@@ -12089,12 +12080,10 @@ function ccRender(){
       let nJ=0,nM=0,nX=0,nT=0,nR=0;
       ds.forEach(function(sd){ nJ+=sd.n.length; nM+=sd.m.length; nX+=sd.x.length; sd.n.forEach(function(n){ if(n.nivel==='total')nT++; else if(n.nivel==='risco')nR++; }); });
       const mn=nT?'total':(nR?'risco':'');
-      h+='<div class="cc-mcard'+(mn?' cc-m-'+mn:'')+'"><div class="cc-mhd"><div><b>'+CC_MES[+mk.slice(5,7)-1]+'</b> <span>'+mk.slice(0,4)+'</span></div><div class="cc-mcnt">'
-        +(nJ?'<span class="cc-pill cc-pill-j">'+nJ+' JBX</span>':'')
-        +(nM?'<span class="cc-pill cc-pill-m">'+nM+' Monkeys</span>':'')
-        +(nX?'<span class="cc-pill cc-pill-x">'+nX+' outra'+(nX>1?'s':'')+'</span>':'')
-        +(nT?'<span class="cc-pill cc-pill-t">'+nT+' risco total</span>':'')+(nR?'<span class="cc-pill cc-pill-r">'+nR+' risco</span>':'')
-        +'</div></div><div class="cc-mbody">';
+      const cnt=[nJ?nJ+' JBX':'',nM?nM+' Monkeys':'',nX?nX+(nX>1?' outras':' outra'):''].filter(Boolean).join(' · ');
+      h+='<div class="cc-mcard'+(mn?' cc-m-'+mn:'')+'"><div class="cc-mhd"><div><b>'+CC_MES[+mk.slice(5,7)-1]+'</b></div>'
+        +(nT||nR?'<div class="cc-mrisk">'+(nT?'<span class="cc-rk cc-rk-total">⛔ '+nT+'</span>':'')+(nR?'<span class="cc-rk cc-rk-risco">⚠ '+nR+'</span>':'')+'</div>':'')
+        +'</div><div class="cc-mcnt2">'+cnt+'</div><div class="cc-mbody">';
       ds.forEach(function(sd){
         const iso=ccIso(sd.d);
         h+='<div class="cc-day'+(sd.nivel?' cc-day-'+sd.nivel:'')+'"><div class="cc-dd"><b>'+iso.slice(8,10)+'</b><span>'+CC_WD[new Date(sd.d*864e5).getUTCDay()]+'</span></div><div class="cc-items">'
