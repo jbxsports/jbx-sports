@@ -17715,7 +17715,7 @@ function patSocCopiar(){
 }
 
 /* ══════════ PAINEL DE COTAS + MOCKUP DA CAMISETA ══════════
-   12 espaços por evento (Apresentador, Naming Rights, 2 Ouro, 2 Prata, 8 Bronze)
+   18 espaços por evento (Apresentador, Naming Rights, 2 Ouro, 2 Prata, 12 Bronze)
    e camiseta frente/verso onde cada logo é arrastada para a posição.
    Banco: pat_painel (evento_id, dados jsonb) via pat_painel_ler / pat_painel_salvar. */
 const PNL_SLOTS=[
@@ -17732,7 +17732,11 @@ const PNL_SLOTS=[
   {id:'bronze5',     t:'Bronze 5',      g:'bronze',cor:'#b4693e',w:12},
   {id:'bronze6',     t:'Bronze 6',      g:'bronze',cor:'#b4693e',w:12},
   {id:'bronze7',     t:'Bronze 7',      g:'bronze',cor:'#b4693e',w:12},
-  {id:'bronze8',     t:'Bronze 8',      g:'bronze',cor:'#b4693e',w:12}
+  {id:'bronze8',     t:'Bronze 8',      g:'bronze',cor:'#b4693e',w:12},
+  {id:'bronze9',     t:'Bronze 9',       g:'bronze',cor:'#b4693e',w:12},
+  {id:'bronze10',    t:'Bronze 10',      g:'bronze',cor:'#b4693e',w:12},
+  {id:'bronze11',    t:'Bronze 11',      g:'bronze',cor:'#b4693e',w:12},
+  {id:'bronze12',    t:'Bronze 12',      g:'bronze',cor:'#b4693e',w:12}
 ];
 const PNL_GRUPOS=[
   {g:'topo',t:'Apresentador e Naming Rights'},
@@ -17773,9 +17777,13 @@ const PNL_LAYOUT_PADRAO={
   bronze5:     {lado:'costas',x:38.6,y:32.3,w:7.6},
   bronze6:     {lado:'costas',x:48.5,y:32.3,w:7.6},
   bronze7:     {lado:'costas',x:59.0,y:32.3,w:7.6},
-  bronze8:     {lado:'costas',x:69.6,y:32.3,w:7.6}
+  bronze8:     {lado:'costas',x:69.6,y:32.3,w:7.6},
+  bronze9:     {lado:'costas',x:38.6,y:39.2,w:7.6},
+  bronze10:    {lado:'costas',x:48.5,y:39.2,w:7.6},
+  bronze11:    {lado:'costas',x:59.0,y:39.2,w:7.6},
+  bronze12:    {lado:'costas',x:69.6,y:39.2,w:7.6}
 };
-const PNL_SIGLA={apresentador:'AP',naming:'NR',ouro1:'O1',ouro2:'O2',prata1:'P1',prata2:'P2',bronze1:'B1',bronze2:'B2',bronze3:'B3',bronze4:'B4',bronze5:'B5',bronze6:'B6',bronze7:'B7',bronze8:'B8'};
+const PNL_SIGLA={apresentador:'AP',naming:'NR',ouro1:'O1',ouro2:'O2',prata1:'P1',prata2:'P2',bronze1:'B1',bronze2:'B2',bronze3:'B3',bronze4:'B4',bronze5:'B5',bronze6:'B6',bronze7:'B7',bronze8:'B8',bronze9:'B9',bronze10:'B10',bronze11:'B11',bronze12:'B12'};
 function pnlLayoutPadrao(){ return JSON.parse(JSON.stringify(PNL_LAYOUT_PADRAO)); }
 function pnlResetPosicoes(){
   if(!pnlDados)return;
@@ -18134,7 +18142,7 @@ function pnlPuxarFunil(){
   const fech=(patDados.oportunidades||[]).filter(o=>String(o.evento_id)===String(pnlEvSel)&&o.etapa==='fechado')
     .sort((a,b)=>Number(b.valor_estimado||0)-Number(a.valor_estimado||0));
   const usadas=Object.values(pnlDados.slots).filter(Boolean).map(String);
-  const mapa={master:['apresentador'],ouro:['ouro1','ouro2'],prata:['prata1','prata2'],bronze:['bronze1','bronze2','bronze3','bronze4','bronze5','bronze6','bronze7','bronze8']};
+  const mapa={master:['apresentador'],ouro:['ouro1','ouro2'],prata:['prata1','prata2'],bronze:['bronze1','bronze2','bronze3','bronze4','bronze5','bronze6','bronze7','bronze8','bronze9','bronze10','bronze11','bronze12']};
   let n=0;
   fech.forEach(function(o){
     if(usadas.indexOf(String(o.marca_id))!==-1||!patMarca(o.marca_id))return;
@@ -19351,12 +19359,12 @@ const PT_ENTREGAVEIS=[
 ];
 let patEntreg={};
 /* ══════════ ENTREGÁVEIS → POSIÇÃO NA CAMISETA ══════════
-   No "Logo na camiseta" do fechamento, o mockup mostra os 14 espaços do Painel de cotas;
+   No "Logo na camiseta" do fechamento, o mockup mostra os 18 espaços do Painel de cotas;
    clica no local e marca com X. Ao salvar, a marca entra naquele espaço do painel do evento
    e Frente/Costas/Manga são marcados sozinhos. */
 let patCamPainel=null; /* dados do painel do evento aberto (null = pacote/sem evento) */
 const PAT_CAM_SUGESTAO={master:['apresentador'],parceiro:['naming'],ouro:['ouro1','ouro2'],prata:['prata1','prata2'],
-  bronze:['bronze1','bronze2','bronze3','bronze4','bronze5','bronze6','bronze7','bronze8']};
+  bronze:['bronze1','bronze2','bronze3','bronze4','bronze5','bronze6','bronze7','bronze8','bronze9','bronze10','bronze11','bronze12']};
 function patCamPos(slot){
   const d=patCamPainel;
   return (d&&d.pos&&d.pos[slot])||PNL_LAYOUT_PADRAO[slot]||null;
