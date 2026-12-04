@@ -1859,8 +1859,16 @@ table.ck-grid tfoot textarea:focus{outline:none;border-color:var(--orange);}
 .dir-k .v{font-size:22px;font-weight:700;letter-spacing:-.5px;color:var(--text);}
 .dir-k .s{font-size:12px;color:var(--muted);margin-top:4px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;}
 .dir-k .s b{color:var(--text);}
-.dir-res2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.dir-res2{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;}
+.dir-res2.tres{grid-template-columns:1fr 1.25fr 1fr;}
 .dir-res2 .apos{border-left:1px solid rgba(255,117,31,.3);padding-left:12px;}
+.dir-res2 .apos .v{font-size:30px;}
+.dir-res2 .prs3{border-left:1px dashed rgba(234,88,12,.45);padding-left:12px;}
+.dir-res2 .prs3 .v{color:#c2410c;}
+.dir-res2 .prs3 .s{color:#c2410c;}
+.dir-kpis.res3{grid-template-columns:1fr 1fr 2fr 1fr;}
+@media(max-width:1100px){.dir-kpis.res3{grid-template-columns:repeat(2,1fr);}.dir-kpis.res3 .dir-k.destaque{grid-column:1/-1;}}
+@media(max-width:640px){.dir-kpis.res3{grid-template-columns:1fr;}.dir-res2.tres{grid-template-columns:1fr;}.dir-res2 .apos,.dir-res2 .prs3{border-left:0;padding-left:0;}}
 .dir-res2 .s{margin-top:2px;font-weight:700;}
 .dir-mes{margin-top:6px;display:inline-block;font-size:13px;font-weight:700;color:#15803d;background:rgba(22,163,74,.10);border-radius:7px;padding:3px 8px;}
 .dir-mes span{font-weight:400;color:var(--muted);font-size:11.5px;}
@@ -14126,7 +14134,7 @@ function dirRender(){
   const entAtl = T.projQ ? T.projEnt / T.projQ : 0, despAtl = T.projQ ? T.projDesp / T.projQ : 0;
   const custoAtlMed = T.projQ ? T.custo / T.projQ : 0, nfAtl = T.projQ ? T.nf / T.projQ : 0;
   const semCusto = L.filter(function(c){ return !c.custoAtl; }).length;
-  h += '<div class="dir-kpis">' +
+  h += '<div class="dir-kpis' + (escAno && T.prosp ? ' res3' : '') + '">' +
     /* cabeçalho = ano inteiro (projeção). O executado até agora fica na linha de total da tabela. */
     '<div class="dir-k"><div class="t">Faturamento total (ano)</div><div class="v">' + dirR(T.projEnt) + '</div>' +
       '<div class="dir-atl"><span>Inscrições <small>(' + fmt(T.projQ) + ' insc.)</small></span><b>' + dirR(T.projInsR || 0) + '</b></div>' +
@@ -14137,11 +14145,13 @@ function dirRender(){
       '<div class="s">Custos ' + dirR(T.custo) + ' · NF do patrocínio ' + dirR(T.nf) + '</div>' +
       (semCusto ? '<div class="s"><b class="neg">' + semCusto + ' evento(s) sem custo por atleta</b></div>' : '') + '</div>' +
     (escAno
-      ? '<div class="dir-k destaque"><div class="t">Resultado dos eventos (ano)</div><div class="dir-res2">' +
+      ? '<div class="dir-k destaque"><div class="t">Resultado dos eventos (ano)</div><div class="dir-res2' + (T.prosp ? ' tres' : '') + '">' +
           '<div><div class="v ' + (T.projRes < 0 ? 'neg' : 'pos') + '">' + dirR(T.projRes) + '</div><div class="s">projetado</div></div>' +
           '<div class="apos"><div class="v ' + ((T.projRes - escAno) < 0 ? 'neg' : 'pos') + '">' + dirR(T.projRes - escAno) + '</div><div class="s">após escritório</div>' +
           '<div class="dir-mes">≈ ' + dirR((T.projRes - escAno) / 12) + ' <span>por mês</span></div></div>' +
-        '</div><div class="s">escritório ' + dirR(escAno) + ' no ano</div>' + dirKpiProsp(T, escAno) + '</div>'
+          (T.prosp ? '<div class="prs3" title="Nos eventos com prospecção, o patrocínio passa a ser captado + prospecção (' + dirR(T.prosp) + ' em prospecção) quando isso passa da meta, com NF sobre esse total"><div class="v">' + dirR(T.projRes2 - escAno) + '</div><div class="s">c/ prospecção (após escritório)</div>' +
+            '<div class="dir-mes prs">≈ ' + dirR((T.projRes2 - escAno) / 12) + ' <span>por mês</span></div></div>' : '') +
+        '</div><div class="s">escritório ' + dirR(escAno) + ' no ano' + (T.prosp ? ' · ' + dirR(T.prosp) + ' em prospecção' : '') + '</div></div>'
       : '<div class="dir-k destaque"><div class="t">Resultado dos eventos (ano)</div><div class="v ' + (T.projRes < 0 ? 'neg' : 'pos') + '">' + dirR(T.projRes) + '</div>' +
         '<div class="s">resultado projetado do ano</div>' + dirKpiProsp(T, 0) + '</div>') +
     '<div class="dir-k"><div class="t">Por atleta (projeção)</div>' +
