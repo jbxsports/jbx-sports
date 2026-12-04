@@ -18806,13 +18806,6 @@ function pprHtml(evs){
       const cls='c'+(c.manual?' pr':(c.mk?' ok':''))+(rk?' rk':'');
       const cor=c.manual&&c.key?pprCorDe(c.key):'';
       const corA=c.alt&&c.alt.key?pprCorDe(c.alt.key):'';
-      let cfT='';
-      [c.mk,c.alt&&c.alt.mk].forEach(mk=>{
-        if(cfT||!(mk&&mk.id&&mk.segmento&&ramoExclusivo(mk.segmento)))return;
-        const oc=(occ||(occ=ramoOcupacao(ev.id)))[mk.segmento]||[];
-        const outros=oc.filter(x=>x.mid!==String(mk.id)&&!(c.alt&&c.alt.mk&&c.mk&&[String(c.mk.id),String(c.alt.mk.id)].indexOf(x.mid)!==-1));
-        if(outros.length) cfT=mk.segmento+': também '+outros.map(x=>x.nome+(x.est==='fechado'?' (fechado)':' (negociando)')).join(', ');
-      });
       /* legenda por empresa: cada uma soma o próprio valor (é o que está negociando) */
       if(cor){ const e=emp[c.key]||(emp[c.key]={nome:c.nome,cor:cor,n:0,v:0}); e.n++; e.v+=c.alt?c.valor1:c.valor; }
       if(c.alt&&corA){ const e=emp[c.alt.key]||(emp[c.alt.key]={nome:c.alt.nome,cor:corA,n:0,v:0}); e.n++; e.v+=c.alt.valor; }
@@ -18833,7 +18826,7 @@ function pprHtml(evs){
       }
       const tit=c.alt?patEsc(c.nome)+' × '+patEsc(c.alt.nome)+' (em disputa) · ':(c.nome?patEsc(c.nome)+' · ':'');
       h+='<td class="'+cls+'"'+st+' onclick="pprAbrir(\''+patEsc(ev.id)+'\',\''+s.id+'\')" title="'+tit+'Clique para simular esta vaga">'
-        +corpo+(cfT?'<div class="ppr-cf" title="'+patEsc(cfT)+'">⚠ conflito de ramo</div>':'')+(rk?'<div class="rkt">🎽 Retirada de kit</div>':'')+'</td>';
+        +corpo+(rk?'<div class="rkt">🎽 Retirada de kit</div>':'')+'</td>';
     });
     const meta=Number(ev.meta)||0, sim=of+neg;
     gPot+=pot; gMeta+=meta; gOf+=of; gNeg+=neg; nOf+=no; nNeg+=nn;
