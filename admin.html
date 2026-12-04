@@ -18275,7 +18275,7 @@ function pnlImprimir(){
     const s=pnlSlot(id), mk=id==='evento'?null:pnlMarcaDoSlot(id), p=pnlDados.pos[id];
     return '<tr><td><i style="background:'+s.cor+'"></i>'+patEsc(s.t)+'</td><td>'+(id==='evento'?patEsc(ev?ev.nome:''):(mk?patEsc(mk.nome):'<em>vago</em>'))+'</td><td>'+(p.lado==='costas'?'Costas':'Frente')+'</td></tr>';
   }).join('');
-  const html='<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Painel de cotas — '+patEsc(ev?ev.nome:'Evento')+'</title>'
+  const html='<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Mockup camiseta — '+patEsc(ev?ev.nome:'Evento')+'</title>'
     +'<style>body{font-family:Ubuntu,Arial,sans-serif;color:#2a2520;margin:24px;}h1{font-size:22px;margin:0;}.sub{font-size:13px;color:#7a7068;margin:3px 0 18px;}'
     +PNL_CSS+'.pn-shirts{max-width:760px;margin:0 auto 18px;}.pn-slot{cursor:default;}.pg{page-break-before:always;}'
     +'table{border-collapse:collapse;width:100%;font-size:12px;margin-top:8px;}td{border-bottom:1px solid #eee;padding:5px 6px;}td i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;}'
@@ -18283,7 +18283,7 @@ function pnlImprimir(){
     +'<h1>Mockup da camiseta — '+patEsc(ev?ev.nome:'Evento')+'</h1><div class="sub">'+(ev&&ev.data?ev.data.split('-').reverse().join('/')+' · ':'')+'gerado em '+new Date().toLocaleDateString('pt-BR')+'</div>'
     +'<div class="pn-shirts">'+pnlCamisaHtml('frente',true)+pnlCamisaHtml('costas',true)+'</div>'
     +'<table>'+leg+'</table>'
-    +'<div class="pg"><h1>Painel de cotas — '+patEsc(ev?ev.nome:'Evento')+'</h1><div class="sub">&nbsp;</div>'+pnlBoardHtml(true)+'</div>'
+    +'<div class="pg"><h1>Mockup camiseta — '+patEsc(ev?ev.nome:'Evento')+'</h1><div class="sub">&nbsp;</div>'+pnlBoardHtml(true)+'</div>'
     +'</body></html>';
   w.document.open(); w.document.write(html); w.document.close();
   setTimeout(function(){ try{ w.focus(); w.print(); }catch(e){} },900);
@@ -18413,7 +18413,7 @@ function pnlGlobalRender(){
   });
   const pt=tp?Math.round(tv/tp*100):0;
   r+='</tbody><tfoot><tr><td>Total</td><td>'+te+'</td><td>'+tn+'</td><td>'+(te-tn)+'</td><td>'+pnlBRL(tp)+'</td><td class="v">'+pnlBRL(tv)+'</td><td>'+pnlBRL(Math.max(0,tp-tv))+'</td><td>'+pt+'%</td></tr></tfoot></table>'
-    +'<div class="pn-dica">Potencial = preço da tabela × espaços (o preço de cada cota se define dentro do Painel de cotas de cada evento). '
+    +'<div class="pn-dica">Potencial = preço da tabela × espaços (o preço de cada cota se define dentro do Mockup camiseta de cada evento). '
     +'Meta ajustada = meta de patrocínio do evento no Calendário. Realidade por evento = total fechado no funil; por cota = valor das marcas posicionadas na camiseta (valor do funil, marcado com •, ou preço da tabela).'
     +(ts?' <b style="color:#b45309">'+ts+' espaço(s) estão sem preço definido.</b>':'')+'</div>';
   cont.innerHTML=kpis+r+'<div class="pn-h" style="margin-top:22px">Cotas por evento</div>'+h+pprHtml(evs);
@@ -18638,7 +18638,7 @@ function ramRender(){
   });
   h+='</tbody></table></div>';
   if(ramFiltro==='ativos'&&parados.length) h+='<div class="pn-h" style="margin-top:18px">Ramos sem ninguém prospectando ('+parados.length+')</div><div class="rm-livres">'+parados.map(l=>'<span>'+patEsc(l.r)+'</span>').join('')+'</div>';
-  h+='<div class="pn-dica">Ramo de cada marca = campo Ramo no cadastro (Marcas). Um ramo marcado como exclusivo só pode ter uma marca por evento, em qualquer cota. No Painel de cotas oficial o sistema bloqueia uma segunda marca fechada do mesmo ramo; na prospecção permite, mas marca o conflito. Valores: fechado e negociação vêm do funil (valor estimado) e da simulação.</div>';
+  h+='<div class="pn-dica">Ramo de cada marca = campo Ramo no cadastro (Marcas). Um ramo marcado como exclusivo só pode ter uma marca por evento, em qualquer cota. No Mockup camiseta oficial o sistema bloqueia uma segunda marca fechada do mesmo ramo; na prospecção permite, mas marca o conflito. Valores: fechado e negociação vêm do funil (valor estimado) e da simulação.</div>';
   cont.innerHTML=h;
 }
 
@@ -19359,7 +19359,7 @@ const PT_ENTREGAVEIS=[
 ];
 let patEntreg={};
 /* ══════════ ENTREGÁVEIS → POSIÇÃO NA CAMISETA ══════════
-   No "Logo na camiseta" do fechamento, o mockup mostra os 18 espaços do Painel de cotas;
+   No "Logo na camiseta" do fechamento, o mockup mostra os 18 espaços do Mockup camiseta;
    clica no local e marca com X. Ao salvar, a marca entra naquele espaço do painel do evento
    e Frente/Costas/Manga são marcados sozinhos. */
 let patCamPainel=null; /* dados do painel do evento aberto (null = pacote/sem evento) */
@@ -19481,7 +19481,7 @@ async function patCamSalvar(pac){
     const a=await patCamAplicar(id,patOportAtual.marca_id,slot);
     if(a){ const e=patEventos.find(x=>String(x.id)===id); avisos.push((e?e.nome:id)+': '+a); }
   }
-  if(avisos.length) alert('Posição na camiseta não aplicada em:\n\n'+avisos.join('\n')+'\n\nAjuste no Painel de cotas.');
+  if(avisos.length) alert('Posição na camiseta não aplicada em:\n\n'+avisos.join('\n')+'\n\nAjuste no Mockup camiseta.');
 }
 
 function patEntregChave(){
@@ -19784,7 +19784,7 @@ const INI_ORG=[
   {id:'marcas',     rot:'Marcas',       ic:'🏷️', cor:'#06B6D4', sub:'Base de marcas', filhos:[
      {id:'funil',        rot:'Funil de patrocínio', ic:'🎯'},
      {id:'patpag',       rot:'Pagamentos',      ic:'💳'},
-     {id:'painel',       rot:'Painel de cotas', ic:'🎽'},
+     {id:'painel',       rot:'Mockup camiseta', ic:'🎽'},
      {id:'cotasglobal',  rot:'Resumo de cotas', ic:'📊'},
      {id:'ramos',        rot:'Ramos',           ic:'🧩'}]},
   {id:'diretoria',  rot:'Diretoria',    ic:'🏛️', cor:'#EAB308', sub:'Meta x real', tracejado:true, cima:true},
@@ -21644,7 +21644,7 @@ document.addEventListener('DOMContentLoaded',function(){
           <h1>Marcas</h1>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <button class="mkt-btn" onclick="showInner('patpag')">💳 Pagamentos</button>
-            <button class="mkt-btn" onclick="showInner('painel')">🎽 Painel de cotas</button>
+            <button class="mkt-btn" onclick="showInner('painel')">🎽 Mockup camiseta</button>
             <button class="mkt-btn" onclick="showInner('cotasglobal')">📊 Resumo de cotas</button>
             <button class="mkt-btn" onclick="showInner('ramos')">🧩 Ramos</button>
             <button class="mkt-btn" onclick="showInner('funil')">Funil de Patrocínio →</button>
@@ -21715,7 +21715,7 @@ document.addEventListener('DOMContentLoaded',function(){
             <button class="mkt-btn sm" onclick="showInner('marcas')">← Marcas</button>
             <h1>Funil de Patrocínio</h1>
             <button class="mkt-btn sm" onclick="showInner('patpag')">💳 Pagamentos</button>
-            <button class="mkt-btn sm" onclick="showInner('painel')">🎽 Painel de cotas</button>
+            <button class="mkt-btn sm" onclick="showInner('painel')">🎽 Mockup camiseta</button>
           </div>
           <select class="pt-sel grande" id="pt-evento" onchange="patTrocarEvento()"></select>
         </div>
@@ -22181,7 +22181,7 @@ document.addEventListener('DOMContentLoaded',function(){
         <div class="page-hd" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
           <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
             <button class="mkt-btn sm" onclick="showInner('marcas')">← Marcas</button>
-            <h1>Painel de cotas</h1>
+            <h1>Mockup camiseta</h1>
             <span id="pn-status" style="font-size:12.5px;color:var(--muted);"></span>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
@@ -22217,7 +22217,7 @@ document.addEventListener('DOMContentLoaded',function(){
       <div class="inner-screen" id="screen-cotasglobal">
         <div class="page-hd" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
           <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-            <button class="mkt-btn sm" onclick="showInner('painel')">← Painel de cotas</button>
+            <button class="mkt-btn sm" onclick="showInner('painel')">← Mockup camiseta</button>
             <h1>Resumo global de cotas</h1>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
