@@ -13904,10 +13904,12 @@ function dirCalc(ev){
   const projDesp = projCusto + projNF;
   const projRes = projEnt - projDesp;
   const recAtl = projQ ? projEnt / projQ : 0;
-  /* patrocínio extra da prospecção (simulação), já descontando a NF do evento */
+  /* c/ prospecção: o patrocínio deixa de ser a meta e passa a ser captado (funil) + simulação da prospecção,
+     com a NF sobre esse total (no lugar da NF sobre a meta) */
   const prosp = fechado ? 0 : (Number(dirProsp[id]) || 0);
   const prospNF = prosp * aliq;
-  const projRes2 = projRes + prosp - prospNF;
+  const patCP = realPat + prosp;
+  const projRes2 = prosp ? projRes - projPat + metaPat * aliq + patCP * (1 - aliq) : projRes;
   return {prosp:prosp, prospNF:prospNF, projRes2:projRes2, id:id, ev:ev, d:d, fechado:fechado, fonte:fonte,
     metaQ:metaQ, metaQdoCal:metaQdoCal, metaT:metaT, metaR:metaR,
     realQ:realQ, realT:realT, realR:realR,
@@ -14071,7 +14073,7 @@ async function dirEscSalvar(){
 
 function dirKpiProsp(T, esc){
   if (!T.prosp) return '';
-  return '<div class="prsl" title="Projetado + patrocínio em prospecção (' + dirR(T.prosp) + ') − NF desse patrocínio (' + dirR(T.prospNF) + ')"><span>c/ prospecção' + (esc ? ' (após escritório)' : '') + '<br><small>+' + dirR(T.prosp) + ' patrocínio − ' + dirR(T.prospNF) + ' NF</small></span><span style="text-align:right"><b>' + dirR(T.projRes2 - esc) + '</b>' + (esc ? '<br><span class="dir-mes prs">≈ ' + dirR((T.projRes2 - esc) / 12) + ' <span>por mês</span></span>' : '') + '</span></div>';
+  return '<div class="prsl" title="Nos eventos com prospecção, o patrocínio passa a ser captado + prospecção (' + dirR(T.prosp) + ' em prospecção) no lugar da meta, com NF sobre esse total"><span>c/ prospecção' + (esc ? ' (após escritório)' : '') + '<br><small>captado + ' + dirR(T.prosp) + ' em prospecção, no lugar da meta</small></span><span style="text-align:right"><b>' + dirR(T.projRes2 - esc) + '</b>' + (esc ? '<br><span class="dir-mes prs">≈ ' + dirR((T.projRes2 - esc) / 12) + ' <span>por mês</span></span>' : '') + '</span></div>';
 }
 function dirLinhas(){
   return dirCal.filter(function(e){ return dirAno === 'todos' || e.inicio.slice(0, 4) === dirAno; })
@@ -14152,7 +14154,7 @@ function dirRender(){
     h += '<div class="empty-state">Nenhum evento do Calendário neste período.</div>';
     el.innerHTML = h; dirGraficos([]); return;
   }
-  h += '<div class="dir-leg">Clique no evento para lançar metas, realizado e o custo por atleta. A <b>NF</b> é a alíquota do evento sobre a meta de patrocínio. <b>FOTOP</b> = inscritos × valor × %. <b>Cashback</b> = % sobre o faturamento de inscrições. <b>Projetado</b> = meta nos eventos futuros, real nos que já aconteceram. <b style="color:#c2410c">Prospecção</b> = patrocínio extra da simulação do Resumo de cotas (eventos futuros); <b style="color:#c2410c">c/ prospecção</b> = projetado + esse patrocínio − a NF dele.</div>';
+  h += '<div class="dir-leg">Clique no evento para lançar metas, realizado e o custo por atleta. A <b>NF</b> é a alíquota do evento sobre a meta de patrocínio. <b>FOTOP</b> = inscritos × valor × %. <b>Cashback</b> = % sobre o faturamento de inscrições. <b>Projetado</b> = meta nos eventos futuros, real nos que já aconteceram. <b style="color:#c2410c">Prospecção</b> = patrocínio extra da simulação do Resumo de cotas (eventos futuros); <b style="color:#c2410c">c/ prospecção</b> = projetado trocando a meta de patrocínio por captado + prospecção (com a NF sobre esse total).</div>';
   h += '<div class="dir-wrap"><table class="dir-t"><thead>' +
     '<tr class="g"><th rowspan="2" class="dir-c1">Evento</th>' +
     '<th colspan="3" class="gi">Inscrições</th><th colspan="6" class="gp">Patrocínio</th><th colspan="3" class="gf">FOTOP</th><th colspan="2" class="gc">Cashback</th><th class="gt">Receita total</th>' +
@@ -14161,7 +14163,7 @@ function dirRender(){
     '<th>Valor por atleta</th><th>%</th><th>Receita</th><th>%</th><th>Receita</th>' +
     '<th class="rec">Soma das receitas</th>' +
     '<th>Custo por atleta</th><th>Custo do evento</th>' +
-    '<th>Projetado</th><th class="res2" title="Projetado + patrocínio em prospecção − NF desse patrocínio">c/ prospecção</th></tr></thead><tbody>';
+    '<th>Projetado</th><th class="res2" title="Projetado com patrocínio = captado + prospecção (no lugar da meta), NF sobre esse total">c/ prospecção</th></tr></thead><tbody>';
   L.forEach(function(c){
     const e = c.ev;
     const q = c.projQ || 0;
@@ -14191,7 +14193,7 @@ function dirRender(){
       '<td class="dsp">' + (c.custoAtl ? '<b>' + dirR2(c.custoAtl) + '</b>' + (c.orc ? '<small class="dir-orc" title="Vem da aba Orçamentos: ' + propEsc(c.orc.nome) + ' — ' + propEsc(dirR(c.orc.total)) + ' ÷ ' + fmt(c.orc.atletas) + ' atletas. Clique para abrir." onclick="event.stopPropagation();dirAbrirOrc(\'' + propEsc(c.orc.id) + '\')">🧾 do orçamento</small>' : '') : '<span class="nd">a lançar</span>') + '</td>' +
       '<td class="dsp">' + (c.projCusto ? dirR(c.projCusto) + '<small>' + fmt(q) + ' × ' + dirR2(c.custoAtl) + '</small>' : '<span class="nd">—</span>') + '</td>' +
       '<td class="res ' + (c.projRes < 0 ? 'neg' : 'pos') + '">' + dirR(c.projRes) + '</td>' +
-      '<td class="res res2 ' + (c.projRes2 < 0 ? 'neg' : 'pos') + '">' + (c.prosp ? dirR(c.projRes2) + '<small>+' + dirR(c.projRes2 - c.projRes) + '</small>' : '<span class="nd">' + dirR(c.projRes) + '</span>') + '</td>' +
+      '<td class="res res2 ' + (c.projRes2 < 0 ? 'neg' : 'pos') + '" title="' + (c.prosp ? 'Patrocínio = captado ' + dirR(c.realPat) + ' + prospecção ' + dirR(c.prosp) + ' = ' + dirR(c.realPat + c.prosp) + ' (no lugar da meta ' + dirR(c.metaPat) + '), com NF sobre esse total' : '') + '">' + (c.prosp ? dirR(c.projRes2) + '<small>' + (c.projRes2 >= c.projRes ? '+' : '−') + dirR(Math.abs(c.projRes2 - c.projRes)) + ' vs projetado</small>' : '<span class="nd">' + dirR(c.projRes) + '</span>') + '</td>' +
       '</tr>';
   });
   h += '</tbody><tfoot><tr><td class="dir-c1">Total ' + (dirAno === 'todos' ? 'geral' : dirAno) + '<div class="cd">' + L.length + ' eventos</div></td>' +
