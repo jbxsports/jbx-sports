@@ -1870,6 +1870,21 @@ table.ck-grid tfoot textarea:focus{outline:none;border-color:var(--orange);}
 @media(max-width:1100px){.dir-kpis.res3{grid-template-columns:repeat(2,1fr);}.dir-kpis.res3 .dir-k.destaque{grid-column:1/-1;}}
 @media(max-width:640px){.dir-kpis.res3{grid-template-columns:1fr;}.dir-res2.tres{grid-template-columns:1fr;}.dir-res2 .apos,.dir-res2 .prs3{border-left:0;padding-left:0;}}
 .dir-res2 .s{margin-top:2px;font-weight:700;}
+.dir-rtop{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:2px 0 10px;}
+.dir-rtop .v{font-size:30px;}
+.dir-rtop .s{font-weight:700;}
+.dir-r3h{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+.dir-r3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.dir-r3 .c{border-radius:10px;padding:8px 10px;}
+.dir-r3 .l{font-size:12px;font-weight:700;}
+.dir-r3 .v{color:inherit;font-size:22px;font-weight:700;line-height:1.2;margin-top:2px;}
+.dir-r3 .m{font-size:17px;font-weight:700;margin-top:2px;}
+.dir-r3 .v span,.dir-r3 .m span{font-size:11.5px;font-weight:400;color:var(--muted);}
+.dir-r3 .cap{background:rgba(37,99,235,.08);color:#1d4ed8;}
+.dir-r3 .pro{background:rgba(22,163,74,.09);color:#15803d;}
+.dir-r3 .psp{background:rgba(234,88,12,.09);color:#c2410c;}
+.dir-r3 .v.neg{color:#c0392b;}
+@media(max-width:640px){.dir-r3{grid-template-columns:1fr;}}
 .dir-mes{margin-top:6px;display:inline-block;font-size:13px;font-weight:700;color:#15803d;background:rgba(22,163,74,.10);border-radius:7px;padding:3px 8px;}
 .dir-mes span{font-weight:400;color:var(--muted);font-size:11.5px;}
 .dir-atl{display:flex;justify-content:space-between;font-size:13px;padding:3px 0;}
@@ -14138,7 +14153,7 @@ function dirRender(){
   const entAtl = T.projQ ? T.projEnt / T.projQ : 0, despAtl = T.projQ ? T.projDesp / T.projQ : 0;
   const custoAtlMed = T.projQ ? T.custo / T.projQ : 0, nfAtl = T.projQ ? T.nf / T.projQ : 0;
   const semCusto = L.filter(function(c){ return !c.custoAtl; }).length;
-  h += '<div class="dir-kpis' + (escAno && T.prosp ? ' res3' : '') + '">' +
+  h += '<div class="dir-kpis res3">' +
     /* cabeçalho = ano inteiro (projeção). O executado até agora fica na linha de total da tabela. */
     '<div class="dir-k"><div class="t">Faturamento total (ano)</div><div class="v">' + dirR(T.projEnt) + '</div>' +
       '<div class="dir-atl"><span>Inscrições <small>(' + fmt(T.projQ) + ' insc.)</small></span><b>' + dirR(T.projInsR || 0) + '</b></div>' +
@@ -14148,16 +14163,7 @@ function dirRender(){
     '<div class="dir-k"><div class="t">Despesas (ano)</div><div class="v neg">' + dirR(T.projDesp) + '</div>' +
       '<div class="s">Custos ' + dirR(T.custo) + ' · NF do patrocínio ' + dirR(T.nf) + '</div>' +
       (semCusto ? '<div class="s"><b class="neg">' + semCusto + ' evento(s) sem custo por atleta</b></div>' : '') + '</div>' +
-    (escAno
-      ? '<div class="dir-k destaque"><div class="t">Resultado dos eventos (ano)</div><div class="dir-res2' + (T.prosp ? ' tres' : '') + '">' +
-          '<div><div class="v ' + (T.projRes < 0 ? 'neg' : 'pos') + '">' + dirR(T.projRes) + '</div><div class="s">projetado</div></div>' +
-          '<div class="apos"><div class="v ' + ((T.projRes - escAno) < 0 ? 'neg' : 'pos') + '">' + dirR(T.projRes - escAno) + '</div><div class="s">após escritório</div>' +
-          '<div class="dir-mes">≈ ' + dirR((T.projRes - escAno) / 12) + ' <span>por mês</span></div></div>' +
-          (T.prosp ? '<div class="prs3" title="Nos eventos com prospecção, o patrocínio passa a ser captado + prospecção (' + dirR(T.prosp) + ' em prospecção) quando isso passa da meta, com NF sobre esse total"><div class="v">' + dirR(T.projRes2 - escAno) + '</div><div class="s">c/ prospecção (após escritório)</div>' +
-            '<div class="dir-mes prs">≈ ' + dirR((T.projRes2 - escAno) / 12) + ' <span>por mês</span></div></div>' : '') +
-        '</div><div class="s">escritório ' + dirR(escAno) + ' no ano' + (T.prosp ? ' · ' + dirR(T.prosp) + ' em prospecção' : '') + '</div></div>'
-      : '<div class="dir-k destaque"><div class="t">Resultado dos eventos (ano)</div><div class="v ' + (T.projRes < 0 ? 'neg' : 'pos') + '">' + dirR(T.projRes) + '</div>' +
-        '<div class="s">resultado projetado do ano</div>' + dirKpiProsp(T, 0) + '</div>') +
+    dirKpiRes(T, escAno) +
     '<div class="dir-k"><div class="t">Por atleta (projeção)</div>' +
       '<div class="dir-atl"><span>Receita</span><b>' + dirR2(entAtl) + '</b></div>' +
       '<div class="dir-atl"><span>Custo</span><b class="neg">' + dirR2(custoAtlMed) + '</b></div>' +
@@ -14444,6 +14450,27 @@ async function dirSalvar(){
     dirRender();
   } catch (e) { alert('Não consegui salvar. Tente de novo.'); }
   btn.disabled = false;
+}
+
+/* card Resultado dos eventos (ano): em cima o resultado total sem escritório (projetado);
+   embaixo os 3 cenários (só captado · projetado/meta · c/ prospecção), já descontado o escritório, com valor anual e mensal */
+function dirKpiRes(T, esc){
+  esc = esc || 0;
+  const cel = function(cls, nome, tit, v){
+    v = v - esc;
+    return '<div class="c ' + cls + '" title="' + tit + '"><div class="l">' + nome + '</div>' +
+      '<div class="v ' + (v < 0 ? 'neg' : '') + '">' + dirR(v) + '<span> /ano</span></div>' +
+      '<div class="m">' + dirR(v / 12) + '<span> /mês</span></div></div>';
+  };
+  return '<div class="dir-k destaque"><div class="t">Resultado dos eventos (ano)</div>' +
+    '<div class="dir-rtop"><div class="v ' + (T.projRes < 0 ? 'neg' : 'pos') + '">' + dirR(T.projRes) + '</div>' +
+      '<div class="s">resultado total dos eventos (projetado), sem escritório</div></div>' +
+    '<div class="dir-r3h">' + (esc ? 'Após escritório (' + dirR(esc) + ' no ano)' : 'Cenários') + '</div>' +
+    '<div class="dir-r3">' +
+      cel('cap', 'Captado', 'Patrocínio = só o que já foi captado, NF sobre o captado', T.projResCap || 0) +
+      cel('pro', 'Projetado', 'Patrocínio = meta (ou o captado, se já passou da meta)', T.projRes) +
+      cel('psp', 'Prospectado', 'Patrocínio = captado + prospecção (' + dirR(T.prosp || 0) + ') quando passa da meta, NF sobre esse total', T.projRes2 || T.projRes) +
+    '</div></div>';
 }
 
 function dirExcel(){
