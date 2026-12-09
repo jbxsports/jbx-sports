@@ -1963,9 +1963,9 @@ table.dir-t{border-collapse:separate;border-spacing:0;width:100%;font-size:12.5p
 .dir-t tbody tr td:nth-child(17),.dir-t thead tr:nth-child(2) th:nth-child(16),.dir-t tbody tr td:nth-child(18),.dir-t thead tr:nth-child(2) th:nth-child(17){background:rgba(192,57,43,.06);}
 .dir-t tfoot tr:first-child td:nth-child(17),.dir-t tfoot tr:first-child td:nth-child(18){background:rgba(192,57,43,.16);}
 .dir-t thead tr:nth-child(2) th:nth-child(16),.dir-t thead tr:nth-child(2) th:nth-child(17){color:#c0392b;}
-.dir-t tbody tr td:nth-child(19),.dir-t thead tr:nth-child(2) th:nth-child(18){background:rgba(42,37,32,.06);}
-.dir-t tfoot tr:first-child td:nth-child(19){background:rgba(42,37,32,.16);}
-.dir-t thead tr:nth-child(2) th:nth-child(18){color:#2a2520;}
+.dir-t tbody tr td:nth-child(20),.dir-t thead tr:nth-child(2) th:nth-child(19){background:rgba(42,37,32,.06);}
+.dir-t tfoot tr:first-child td:nth-child(20){background:rgba(42,37,32,.16);}
+.dir-t thead tr:nth-child(2) th:nth-child(19){color:#2a2520;}
 .dir-t tbody tr td:nth-child(2),.dir-t tfoot tr:first-child td:nth-child(2),.dir-t thead tr:nth-child(2) th:nth-child(1),.dir-t tbody tr td:nth-child(5),.dir-t tfoot tr:first-child td:nth-child(5),.dir-t thead tr:nth-child(2) th:nth-child(4),.dir-t tbody tr td:nth-child(11),.dir-t tfoot tr:first-child td:nth-child(11),.dir-t thead tr:nth-child(2) th:nth-child(10),.dir-t tbody tr td:nth-child(14),.dir-t tfoot tr:first-child td:nth-child(14),.dir-t thead tr:nth-child(2) th:nth-child(13),.dir-t tbody tr td:nth-child(16),.dir-t tfoot tr:first-child td:nth-child(16),.dir-t thead tr:nth-child(2) th:nth-child(15),.dir-t tbody tr td:nth-child(17),.dir-t tfoot tr:first-child td:nth-child(17),.dir-t thead tr:nth-child(2) th:nth-child(16),.dir-t tbody tr td:nth-child(19),.dir-t tfoot tr:first-child td:nth-child(19),.dir-t thead tr:nth-child(2) th:nth-child(18){border-left:6px solid var(--card) !important;}
 .dir-t thead tr.g th+th{border-left:6px solid var(--card);}
 .dir-t thead tr.g th.gi{background:rgba(255,117,31,.12);color:#c2410c;}
@@ -1979,6 +1979,7 @@ table.dir-t{border-collapse:separate;border-spacing:0;width:100%;font-size:12.5p
 .dir-t thead th.prs{background:rgba(234,88,12,.14)!important;color:#c2410c!important;border-left:3px solid #ea580c;}
 .dir-t tfoot td.prs{background:rgba(234,88,12,.18)!important;}
 .dir-t td.res2{background:rgba(234,88,12,.08)!important;} .dir-t thead th.res2{background:rgba(234,88,12,.14)!important;color:#c2410c!important;} .dir-t tfoot tr:first-child td.res2{background:rgba(234,88,12,.18)!important;}
+.dir-t td.res3{background:rgba(37,99,235,.07)!important;} .dir-t thead th.res3{background:rgba(37,99,235,.13)!important;color:#1d4ed8!important;} .dir-t tfoot tr:first-child td.res3{background:rgba(37,99,235,.16)!important;}
 .dir-mes.prs{color:#c2410c;background:rgba(234,88,12,.10);margin-top:4px;}
 .dir-k .prsl{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(234,88,12,.4);font-size:12px;color:#c2410c;display:flex;justify-content:space-between;gap:8px;} .dir-k .prsl b{font-size:15px;}
 .dir-t tbody tr:hover td{box-shadow:inset 0 0 0 999px rgba(255,117,31,.06);}
@@ -13919,7 +13920,10 @@ function dirCalc(ev){
   /* nunca abaixo do projetado: se captado + prospecção não passar da meta, fica a meta */
   const patCP = realPat + prosp;
   const projRes2 = (prosp && patCP > projPat) ? projRes - projPat + metaPat * aliq + patCP * (1 - aliq) : projRes;
-  return {prosp:prosp, prospNF:prospNF, projRes2:projRes2, id:id, ev:ev, d:d, fechado:fechado, fonte:fonte,
+  /* só captado: patrocínio = apenas o captado (funil), sem meta nem prospecção, com a NF sobre o captado;
+     inscrições, FOTOP, cashback e custos iguais ao projetado */
+  const projResCap = projRes - projPat + metaPat * aliq + realPat * (1 - aliq);
+  return {prosp:prosp, prospNF:prospNF, projRes2:projRes2, projResCap:projResCap, id:id, ev:ev, d:d, fechado:fechado, fonte:fonte,
     metaQ:metaQ, metaQdoCal:metaQdoCal, metaT:metaT, metaR:metaR,
     realQ:realQ, realT:realT, realR:realR,
     metaPat:metaPat, realPat:realPat, patFunil:funil > 0, temAliq:dirN(d.inv_patrocinador) !== null && Number(d.inv_patrocinador) <= 100,
@@ -14109,7 +14113,7 @@ function dirRender(){
     T.resM += c.resM; T.projRes += c.projRes; T.projEnt += c.projEnt; T.projDesp += c.projDesp; T.projQ += c.projQ;
     T.metaEnt += c.metaEnt; T.despM += c.despM;
     T.projInsR = (T.projInsR || 0) + c.projInsR; T.projPat = (T.projPat || 0) + c.projPat;
-    T.prosp = (T.prosp || 0) + c.prosp; T.prospNF = (T.prospNF || 0) + c.prospNF; T.projRes2 = (T.projRes2 || 0) + c.projRes2;
+    T.prosp = (T.prosp || 0) + c.prosp; T.prospNF = (T.prospNF || 0) + c.prospNF; T.projRes2 = (T.projRes2 || 0) + c.projRes2; T.projResCap = (T.projResCap || 0) + c.projResCap;
   });
   const escMeses = dirAno === 'todos' ? [] : dirEscMesesAno(dirAno);
   const escAno = escMeses.reduce(function(a, v){ return a + v; }, 0);
@@ -14165,16 +14169,16 @@ function dirRender(){
     h += '<div class="empty-state">Nenhum evento do Calendário neste período.</div>';
     el.innerHTML = h; dirGraficos([]); return;
   }
-  h += '<div class="dir-leg">Clique no evento para lançar metas, realizado e o custo por atleta. A <b>NF</b> é a alíquota do evento sobre a meta de patrocínio. <b>FOTOP</b> = inscritos × valor × %. <b>Cashback</b> = % sobre o faturamento de inscrições. <b>Projetado</b> = meta nos eventos futuros, real nos que já aconteceram. <b style="color:#c2410c">Prospecção</b> = patrocínio extra da simulação do Resumo de cotas (eventos futuros); <b style="color:#c2410c">c/ prospecção</b> = projetado trocando a meta de patrocínio por captado + prospecção quando isso passa da meta (com a NF sobre esse total); se não passar, fica igual ao projetado.</div>';
+  h += '<div class="dir-leg">Clique no evento para lançar metas, realizado e o custo por atleta. A <b>NF</b> é a alíquota do evento sobre a meta de patrocínio. <b>FOTOP</b> = inscritos × valor × %. <b>Cashback</b> = % sobre o faturamento de inscrições. <b>Projetado (meta)</b> = meta nos eventos futuros, real nos que já aconteceram. <b style="color:#c2410c">Prospecção</b> = patrocínio extra da simulação do Resumo de cotas (eventos futuros); <b style="color:#c2410c">c/ prospecção</b> = projetado trocando a meta de patrocínio por captado + prospecção quando isso passa da meta (com a NF sobre esse total); se não passar, fica igual ao projetado. <b style="color:#1d4ed8">Só captado</b> = projetado considerando de patrocínio apenas o que já foi captado (NF sobre o captado); inscrições, FOTOP e cashback iguais.</div>';
   h += '<div class="dir-wrap"><table class="dir-t"><thead>' +
     '<tr class="g"><th rowspan="2" class="dir-c1">Evento</th>' +
     '<th colspan="3" class="gi">Inscrições</th><th colspan="6" class="gp">Patrocínio</th><th colspan="3" class="gf">FOTOP</th><th colspan="2" class="gc">Cashback</th><th class="gt">Receita total</th>' +
-    '<th colspan="2" class="gd">Despesas</th><th colspan="2" class="gr">Resultado</th></tr>' +
+    '<th colspan="2" class="gd">Despesas</th><th colspan="3" class="gr">Resultado</th></tr>' +
     '<tr><th>Meta</th><th>Real</th><th>%</th><th>Meta</th><th>Captado</th><th>%</th><th>Alíq. NF</th><th>Nota fiscal</th><th class="prs" title="Patrocínio extra que está na simulação do modo prospecção (Resumo de cotas)">Prospecção</th>' +
     '<th>Valor por atleta</th><th>%</th><th>Receita</th><th>%</th><th>Receita</th>' +
     '<th class="rec">Soma das receitas</th>' +
     '<th>Custo por atleta</th><th>Custo do evento</th>' +
-    '<th>Projetado</th><th class="res2" title="Projetado com patrocínio = captado + prospecção (no lugar da meta), NF sobre esse total">c/ prospecção</th></tr></thead><tbody>';
+    '<th class="res3" title="Projetado com patrocínio = só o captado (sem meta e sem prospecção), NF sobre o captado. Inscrições, FOTOP e cashback iguais ao projetado">Só captado</th><th>Projetado (meta)</th><th class="res2" title="Projetado com patrocínio = captado + prospecção (no lugar da meta), NF sobre esse total">c/ prospecção</th></tr></thead><tbody>';
   L.forEach(function(c){
     const e = c.ev;
     const q = c.projQ || 0;
@@ -14203,6 +14207,7 @@ function dirRender(){
       '<td class="rec" title="' + recTit + '">' + (c.projEnt ? '<b>' + dirR(c.projEnt) + '</b>' + (q ? '<small>' + dirR2(c.recAtl) + ' por atleta</small>' : '') : '<span class="nd">—</span>') + '</td>' +
       '<td class="dsp">' + (c.custoAtl ? '<b>' + dirR2(c.custoAtl) + '</b>' + (c.orc ? '<small class="dir-orc" title="Vem da aba Orçamentos: ' + propEsc(c.orc.nome) + ' — ' + propEsc(dirR(c.orc.total)) + ' ÷ ' + fmt(c.orc.atletas) + ' atletas. Clique para abrir." onclick="event.stopPropagation();dirAbrirOrc(\'' + propEsc(c.orc.id) + '\')">🧾 do orçamento</small>' : '') : '<span class="nd">a lançar</span>') + '</td>' +
       '<td class="dsp">' + (c.projCusto ? dirR(c.projCusto) + '<small>' + fmt(q) + ' × ' + dirR2(c.custoAtl) + '</small>' : '<span class="nd">—</span>') + '</td>' +
+      '<td class="res res3 ' + (c.projResCap < 0 ? 'neg' : 'pos') + '" title="Patrocínio = só o captado ' + dirR(c.realPat) + (c.projPat !== c.realPat ? ' (no lugar de ' + dirR(c.projPat) + ')' : '') + ', NF ' + dirR(c.realPat * c.aliqPct / 100) + ' sobre o captado">' + dirR(c.projResCap) + (Math.round(c.projResCap) !== Math.round(c.projRes) ? '<small>' + (c.projResCap < c.projRes ? '−' + dirR(c.projRes - c.projResCap) : '+' + dirR(c.projResCap - c.projRes)) + ' vs projetado</small>' : '') + '</td>' +
       '<td class="res ' + (c.projRes < 0 ? 'neg' : 'pos') + '">' + dirR(c.projRes) + '</td>' +
       '<td class="res res2 ' + (c.projRes2 < 0 ? 'neg' : 'pos') + '" title="' + (c.prosp ? 'Patrocínio = captado ' + dirR(c.realPat) + ' + prospecção ' + dirR(c.prosp) + ' = ' + dirR(c.realPat + c.prosp) + (c.realPat + c.prosp > Math.max(c.metaPat, c.realPat) ? ' (no lugar da meta ' + dirR(c.metaPat) + '), com NF sobre esse total' : ' — não passa da meta ' + dirR(c.metaPat) + ', então fica o projetado') : '') + '">' + (c.prosp ? dirR(c.projRes2) + '<small>' + (c.projRes2 > c.projRes ? '+' + dirR(c.projRes2 - c.projRes) + ' vs projetado' : 'não passa da meta') + '</small>' : '<span class="nd">' + dirR(c.projRes) + '</span>') + '</td>' +
       '</tr>';
@@ -14215,12 +14220,14 @@ function dirRender(){
     '<td></td><td></td><td>' + dirR(T.foto || 0) + '</td><td></td><td>' + dirR(T.cash || 0) + '</td>' +
     '<td class="rec"><b>' + dirR(T.projEnt) + '</b><small>' + dirR2(entAtl) + ' por atleta</small></td>' +
     '<td>' + dirR2(custoAtlMed) + '<small>média</small></td><td>' + dirR(T.custo) + '</td>' +
+    '<td class="res res3 ' + ((T.projResCap || 0) < 0 ? 'neg' : 'pos') + '">' + dirR(T.projResCap || 0) + '</td>' +
     '<td class="res ' + (T.projRes < 0 ? 'neg' : 'pos') + '">' + dirR(T.projRes) + '</td>' +
     '<td class="res res2 ' + ((T.projRes2 || 0) < 0 ? 'neg' : 'pos') + '">' + dirR(T.projRes2 || 0) + '</td></tr>';
   if (escAno) {
     h += '<tr class="esc"><td class="dir-c1">(−) Escritório<div class="cd">soma dos 12 meses</div></td><td colspan="17"></td>' +
-      '<td class="neg">−' + dirR(escAno) + '</td><td class="neg">−' + dirR(escAno) + '</td></tr>' +
+      '<td class="neg">−' + dirR(escAno) + '</td><td class="neg">−' + dirR(escAno) + '</td><td class="neg">−' + dirR(escAno) + '</td></tr>' +
       '<tr class="liq"><td class="dir-c1">Resultado após escritório</td><td colspan="17"></td>' +
+      '<td class="res res3 ' + ((T.projResCap || 0) - escAno < 0 ? 'neg' : 'pos') + '">' + dirR((T.projResCap || 0) - escAno) + '</td>' +
       '<td class="res ' + (T.projRes - escAno < 0 ? 'neg' : 'pos') + '">' + dirR(T.projRes - escAno) + '</td>' +
       '<td class="res ' + ((T.projRes2 || 0) - escAno < 0 ? 'neg' : 'pos') + '">' + dirR((T.projRes2 || 0) - escAno) + '</td></tr>';
   }
@@ -14442,13 +14449,13 @@ async function dirSalvar(){
 function dirExcel(){
   const L = dirLinhas();
   const linhas = [['Data','Evento','Cidade','Situação','Meta inscritos','Meta ticket','Meta inscrições (R$)','Real inscritos','Real ticket','Real inscrições (R$)','% inscrições',
-    'Meta patrocínio','Captado','% patrocínio','Alíquota NF (%)','Nota fiscal','FOTOP valor por atleta','FOTOP %','FOTOP receita','Cashback %','Cashback receita','Receita por atleta','Custo por atleta','Custo do evento','Resultado projetado','Patrocínio em prospecção','NF da prospecção','Resultado c/ prospecção','Observações']];
+    'Meta patrocínio','Captado','% patrocínio','Alíquota NF (%)','Nota fiscal','FOTOP valor por atleta','FOTOP %','FOTOP receita','Cashback %','Cashback receita','Receita por atleta','Custo por atleta','Custo do evento','Resultado só captado','Resultado projetado (meta)','Patrocínio em prospecção','NF da prospecção','Resultado c/ prospecção','Observações']];
   L.forEach(function(c){
     const q = c.projQ || 0;
     linhas.push([fmtDS(c.ev.inicio), c.ev.evento || '', c.ev.cidade || '', c.fechado ? 'Realizado' : 'Futuro',
       c.metaQ, c.metaT, c.metaR, c.realQ === null ? '' : c.realQ, c.realQ === null ? '' : c.realT, c.realQ === null ? '' : c.realR,
       c.realQ === null ? '' : dirPct(c.realR, c.metaR), c.metaPat, c.realPat, dirPct(c.realPat, c.metaPat),
-      c.temAliq ? c.aliqPct : '', c.projNF, c.fotoVal || '', c.fotoPct || '', c.fotoRec, c.cashPct || '', c.cashRec, q ? c.recAtl : '', c.custoAtl, c.projCusto, c.projRes, c.prosp, c.prospNF, c.projRes2, c.d.obs || '']);
+      c.temAliq ? c.aliqPct : '', c.projNF, c.fotoVal || '', c.fotoPct || '', c.fotoRec, c.cashPct || '', c.cashRec, q ? c.recAtl : '', c.custoAtl, c.projCusto, c.projResCap, c.projRes, c.prosp, c.prospNF, c.projRes2, c.d.obs || '']);
   });
   const wb = XLSX.utils.book_new();
   const ws = XLSX.utils.aoa_to_sheet(linhas);
