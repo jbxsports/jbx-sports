@@ -2444,7 +2444,16 @@ table.dir-t{--df:clamp(11.5px,.71vw,15px);font-size:var(--df);}
 .orc-res-in label{display:block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:6px;}
 .orc-res-in input{width:100%;font-family:'Ubuntu',sans-serif;font-size:16px;font-weight:700;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:8px 10px;text-align:right;}
 .orc-res-in input:focus{outline:none;border-color:#ff9a57;}
-.orc-dir{margin:12px 0 4px;}
+.orc-res.orc-res-curto{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 22px;margin-bottom:0;border-radius:14px 14px 0 0;padding:14px 18px;}
+.orc-res-curto .orc-tipo-sel{display:flex;flex-wrap:wrap;gap:6px;width:max-content;max-width:330px;}
+.orc-res-curto .orc-tipo-sel label{flex-basis:100%;margin-bottom:0;}
+.orc-res-curto .orc-tipo-sel button{width:auto;margin-bottom:0;min-width:150px;}
+.orc-res-curto .orc-res-in{width:200px;}
+.orc-res-curto .orc-res-in label{white-space:nowrap;}
+.orc-res-curto + .orc-dir{margin-top:0;}
+.orc-res-curto + .orc-dir .orc-dir-tit{display:none;}
+.orc-res-curto + .orc-dir .dir-wrap{border-radius:0 0 12px 12px;border-top:none;}
+.orc-dir{margin:12px 0 14px;}
 .orc-dir:empty{display:none;}
 .orc-dir-tit{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px 2px;}
 .orc-dir-tit small{font-weight:400;letter-spacing:0;text-transform:none;margin-left:6px;}
@@ -4615,7 +4624,9 @@ function orcRender(){
   if(!c.modelo){
     const interno=c.tipo_contrato==='interno';
     const nIn=interno?3:(orcDirVals(c,true)?5:4);
-    h+='<div class="orc-res" id="orc-res" style="--n:'+nIn+'">'
+    /* evento interno ligado à Diretoria: a barra fica só com contrato, inscritos e ticket; o resto está no Resumo da Diretoria logo abaixo */
+    const curto=interno&&!!orcDirVals(c);
+    h+='<div class="orc-res'+(curto?' orc-res-curto':'')+'" id="orc-res" style="--n:'+nIn+'">'
       +'<div class="orc-tipo-sel"><label>Modelo do contrato</label>'
       +'<button class="'+(interno?'':'on')+'" onclick="orcTipo(\'global\')">🤝 Preço global<small>evento para cliente</small></button>'
       +'<button class="'+(interno?'on':'')+'" onclick="orcTipo(\'interno\')">🏃 Evento interno<small>evento nosso</small></button></div>'
@@ -4624,8 +4635,7 @@ function orcRender(){
           return '<div class="orc-res-in"><label>Inscritos <small>meta · Diretoria</small></label><input value="'+orcEsc(dv.inscritos?dv.inscritos.toLocaleString('pt-BR'):'')+'" placeholder="0" onchange="orcDirMeta(\'q\',this)"></div>'
            +(dv.ticketInsc
              ?'<div class="orc-res-in"><label>Ticket médio <small>projetado · aba Inscrições</small></label><input value="'+orcNumFmt(dv.ticket||null,2)+'" disabled title="Vem do planejamento da aba Inscrições (Receita líquida projetada ÷ Proj). Para mudar, ajuste lá."></div>'
-             :'<div class="orc-res-in"><label>Ticket médio <small>meta · Diretoria</small></label><input value="'+orcNumFmt(dv.ticket||null,2)+'" placeholder="R$ 0,00" onchange="orcDirMeta(\'t\',this)"></div>')
-           +'<div class="orc-res-in orc-res-ro"><label>Da Diretoria</label><div><span>Meta de patrocínio</span><b>'+orcR(dv.pat)+'</b></div>'+(dv.nfPat?'<div><span>NF patrocínio ('+dv.aliqPat.toLocaleString('pt-BR')+'%)</span><b>− '+orcR(dv.nfPat)+'</b></div>':'')+'<div><span>FOTOP projetado</span><b>'+orcR(dv.foto)+'</b></div><div><span>Cashback</span><b>'+orcR(dv.cash)+'</b></div></div>'; })()
+             :'<div class="orc-res-in"><label>Ticket médio <small>meta · Diretoria</small></label><input value="'+orcNumFmt(dv.ticket||null,2)+'" placeholder="R$ 0,00" onchange="orcDirMeta(\'t\',this)"></div>'); })()
         :interno
         ?'<div class="orc-res-in"><label>Total de inscritos</label><input value="'+orcEsc(c.inscritos==null?'':Number(c.inscritos).toLocaleString('pt-BR'))+'" placeholder="0" onchange="orcCabInt(\'inscritos\',this)"></div>'
          +'<div class="orc-res-in"><label>Ticket médio</label><input value="'+orcNumFmt(c.ticket_medio,2)+'" placeholder="R$ 0,00" onchange="orcCabNum(\'ticket_medio\',this)"></div>'
@@ -4635,7 +4645,7 @@ function orcRender(){
          +'<div class="orc-res-in"><label>Extras</label><input value="'+orcNumFmt(c.extras_valor,2)+'" placeholder="R$ 0,00" onchange="orcCabNum(\'extras_valor\',this)"></div>'
          +'<div class="orc-res-in"><label>Imposto dos extras</label><input value="'+orcNumFmt(c.extras_imposto,2)+'" placeholder="R$ 0,00" onchange="orcCabNum(\'extras_imposto\',this)"></div>'
          +(orcDirVals(c,true)?'<div class="orc-res-in orc-res-ro"><label>Da Diretoria</label><div><span>Fotos (FOTOP)</span><b>'+orcR(orcDirVals(c,true).foto)+'</b></div><div><span>Cashback</span><b>'+orcR(orcDirVals(c,true).cash)+'</b></div></div>':''))
-      +'<div class="orc-res-out" id="orc-res-out"></div></div>'
+      +(curto?'':'<div class="orc-res-out" id="orc-res-out"></div>')+'</div>'
       +(orcLigado(c)?'<div class="orc-dir" id="orc-dir-resumo"></div>':'');
   }
   /* KPIs */
