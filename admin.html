@@ -3782,6 +3782,7 @@ async function inscInit(){
       .sort(function(a, b){ return a.inicio < b.inicio ? -1 : 1; });
     inscPlanos = {};
     (Array.isArray(r[1]) ? r[1] : []).forEach(function(p){ inscPlanos[String(p.calendario_id)] = Object.assign({}, p.dados || {}, {_em:p.atualizado_em}); });
+    if (typeof dirInscTkSet === 'function') { dirInscTk = {}; Object.keys(inscPlanos).forEach(function(k){ dirInscTkSet(k, inscPlanos[k]); }); }
     inscDir = {};
     ((r[2] && r[2].eventos) || []).forEach(function(x){ inscDir[String(x.calendario_id)] = x; });
   } catch (e) {
@@ -4161,7 +4162,7 @@ function inscCriar(deId){
 async function inscExcluir(){
   const ev = inscEv(); if (!ev || !inscPlano()) return;
   if (!confirm('Apagar o planejamento de inscrições de "' + ev.evento + '"? Não dá para desfazer.')) return;
-  try { await rpc('insc_plano_excluir', {p_calendario_id:inscSel}); delete inscPlanos[inscSel]; inscStatus = ''; inscRender(); }
+  try { await rpc('insc_plano_excluir', {p_calendario_id:inscSel}); delete inscPlanos[inscSel]; if (typeof dirInscTkSet === 'function') dirInscTkSet(inscSel, null); inscStatus = ''; inscRender(); }
   catch (e) { alert('Não consegui apagar: ' + (e && e.message || e)); }
 }
 function inscAgendar(){
@@ -4174,6 +4175,8 @@ function inscAgendar(){
     try {
       const r = await rpc('insc_plano_salvar', {p_calendario_id:id, p_dados:dados});
       inscStatus = r && r.ok ? '✓ salvo' : 'erro ao salvar';
+      /* o ticket projetado daqui é o que a Diretoria e os Orçamentos usam */
+      if (r && r.ok && typeof dirInscTkSet === 'function') dirInscTkSet(id, p);
     } catch (e) { inscStatus = 'erro ao salvar'; }
     const s2 = document.getElementById('insc-st'); if (s2 && id === inscSel) s2.textContent = inscStatus;
   }, 700);
@@ -4351,7 +4354,7 @@ function orcDirVals(o,soLeitura){
   if(!pode||!dirCarregadoEm||typeof dirCalc!=='function') return null;
   const ev=(dirCal||[]).filter(function(e){return String(e.id)===String(o.calendario_id);})[0]; if(!ev) return null;
   const c=dirCalc(ev);
-  return {inscritos:Number(c.metaQ)||0, ticket:Number(c.metaT)||0, pat:Number(c.projPat)||0, patFunil:!!c.patFunil, aliqPat:Number(c.aliqPct)||0, nfPat:Math.round((Number(c.metaPat)||0)*(Number(c.aliqPct)||0))/100, foto:Number(c.fotoRec)||0, cash:Number(c.cashRec)||0};
+  return {inscritos:Number(c.metaQ)||0, ticket:Number(c.metaT)||0, ticketInsc:!!c.metaTinsc, pat:Number(c.projPat)||0, patFunil:!!c.patFunil, aliqPat:Number(c.aliqPct)||0, nfPat:Math.round((Number(c.metaPat)||0)*(Number(c.aliqPct)||0))/100, foto:Number(c.fotoRec)||0, cash:Number(c.cashRec)||0};
 }
 function orcResultado(o,custo){
   if(o.tipo_contrato==='interno'){
@@ -4611,7 +4614,9 @@ function orcRender(){
       +(interno&&orcDirVals(c)
         ?(function(){ const dv=orcDirVals(c);
           return '<div class="orc-res-in"><label>Inscritos <small>meta · Diretoria</small></label><input value="'+orcEsc(dv.inscritos?dv.inscritos.toLocaleString('pt-BR'):'')+'" placeholder="0" onchange="orcDirMeta(\'q\',this)"></div>'
-           +'<div class="orc-res-in"><label>Ticket médio <small>meta · Diretoria</small></label><input value="'+orcNumFmt(dv.ticket||null,2)+'" placeholder="R$ 0,00" onchange="orcDirMeta(\'t\',this)"></div>'
+           +(dv.ticketInsc
+             ?'<div class="orc-res-in"><label>Ticket médio <small>projetado · aba Inscrições</small></label><input value="'+orcNumFmt(dv.ticket||null,2)+'" disabled title="Vem do planejamento da aba Inscrições (Receita líquida projetada ÷ Proj). Para mudar, ajuste lá."></div>'
+             :'<div class="orc-res-in"><label>Ticket médio <small>meta · Diretoria</small></label><input value="'+orcNumFmt(dv.ticket||null,2)+'" placeholder="R$ 0,00" onchange="orcDirMeta(\'t\',this)"></div>')
            +'<div class="orc-res-in orc-res-ro"><label>Da Diretoria</label><div><span>Meta de patrocínio</span><b>'+orcR(dv.pat)+'</b></div>'+(dv.nfPat?'<div><span>NF patrocínio ('+dv.aliqPat.toLocaleString('pt-BR')+'%)</span><b>− '+orcR(dv.nfPat)+'</b></div>':'')+'<div><span>FOTOP projetado</span><b>'+orcR(dv.foto)+'</b></div><div><span>Cashback</span><b>'+orcR(dv.cash)+'</b></div></div>'; })()
         :interno
         ?'<div class="orc-res-in"><label>Total de inscritos</label><input value="'+orcEsc(c.inscritos==null?'':Number(c.inscritos).toLocaleString('pt-BR'))+'" placeholder="0" onchange="orcCabInt(\'inscritos\',this)"></div>'
@@ -13736,6 +13741,18 @@ async function cmpOptoutRemover(chave){
 
 /* ══ DIRETORIA — meta x real por evento (só master) ══ */
 let dirCal = [], dirExt = {}, dirCapt = {}, dirSite = [], dirSiteMap = {}, dirD = {}, dirOrc = {};
+/* ticket médio projetado de cada evento, vindo da aba Inscrições (Receita líquida projetada ÷ Proj).
+   Quando o evento tem planejamento, ele é a fonte única do ticket na Diretoria e nos Orçamentos. */
+var dirInscTk = {};
+function dirInscTkDe(p){
+  if (!p || typeof inscTotais !== 'function') return null;
+  const t = inscTotais(p, 'proj');
+  return t.q > 0 ? {q:t.q, ticket:Math.round(t.ticket * 100) / 100} : null;
+}
+function dirInscTkSet(calId, p){
+  const v = dirInscTkDe(p), k = String(calId);
+  if (v) dirInscTk[k] = v; else delete dirInscTk[k];
+}
 let dirCfg = {aliquota_nf:0, escritorio_mes:0};
 let dirAno = String(new Date().getFullYear());
 let dirChartM = null, dirChartA = null, dirChartS = null, dirEdId = null;
@@ -13777,8 +13794,10 @@ async function dirCarregar(){
     rpc('admin_eventos_stats').catch(function(){ return []; }),
     rpc('orc_listar', {}).catch(function(){ return []; }),
     rpc('pat_painel_listar').catch(function(){ return null; }),
-    rpc('pat_prosp_listar').catch(function(){ return null; })
+    rpc('pat_prosp_listar').catch(function(){ return null; }),
+    rpc('insc_planos_listar').catch(function(){ return null; })
   ]);
+  if (Array.isArray(res[7])) { dirInscTk = {}; res[7].forEach(function(p){ dirInscTkSet(p.calendario_id, p.dados || {}); }); }
   /* patrocínio em prospecção (simulação do Resumo de cotas): soma das vagas preenchidas à mão com marca */
   dirProsp = {};
   try {
@@ -13859,7 +13878,10 @@ function dirCalc(ev){
   /* a meta de inscritos é o público do Calendário (mesmo número no Calendário, Diretoria e Orçamentos) */
   const metaQdoCal = (Number(ev.publico) || 0) > 0 || dirN(d.meta_inscritos) === null;
   const metaQ = metaQdoCal ? (Number(ev.publico) || 0) : Number(d.meta_inscritos);
-  const metaT = Number(d.meta_ticket) || 0;
+  /* ticket médio: o projetado da aba Inscrições manda; sem planejamento, vale o digitado na Diretoria */
+  const inscTk = dirInscTk[id] || null;
+  const metaTinsc = !!inscTk;
+  const metaT = inscTk ? inscTk.ticket : (Number(d.meta_ticket) || 0);
   let metaR = metaQ * metaT;
 
   let realQ = null, realT = null, realR = null, fonte = '';
@@ -13941,7 +13963,7 @@ function dirCalc(ev){
   return {prosp:prosp, prospNF:prospNF, projRes2:projRes2, projResCap:projResCap, id:id, ev:ev, d:d, fechado:fechado, fonte:fonte,
     metaQ:metaQ, metaQdoCal:metaQdoCal, metaT:metaT, metaR:metaR,
     realQ:realQ, realT:realT, realR:realR,
-    metaPat:metaPat, realPat:realPat, patFunil:funil > 0, temAliq:dirN(d.inv_patrocinador) !== null && Number(d.inv_patrocinador) <= 100,
+    metaPat:metaPat, realPat:realPat, patFunil:funil > 0, metaTinsc:metaTinsc, temAliq:dirN(d.inv_patrocinador) !== null && Number(d.inv_patrocinador) <= 100,
     custoAtl:custoAtl, custoM:custoM, orc:orc,
     metaEnt:metaEnt, nfM:nfM, despM:despM, resM:resM,
     projQ:projQ, projEnt:projEnt, projNF:projNF, projCusto:projCusto, projDesp:projDesp, projRes:projRes,
@@ -14336,7 +14358,11 @@ function dirAbrir(id){
   v('meta-q', c.metaQ ? String(c.metaQ) : '');
   document.getElementById('dir-f-meta-q').placeholder = 'Ex.: 700';
   v('meta-pat', c.metaPat ? dirMoedaInp(c.metaPat) : '');
-  v('meta-t', dirMoedaInp(d.meta_ticket));
+  v('meta-t', dirMoedaInp(c.metaTinsc ? c.metaT : d.meta_ticket));
+  /* com planejamento na aba Inscrições, o ticket vem de lá (não edita aqui) */
+  const mt = document.getElementById('dir-f-meta-t');
+  mt.disabled = !!c.metaTinsc;
+  mt.title = c.metaTinsc ? 'Vem do planejamento da aba Inscrições (Receita líquida projetada ÷ Proj). Para mudar, ajuste lá.' : '';
   v('real-q', dirN(d.real_inscritos) !== null ? d.real_inscritos : '');
   v('real-t', dirMoedaInp(d.real_ticket));
   v('custo-atl', dirMoedaInp(c.orc ? c.orc.custoAtl : d.custo_previsto));
