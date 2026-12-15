@@ -2444,6 +2444,14 @@ table.dir-t{--df:clamp(11.5px,.71vw,15px);font-size:var(--df);}
 .orc-res-in label{display:block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:6px;}
 .orc-res-in input{width:100%;font-family:'Ubuntu',sans-serif;font-size:16px;font-weight:700;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:8px 10px;text-align:right;}
 .orc-res-in input:focus{outline:none;border-color:#ff9a57;}
+.orc-dir{margin:12px 0 4px;}
+.orc-dir:empty{display:none;}
+.orc-dir-tit{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px 2px;}
+.orc-dir-tit small{font-weight:400;letter-spacing:0;text-transform:none;margin-left:6px;}
+.orc-dir .dir-wrap{overflow-x:auto;}
+.orc-dir .dir-t thead{position:static;box-shadow:none;}
+.orc-dir .dir-t tbody tr{cursor:default;}
+.orc-dir .dir-t .dir-c1{position:static;}
 .orc-res-out{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:12px;border-left:1px solid rgba(255,255,255,.15);padding-left:14px;}
 .orc-res-out span{display:block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55);}
 .orc-res-out b{display:block;font-size:18px;margin-top:4px;}
@@ -4627,7 +4635,8 @@ function orcRender(){
          +'<div class="orc-res-in"><label>Extras</label><input value="'+orcNumFmt(c.extras_valor,2)+'" placeholder="R$ 0,00" onchange="orcCabNum(\'extras_valor\',this)"></div>'
          +'<div class="orc-res-in"><label>Imposto dos extras</label><input value="'+orcNumFmt(c.extras_imposto,2)+'" placeholder="R$ 0,00" onchange="orcCabNum(\'extras_imposto\',this)"></div>'
          +(orcDirVals(c,true)?'<div class="orc-res-in orc-res-ro"><label>Da Diretoria</label><div><span>Fotos (FOTOP)</span><b>'+orcR(orcDirVals(c,true).foto)+'</b></div><div><span>Cashback</span><b>'+orcR(orcDirVals(c,true).cash)+'</b></div></div>':''))
-      +'<div class="orc-res-out" id="orc-res-out"></div></div>';
+      +'<div class="orc-res-out" id="orc-res-out"></div></div>'
+      +(orcLigado(c)?'<div class="orc-dir" id="orc-dir-resumo"></div>':'');
   }
   /* KPIs */
   h+='<div class="orc-kpis" id="orc-kpis"></div>';
@@ -4756,8 +4765,31 @@ function orcAtualizarTotais(){
       if(ca) ca.innerHTML=(R.contrato&&atlC)?'<b>'+orcR(R.contrato/atlC)+'</b> por atleta ('+atlC.toLocaleString('pt-BR')+')':(R.contrato?'informe os atletas':'');
       if(nv) nv.innerHTML=R.nf?'<b>'+orcR(R.nf)+'</b> sai do resultado':'';
     } }
+  orcDirResumo(t.total);
   const it=orcLista.find(function(o){return o.id===orcAtual;}); if(it){ it.total=t.total; it.pago=t.pago; ['valor_contrato','extras_valor','extras_imposto','nf_aliquota','tipo_contrato','inscritos','ticket_medio','outras_receitas'].forEach(function(k){it[k]=orcCab[k];}); }
   clearTimeout(window._orcGr); window._orcGr=setTimeout(orcGraficos,250);
+}
+
+/* ── resumo da Diretoria dentro do orçamento verde (mesma linha e mesmas contas da aba Diretoria) ──
+   O custo vem deste orçamento, ao vivo: enquanto você edita os itens, a linha acompanha. */
+function orcDirResumo(total){
+  const el=document.getElementById('orc-dir-resumo'); if(!el) return;
+  if(!orcCab||!orcLigado(orcCab)||!dirCarregadoEm||typeof dirCalc!=='function'||typeof dirLinhaHTML!=='function'){ el.innerHTML=''; return; }
+  const k=String(orcCab.calendario_id);
+  const ev=(dirCal||[]).filter(function(e){return String(e.id)===k;})[0];
+  if(!ev){ el.innerHTML=''; return; }
+  /* a Diretoria usa o orçamento verde mais recente do evento; se for este (ou não houver outro), entra o total ao vivo */
+  const atual=dirOrc[k];
+  if(!atual||atual.id===orcCab.id){
+    const tot=Number(total)||0, atl=Number(orcCab.atletas)||0, interno=orcCab.tipo_contrato==='interno';
+    if(tot>0||Number(orcCab.valor_contrato)>0)
+      dirOrc[k]={id:orcCab.id, nome:orcCab.nome, total:tot, atletas:atl, custoAtl:atl?tot/atl:0, atualizado_em:new Date().toISOString(),
+        contrato:interno?0:(Number(orcCab.valor_contrato)||0)+(Number(orcCab.extras_valor)||0),
+        contratoImp:interno?0:Math.round((Number(orcCab.valor_contrato)||0)*(Number(orcCab.nf_aliquota)||0))/100};
+  }
+  const outro=atual&&atual.id!==orcCab.id;
+  el.innerHTML='<div class="orc-dir-tit">Resumo da Diretoria'+(outro?' <small>custo do orçamento "'+orcEsc(atual.nome)+'", que é o verde mais recente deste evento</small>':' <small>mesmos números da aba Diretoria</small>')+'</div>'
+    +'<div class="dir-wrap"><table class="dir-t"><thead>'+dirTheadHTML()+'<tbody>'+dirLinhaHTML(dirCalc(ev),true)+'</tbody></table></div>';
 }
 
 /* ── gráficos no fim da aba ── */
@@ -14138,6 +14170,51 @@ function dirAjustarWrap(){
   if(t.scrollWidth>livre) w.classList.add('rola');
 }
 window.addEventListener('resize',function(){ clearTimeout(window._dirRz); window._dirRz=setTimeout(dirAjustarWrap,150); });
+function dirTheadHTML(){
+  return '<tr class="g"><th rowspan="2" class="dir-c1">Evento</th>' +
+    '<th colspan="3" class="gi">Inscrições</th><th colspan="6" class="gp">Patrocínio</th><th colspan="3" class="gf">FOTOP</th><th colspan="2" class="gc">Cashback</th><th class="gt">Receita total</th>' +
+    '<th colspan="2" class="gd">Despesas</th><th colspan="3" class="gr">Resultado</th></tr>' +
+    '<tr><th>Meta</th><th>Real</th><th>%</th><th>Meta</th><th>Captado</th><th>%</th><th>Alíq. NF</th><th>Nota fiscal</th><th class="prs" title="Patrocínio extra que está na simulação do modo prospecção (Resumo de cotas)">Prospecção</th>' +
+    '<th>Valor por atleta</th><th>%</th><th>Receita</th><th>%</th><th>Receita</th>' +
+    '<th class="rec">Soma das receitas</th>' +
+    '<th>Custo por atleta</th><th>Custo do evento</th>' +
+    '<th class="res3" title="Projetado com patrocínio = só o captado (sem meta e sem prospecção), NF sobre o captado. Inscrições, FOTOP e cashback iguais ao projetado">Só captado</th><th>Projetado (meta)</th><th class="res2" title="Projetado com patrocínio = captado + prospecção (no lugar da meta), NF sobre esse total">c/ prospecção</th></tr></thead>';
+}
+/* uma linha da tabela da Diretoria; leitura = sem campos editáveis nem clique (usada também dentro do Orçamento) */
+function dirLinhaHTML(c, leitura){
+    const e = c.ev;
+    const q = c.projQ || 0;
+    const recTit = (c.contrato ? 'Contrato ' : 'Inscrições ') + dirR(c.projInsR) + ' + Patrocínio ' + dirR(c.projEnt - c.projInsR - c.fotoRec - c.cashRec) + ' + FOTOP ' + dirR(c.fotoRec) + ' + Cashback ' + dirR(c.cashRec);
+    const insMeta = c.contrato ? '<b>' + dirR(c.metaR) + '</b><small class="dir-orc" title="Valor do contrato + extras do orçamento (preço global). Clique para abrir." onclick="event.stopPropagation();dirAbrirOrc(\'' + propEsc(c.orc.id) + '\')">🧾 contrato</small>'
+      : c.metaR ? '<b>' + dirR(c.metaR) + '</b><small>' + fmt(c.metaQ) + ' × ' + dirR2(c.metaT) + '</small>'
+      : '<span class="nd">' + (c.metaQ ? fmt(c.metaQ) + ' insc. · sem ticket' : 'a lançar') + '</span>';
+    const insReal = c.contrato ? '<b>' + dirR(c.realR) + '</b><small>contrato</small>'
+      : c.realQ !== null ? '<b>' + dirR(c.realR) + '</b><small>' + fmt(c.realQ) + ' × ' + dirR2(c.realT) + (c.fonte === 'site' ? ' · site' : '') + '</small>'
+      : '<span class="nd">a lançar</span>';
+    return '<tr' + (leitura ? '' : ' onclick="dirAbrir(\'' + c.id + '\')"') + ' class="' + (c.fechado ? 'fech' : 'fut') + '">' +
+      '<td class="dir-c1"><div class="dt">' + fmtDS(e.inicio) + ' · ' + (c.fechado ? '<span class="st f">Realizado</span>' : '<span class="st p">Futuro</span>') + '</div>' +
+        '<div class="nm">' + propEsc(e.evento || '') + '</div><div class="cd">' + propEsc(e.cidade || '') + '</div></td>' +
+      '<td>' + insMeta + '</td><td>' + insReal + '</td><td>' + dirPill(c.realQ !== null ? dirPct(c.realR, c.metaR) : null) + '</td>' +
+      '<td>' + (c.metaPat ? dirR(c.metaPat) : '<span class="nd">—</span>') + '</td>' +
+      '<td>' + (c.realPat ? dirR(c.realPat) + (c.patFunil ? '<small>funil</small>' : '') : '<span class="nd">—</span>') + '</td>' +
+      '<td>' + dirPill(dirPct(c.realPat, c.metaPat)) + '</td>' +
+      (leitura ? '<td>' + (c.temAliq ? dirAliqTxt(c.aliqPct) + '%' : '<span class="nd">—</span>') + '</td>' : '<td class="aliq" onclick="event.stopPropagation()"><input class="dir-aliq-in" inputmode="decimal" placeholder="—" value="' + dirAliqTxt(c.temAliq ? c.aliqPct : 0) + '" onchange="dirAliqSalvar(\'' + c.id + '\',this.value,this)" onkeydown="if(event.key===\'Enter\')this.blur()">%</td>') +
+      '<td class="dsp">' + (c.projNF ? dirR(c.projNF) : '<span class="nd">—</span>') + '</td>' +
+      '<td class="prs" title="' + (c.prosp ? 'Simulação: ' + dirR(c.prosp) + ' − NF ' + dirR(c.prospNF) + ' = ' + dirR(c.prosp - c.prospNF) + ' líquido' : 'Nada na simulação de prospecção') + '">' + (c.prosp ? '<b>' + dirR(c.prosp) + '</b><small>NF −' + dirR(c.prospNF) + '</small>' : '<span class="nd">—</span>') + '</td>' +
+      (leitura ? '<td>' + (c.fotoVal ? dirR2(c.fotoVal) : '<span class="nd">—</span>') + '</td>' : '<td class="aliq" onclick="event.stopPropagation()">R$ ' + dirInpExtra(c.id, 'foto_val', c.fotoVal, 50) + '</td>') +
+      (leitura ? '<td>' + (c.fotoPct ? dirAliqTxt(c.fotoPct) + '%' : '<span class="nd">—</span>') + '</td>' : '<td class="aliq" onclick="event.stopPropagation()">' + dirInpExtra(c.id, 'foto_pct', c.fotoPct, 34) + '%</td>') +
+      '<td>' + (c.fotoRec ? '<b>' + dirR(c.fotoRec) + '</b><small>' + fmt(q) + ' insc.</small>' : '<span class="nd">—</span>') + '</td>' +
+      (leitura ? '<td>' + (c.cashPct ? dirAliqTxt(c.cashPct) + '%' : '<span class="nd">—</span>') + '</td>' : '<td class="aliq" onclick="event.stopPropagation()">' + dirInpExtra(c.id, 'cash_pct', c.cashPct, 34) + '%</td>') +
+      '<td>' + (c.cashRec ? '<b>' + dirR(c.cashRec) + '</b><small>sobre ' + dirR(c.cashBase) + '</small>' : '<span class="nd">—</span>') + '</td>' +
+      '<td class="rec" title="' + recTit + '">' + (c.projEnt ? '<b>' + dirR(c.projEnt) + '</b>' + (q ? '<small>' + dirR2(c.recAtl) + ' por atleta</small>' : '') : '<span class="nd">—</span>') + '</td>' +
+      '<td class="dsp">' + (c.custoAtl ? '<b>' + dirR2(c.custoAtl) + '</b>' + (c.orc ? '<small class="dir-orc" title="Vem da aba Orçamentos: ' + propEsc(c.orc.nome) + ' — ' + propEsc(dirR(c.orc.total)) + ' ÷ ' + fmt(c.orc.atletas) + ' atletas. Clique para abrir." onclick="event.stopPropagation();dirAbrirOrc(\'' + propEsc(c.orc.id) + '\')">🧾 do orçamento</small>' : '') : '<span class="nd">a lançar</span>') + '</td>' +
+      '<td class="dsp">' + (c.projCusto ? dirR(c.projCusto) + '<small>' + fmt(q) + ' × ' + dirR2(c.custoAtl) + '</small>' : '<span class="nd">—</span>') + '</td>' +
+      '<td class="res res3 ' + (c.projResCap < 0 ? 'neg' : 'pos') + '" title="Patrocínio = só o captado ' + dirR(c.realPat) + (c.projPat !== c.realPat ? ' (no lugar de ' + dirR(c.projPat) + ')' : '') + ', NF ' + dirR(c.realPat * c.aliqPct / 100) + ' sobre o captado">' + dirR(c.projResCap) + '</td>' +
+      '<td class="res ' + (c.projRes < 0 ? 'neg' : 'pos') + '">' + dirR(c.projRes) + '</td>' +
+      '<td class="res res2 ' + (c.projRes2 < 0 ? 'neg' : 'pos') + '" title="' + (c.prosp ? 'Patrocínio = captado ' + dirR(c.realPat) + ' + prospecção ' + dirR(c.prosp) + ' = ' + dirR(c.realPat + c.prosp) + (c.realPat + c.prosp > Math.max(c.metaPat, c.realPat) ? ' (no lugar da meta ' + dirR(c.metaPat) + '), com NF sobre esse total' : ' — não passa da meta ' + dirR(c.metaPat) + ', então fica o projetado') : '') + '">' + dirR(c.prosp ? c.projRes2 : c.projRes) + '</td>' +
+      '</tr>';
+}
+
 function dirRender(){
   const el = document.getElementById('dir-corpo');
   const L = dirLinhas();
@@ -14198,48 +14275,8 @@ function dirRender(){
     el.innerHTML = h; dirGraficos([]); return;
   }
   h += '<div class="dir-leg">Clique no evento para lançar metas, realizado e o custo por atleta. A <b>NF</b> é a alíquota do evento sobre a meta de patrocínio. <b>FOTOP</b> = inscritos × valor × %. <b>Cashback</b> = % sobre o faturamento de inscrições. <b>Projetado (meta)</b> = meta nos eventos futuros, real nos que já aconteceram. <b style="color:#c2410c">Prospecção</b> = patrocínio extra da simulação do Resumo de cotas (eventos futuros); <b style="color:#c2410c">c/ prospecção</b> = projetado trocando a meta de patrocínio por captado + prospecção quando isso passa da meta (com a NF sobre esse total); se não passar, fica igual ao projetado. <b style="color:#1d4ed8">Só captado</b> = projetado considerando de patrocínio apenas o que já foi captado (NF sobre o captado); inscrições, FOTOP e cashback iguais.</div>';
-  h += '<div class="dir-wrap"><table class="dir-t"><thead>' +
-    '<tr class="g"><th rowspan="2" class="dir-c1">Evento</th>' +
-    '<th colspan="3" class="gi">Inscrições</th><th colspan="6" class="gp">Patrocínio</th><th colspan="3" class="gf">FOTOP</th><th colspan="2" class="gc">Cashback</th><th class="gt">Receita total</th>' +
-    '<th colspan="2" class="gd">Despesas</th><th colspan="3" class="gr">Resultado</th></tr>' +
-    '<tr><th>Meta</th><th>Real</th><th>%</th><th>Meta</th><th>Captado</th><th>%</th><th>Alíq. NF</th><th>Nota fiscal</th><th class="prs" title="Patrocínio extra que está na simulação do modo prospecção (Resumo de cotas)">Prospecção</th>' +
-    '<th>Valor por atleta</th><th>%</th><th>Receita</th><th>%</th><th>Receita</th>' +
-    '<th class="rec">Soma das receitas</th>' +
-    '<th>Custo por atleta</th><th>Custo do evento</th>' +
-    '<th class="res3" title="Projetado com patrocínio = só o captado (sem meta e sem prospecção), NF sobre o captado. Inscrições, FOTOP e cashback iguais ao projetado">Só captado</th><th>Projetado (meta)</th><th class="res2" title="Projetado com patrocínio = captado + prospecção (no lugar da meta), NF sobre esse total">c/ prospecção</th></tr></thead><tbody>';
-  L.forEach(function(c){
-    const e = c.ev;
-    const q = c.projQ || 0;
-    const recTit = (c.contrato ? 'Contrato ' : 'Inscrições ') + dirR(c.projInsR) + ' + Patrocínio ' + dirR(c.projEnt - c.projInsR - c.fotoRec - c.cashRec) + ' + FOTOP ' + dirR(c.fotoRec) + ' + Cashback ' + dirR(c.cashRec);
-    const insMeta = c.contrato ? '<b>' + dirR(c.metaR) + '</b><small class="dir-orc" title="Valor do contrato + extras do orçamento (preço global). Clique para abrir." onclick="event.stopPropagation();dirAbrirOrc(\'' + propEsc(c.orc.id) + '\')">🧾 contrato</small>'
-      : c.metaR ? '<b>' + dirR(c.metaR) + '</b><small>' + fmt(c.metaQ) + ' × ' + dirR2(c.metaT) + '</small>'
-      : '<span class="nd">' + (c.metaQ ? fmt(c.metaQ) + ' insc. · sem ticket' : 'a lançar') + '</span>';
-    const insReal = c.contrato ? '<b>' + dirR(c.realR) + '</b><small>contrato</small>'
-      : c.realQ !== null ? '<b>' + dirR(c.realR) + '</b><small>' + fmt(c.realQ) + ' × ' + dirR2(c.realT) + (c.fonte === 'site' ? ' · site' : '') + '</small>'
-      : '<span class="nd">a lançar</span>';
-    h += '<tr onclick="dirAbrir(\'' + c.id + '\')" class="' + (c.fechado ? 'fech' : 'fut') + '">' +
-      '<td class="dir-c1"><div class="dt">' + fmtDS(e.inicio) + ' · ' + (c.fechado ? '<span class="st f">Realizado</span>' : '<span class="st p">Futuro</span>') + '</div>' +
-        '<div class="nm">' + propEsc(e.evento || '') + '</div><div class="cd">' + propEsc(e.cidade || '') + '</div></td>' +
-      '<td>' + insMeta + '</td><td>' + insReal + '</td><td>' + dirPill(c.realQ !== null ? dirPct(c.realR, c.metaR) : null) + '</td>' +
-      '<td>' + (c.metaPat ? dirR(c.metaPat) : '<span class="nd">—</span>') + '</td>' +
-      '<td>' + (c.realPat ? dirR(c.realPat) + (c.patFunil ? '<small>funil</small>' : '') : '<span class="nd">—</span>') + '</td>' +
-      '<td>' + dirPill(dirPct(c.realPat, c.metaPat)) + '</td>' +
-      '<td class="aliq" onclick="event.stopPropagation()"><input class="dir-aliq-in" inputmode="decimal" placeholder="—" value="' + dirAliqTxt(c.temAliq ? c.aliqPct : 0) + '" onchange="dirAliqSalvar(\'' + c.id + '\',this.value,this)" onkeydown="if(event.key===\'Enter\')this.blur()">%</td>' +
-      '<td class="dsp">' + (c.projNF ? dirR(c.projNF) : '<span class="nd">—</span>') + '</td>' +
-      '<td class="prs" title="' + (c.prosp ? 'Simulação: ' + dirR(c.prosp) + ' − NF ' + dirR(c.prospNF) + ' = ' + dirR(c.prosp - c.prospNF) + ' líquido' : 'Nada na simulação de prospecção') + '">' + (c.prosp ? '<b>' + dirR(c.prosp) + '</b><small>NF −' + dirR(c.prospNF) + '</small>' : '<span class="nd">—</span>') + '</td>' +
-      '<td class="aliq" onclick="event.stopPropagation()">R$ ' + dirInpExtra(c.id, 'foto_val', c.fotoVal, 50) + '</td>' +
-      '<td class="aliq" onclick="event.stopPropagation()">' + dirInpExtra(c.id, 'foto_pct', c.fotoPct, 34) + '%</td>' +
-      '<td>' + (c.fotoRec ? '<b>' + dirR(c.fotoRec) + '</b><small>' + fmt(q) + ' insc.</small>' : '<span class="nd">—</span>') + '</td>' +
-      '<td class="aliq" onclick="event.stopPropagation()">' + dirInpExtra(c.id, 'cash_pct', c.cashPct, 34) + '%</td>' +
-      '<td>' + (c.cashRec ? '<b>' + dirR(c.cashRec) + '</b><small>sobre ' + dirR(c.cashBase) + '</small>' : '<span class="nd">—</span>') + '</td>' +
-      '<td class="rec" title="' + recTit + '">' + (c.projEnt ? '<b>' + dirR(c.projEnt) + '</b>' + (q ? '<small>' + dirR2(c.recAtl) + ' por atleta</small>' : '') : '<span class="nd">—</span>') + '</td>' +
-      '<td class="dsp">' + (c.custoAtl ? '<b>' + dirR2(c.custoAtl) + '</b>' + (c.orc ? '<small class="dir-orc" title="Vem da aba Orçamentos: ' + propEsc(c.orc.nome) + ' — ' + propEsc(dirR(c.orc.total)) + ' ÷ ' + fmt(c.orc.atletas) + ' atletas. Clique para abrir." onclick="event.stopPropagation();dirAbrirOrc(\'' + propEsc(c.orc.id) + '\')">🧾 do orçamento</small>' : '') : '<span class="nd">a lançar</span>') + '</td>' +
-      '<td class="dsp">' + (c.projCusto ? dirR(c.projCusto) + '<small>' + fmt(q) + ' × ' + dirR2(c.custoAtl) + '</small>' : '<span class="nd">—</span>') + '</td>' +
-      '<td class="res res3 ' + (c.projResCap < 0 ? 'neg' : 'pos') + '" title="Patrocínio = só o captado ' + dirR(c.realPat) + (c.projPat !== c.realPat ? ' (no lugar de ' + dirR(c.projPat) + ')' : '') + ', NF ' + dirR(c.realPat * c.aliqPct / 100) + ' sobre o captado">' + dirR(c.projResCap) + '</td>' +
-      '<td class="res ' + (c.projRes < 0 ? 'neg' : 'pos') + '">' + dirR(c.projRes) + '</td>' +
-      '<td class="res res2 ' + (c.projRes2 < 0 ? 'neg' : 'pos') + '" title="' + (c.prosp ? 'Patrocínio = captado ' + dirR(c.realPat) + ' + prospecção ' + dirR(c.prosp) + ' = ' + dirR(c.realPat + c.prosp) + (c.realPat + c.prosp > Math.max(c.metaPat, c.realPat) ? ' (no lugar da meta ' + dirR(c.metaPat) + '), com NF sobre esse total' : ' — não passa da meta ' + dirR(c.metaPat) + ', então fica o projetado') : '') + '">' + dirR(c.prosp ? c.projRes2 : c.projRes) + '</td>' +
-      '</tr>';
-  });
+  h += '<div class="dir-wrap"><table class="dir-t"><thead>' + dirTheadHTML() + '<tbody>';
+  L.forEach(function(c){ h += dirLinhaHTML(c); });
   h += '</tbody><tfoot><tr><td class="dir-c1">Total ' + (dirAno === 'todos' ? 'geral' : dirAno) + '<div class="cd">' + L.length + ' eventos</div></td>' +
     '<td>' + dirR(T.metaR) + '<small>' + fmt(T.metaQ) + ' insc.</small></td><td>' + dirR(T.realR) + '<small>' + fmt(T.realQ) + ' insc.</small></td><td>' + dirPill(pIns) + '</td>' +
     '<td>' + dirR(T.metaPat) + '</td><td>' + dirR(T.realPat) + '</td><td>' + dirPill(pPat) + '</td>' +
