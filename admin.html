@@ -1766,6 +1766,8 @@ table.ck-grid tfoot textarea:focus{outline:none;border-color:var(--orange);}
 .pt-ent-grupo.retirada > span{background:#1d4ed8;}
 .pt-ent-txt{flex:1 1 220px;min-width:180px;font-family:'Ubuntu',sans-serif;font-size:13px;padding:5px 9px;border:1px solid rgba(42,37,32,.15);border-radius:7px;background:#fff;margin-left:26px;}
 .pt-ent-txt:focus{outline:none;border-color:var(--orange);}
+.pt-ent-opc{flex:1 1 220px;min-width:180px;font-family:'Ubuntu',sans-serif;font-size:13px;padding:5px 9px;border:1px solid rgba(42,37,32,.15);border-radius:7px;background:#fff;margin-left:26px;cursor:pointer;}
+.pt-ent-opc:focus{outline:none;border-color:var(--orange);}
 
 .pt-ent-grupo > span{display:block;font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:#fff;background:var(--text);border-radius:6px;padding:5px 10px;margin-bottom:8px;}
 .pt-ent-item{display:flex;align-items:center;gap:9px;padding:5px 2px;flex-wrap:wrap;}
@@ -19369,7 +19371,7 @@ async function patResumoLogos(){
     let blocoGrupo='';
     g.itens.forEach(function(it){
       const com=validos.filter(d=>d.itens[it.id]&&d.itens[it.id].on)
-        .map(d=>({o:d.o,m:d.m,qtd:(it.txt&&d.itens[it.id].txt)?d.itens[it.id].txt:(it.qtd&&d.itens[it.id].qtd)?(d.itens[it.id].qtd+' '+(Number(d.itens[it.id].qtd)===1&&/s$/.test(it.qtd)&&it.qtd!=='%'?it.qtd.replace(/ões$/,'ão').replace(/s$/,''):it.qtd)):'',subs:d.itens[it.id].subs||{}}));
+        .map(d=>({o:d.o,m:d.m,qtd:patEntregDetalhe(it,d.itens[it.id]),subs:d.itens[it.id].subs||{}}));
       if(!com.length){ vazios.push(it.t); return; }
       let corpo='';
       if(it.subs){
@@ -19546,8 +19548,8 @@ const PT_ENTREGAVEIS=[
     {id:'medalhas',t:'Logo nas medalhas'},
     {id:'trofeus',t:'Logo nos troféus'}]},
   {g:'Experiência do evento',itens:[
-    {id:'sampling',t:'Produtos no kit do atleta (sampling)'},
-    {id:'stand',t:'Ativação / stand na arena'},
+    {id:'sampling',t:'Produtos no kit do atleta (sampling)',txt:'Qual produto (ex.: barra de proteína 30g)',qtd:'unidades'},
+    {id:'stand',t:'Ativação / stand na arena',opc:{rot:'Estrutura',itens:[['marca','Estrutura da marca (ela traz e monta)'],['jbx','Nós montamos (estrutura JBX)']]}},
     {id:'locutor',t:'Menção da marca pelo locutor'}]},
   {g:'📍 Local de retirada de kit',cls:'retirada',itens:[
     {id:'retirada_local',t:'A marca é o local de retirada de kits',txt:'Endereço / unidade'},
@@ -19566,6 +19568,15 @@ const PT_ENTREGAVEIS=[
     {id:'cupons',t:'Cupons de desconto',qtd:'cupons'}]}
 ];
 let patEntreg={};
+/* texto curto do que foi preenchido no entregável (produto, quantidade, quem monta) */
+function patEntregDetalhe(it,v){
+  if(!v) return '';
+  const p=[];
+  if(it.txt&&v.txt&&String(v.txt).trim()) p.push(String(v.txt).trim());
+  if(it.qtd&&v.qtd!=null&&v.qtd!==''){ const q=Number(v.qtd); p.push(q.toLocaleString('pt-BR')+' '+(q===1&&/s$/.test(it.qtd)&&it.qtd!=='%'?it.qtd.replace(/ões$/,'ão').replace(/s$/,''):it.qtd)); }
+  if(it.opc&&v.opc){ const x=it.opc.itens.filter(function(y){return y[0]===v.opc;})[0]; if(x) p.push(x[0]==='jbx'?'estrutura JBX':'estrutura da marca'); }
+  return p.join(' · ');
+}
 /* ══════════ ENTREGÁVEIS → POSIÇÃO NA CAMISETA ══════════
    No "Logo na camiseta" do fechamento, o mockup mostra os 18 espaços do Mockup camiseta;
    clica no local e marca com X. Ao salvar, a marca entra naquele espaço do painel do evento
@@ -19719,6 +19730,16 @@ function patEntregPintar(){
       const tx=document.createElement('span'); tx.textContent=it.t;
       lb.appendChild(ck); lb.appendChild(tx); linha.appendChild(lb);
 
+      if(it.txt){
+        const tx2=document.createElement('input'); tx2.type='text'; tx2.className='pt-ent-txt'; tx2.placeholder=it.txt;
+        tx2.value=v.txt||'';
+        linha.appendChild(tx2);
+        tx2.addEventListener('input',function(){
+          patEntreg[it.id]=patEntreg[it.id]||{};
+          patEntreg[it.id].txt=tx2.value;
+          if(tx2.value.trim()&&!patEntreg[it.id].on){patEntreg[it.id].on=true;ck.checked=true;patEntregContar();}
+        });
+      }
       let num=null;
       if(it.qtd){
         num=document.createElement('input'); num.type='number'; num.min='0'; num.placeholder='0';
@@ -19731,14 +19752,15 @@ function patEntregPintar(){
           if(num.value&&!patEntreg[it.id].on){patEntreg[it.id].on=true;ck.checked=true;patEntregContar();}
         });
       }
-      if(it.txt){
-        const tx2=document.createElement('input'); tx2.type='text'; tx2.className='pt-ent-txt'; tx2.placeholder=it.txt;
-        tx2.value=v.txt||'';
-        linha.appendChild(tx2);
-        tx2.addEventListener('input',function(){
+      if(it.opc){
+        const sel=document.createElement('select'); sel.className='pt-ent-opc'; sel.title=it.opc.rot;
+        sel.innerHTML='<option value="">'+it.opc.rot+': a definir</option>'+it.opc.itens.map(function(x){return '<option value="'+x[0]+'">'+x[1]+'</option>';}).join('');
+        sel.value=v.opc||'';
+        linha.appendChild(sel);
+        sel.addEventListener('change',function(){
           patEntreg[it.id]=patEntreg[it.id]||{};
-          patEntreg[it.id].txt=tx2.value;
-          if(tx2.value.trim()&&!patEntreg[it.id].on){patEntreg[it.id].on=true;ck.checked=true;patEntregContar();}
+          patEntreg[it.id].opc=sel.value;
+          if(sel.value&&!patEntreg[it.id].on){patEntreg[it.id].on=true;ck.checked=true;patEntregContar();}
         });
       }
       box.appendChild(linha);
