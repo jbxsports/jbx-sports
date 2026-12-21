@@ -2393,6 +2393,32 @@ table.dir-t{--df:clamp(11.5px,.71vw,15px);font-size:var(--df);}
 .orc-prop-aviso{background:#ecfdf5;border:1px solid #99f6e4;color:#115e59;border-radius:10px;padding:10px 14px;font-size:12.5px;line-height:1.5;margin-bottom:14px;}
 .orc-prop-aviso a{color:#0f766e;font-weight:700;}
 .orc-gal-fil{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 16px;}
+/* pastas da tela de orçamentos */
+.orc-pasta{border-radius:18px;padding:6px 6px 14px;margin:0 -6px 14px;border:2px dashed transparent;transition:background .15s,border-color .15s;}
+body.orc-arrastando .orc-pasta:not(.p-modelo){border-color:#e6ded4;}
+.orc-pasta.alvo{background:#fff7ed;border-color:var(--orange)!important;}
+.op-cab{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;width:100%;background:none;border:0;padding:8px 6px 12px;cursor:pointer;text-align:left;font:inherit;color:var(--text);}
+.op-cab b{font-size:17px;letter-spacing:-.3px;}
+.op-ic{font-size:17px;}
+.op-seta{font-size:12px;color:var(--muted);display:inline-block;transition:transform .15s;width:12px;}
+.orc-pasta.fechada .op-seta{transform:rotate(-90deg);}
+.orc-pasta.fechada .orc-gal{display:none;}
+.orc-pasta.fechada{padding-bottom:4px;}
+.op-n{font-size:12px;font-weight:700;background:#f1ece5;color:var(--muted);border-radius:99px;padding:1px 9px;}
+.p-proximos .op-n{background:#dcfce7;color:#15803d;} .p-estudos .op-n{background:#fee2e2;color:#b91c1c;} .p-realizados .op-n{background:#e5e7eb;color:#374151;}
+.op-cab small{font-size:12px;color:var(--muted);flex-basis:100%;margin-left:20px;}
+.op-vazia{font-size:13px;color:var(--muted);padding:18px 4px;}
+.orc-item[draggable="true"]{cursor:grab;}
+.orc-item[draggable="true"]:active{cursor:grabbing;}
+.oc-dir{display:flex;align-items:center;gap:6px;}
+.oc-mover{border:0;background:rgba(255,255,255,.7);border-radius:8px;width:26px;height:22px;font-size:13px;line-height:1;cursor:pointer;padding:0;opacity:.55;}
+.oc-mover:hover{opacity:1;background:#fff;}
+.orc-pilha .pl:not(.ult) .oc-mover{display:none;}
+.orc-mover-menu{position:absolute;z-index:9999;width:220px;background:#fff;border:1px solid #e6ded4;border-radius:12px;box-shadow:0 12px 30px rgba(42,37,32,.18);padding:6px;}
+.orc-mover-menu .omm-t{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding:6px 8px 4px;}
+.orc-mover-menu button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px;border-radius:8px;font:inherit;font-size:13.5px;cursor:pointer;color:var(--text);}
+.orc-mover-menu button:hover{background:#fff7ed;}
+.orc-mover-menu button.on{opacity:.45;cursor:default;background:none;}
 .orc-chip.f-real.on{background:#16a34a;border-color:#16a34a;}
 .orc-chip.f-estudo.on{background:#dc2626;border-color:#dc2626;}
 .orc-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;align-items:start;}/* pilha de orçamentos do mesmo evento: cada card de trás mostra só o topo (data, selo e nome) */
@@ -3604,7 +3630,7 @@ let currentEvento=null; let todosInscritos=[]; let editingId=null; let charts={}
 let _adminEventos=[]; let klKits=[]; // kits carregados na tela kits&lotes
 
 /* ── HELPERS ── */
-const RPC_PROTEGIDAS=['orc_status','orc_de_proposta','orc_itens_ordenar','orc_listar','orc_ler','orc_criar','orc_salvar','orc_excluir','orc_item_salvar','orc_item_excluir','orc_grupo_renomear','admin_prazos_obs_listar','admin_prazos_obs_salvar','nps_adm_pesquisas','nps_adm_respostas','nps_adm_pesquisa_salvar','nps_adm_pesquisa_aberta','pat_pag_listar','pat_pag_salvar','pat_pag_excluir','mkt_obrig_ocultas_listar','mkt_obrig_ocultar','mkt_obrig_restaurar','mkt_evento_vinculo_salvar','mkt_post_marca_salvar','mkt_obrigacoes_pat','pat_conteudos_marca','admin_inscritos','admin_exportar_inscritos','admin_inscritos_geral','admin_cadastros_geral','admin_leads_sem_compra','admin_excluir_evento','admin_update_inscricao',
+const RPC_PROTEGIDAS=['orc_status','orc_pasta','orc_de_proposta','orc_itens_ordenar','orc_listar','orc_ler','orc_criar','orc_salvar','orc_excluir','orc_item_salvar','orc_item_excluir','orc_grupo_renomear','admin_prazos_obs_listar','admin_prazos_obs_salvar','nps_adm_pesquisas','nps_adm_respostas','nps_adm_pesquisa_salvar','nps_adm_pesquisa_aberta','pat_pag_listar','pat_pag_salvar','pat_pag_excluir','mkt_obrig_ocultas_listar','mkt_obrig_ocultar','mkt_obrig_restaurar','mkt_evento_vinculo_salvar','mkt_post_marca_salvar','mkt_obrigacoes_pat','pat_conteudos_marca','admin_inscritos','admin_exportar_inscritos','admin_inscritos_geral','admin_cadastros_geral','admin_leads_sem_compra','admin_excluir_evento','admin_update_inscricao',
   'admin_camp_tarefas_listar','admin_camp_tarefa_salvar','admin_camp_tarefa_excluir',
   'admin_camp_lote_criar',
   'admin_camp_alvos_definir','admin_camp_alvos_listar','admin_camp_marcar',
@@ -4449,54 +4475,118 @@ async function orcInit(){
   orcGaleria();
 }
 
-/* ── tela inicial: cards de cada orçamento ── */
-let orcAbrirDireto=false, orcGalFiltro='todos';
+/* ── tela inicial: cards organizados em pastas ──
+   📅 Próximos eventos  = verde (real) com data de hoje em diante (ou sem data)
+   ✅ Projetos realizados = verde (real) com data que já passou
+   📝 Propostas e estudos = vermelhos (estudo) e o que for arrastado pra lá
+   ⭐ Modelos           = orçamentos-base
+   A pasta manual fica em orc_orcamentos.pasta ('estudos' | 'evento' | null = automático). */
+let orcAbrirDireto=false, orcPastasFechadas=null, orcCardArrast=null;
+function orcHojeISO(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function orcPastaDe(p){ /* p = pilha (lista de orçamentos do mesmo evento); a da frente manda */
+  const f=p[p.length-1];
+  if(f.modelo) return 'modelo';
+  const temReal=p.some(function(o){return o.status==='real';});
+  const pasta=f.pasta||(temReal?'evento':'estudos');
+  if(pasta==='estudos') return 'estudos';
+  const d=String(f.evento_data||'').slice(0,10);
+  return d&&d<orcHojeISO()?'realizados':'proximos';
+}
 function orcGaleria(){
   orcCab=null; orcItens=[];
   document.getElementById('orc-top').style.display='none';
   const corpo=document.getElementById('orc-corpo');
-  const n={todos:0,real:0,estudo:0,modelo:0};
-  orcLista.forEach(function(o){ n.todos++; if(o.modelo)n.modelo++; else if(o.status==='real')n.real++; else n.estudo++; });
-  const lista=orcLista.filter(function(o){
-    if(orcGalFiltro==='real') return !o.modelo&&o.status==='real';
-    if(orcGalFiltro==='estudo') return !o.modelo&&o.status!=='real';
-    if(orcGalFiltro==='modelo') return o.modelo;
-    return true;
-  }).sort(function(a,b){
-    if(a.modelo!==b.modelo) return a.modelo?1:-1;
-    return String(b.evento_data||'0000').localeCompare(String(a.evento_data||'0000'))||String(a.nome).localeCompare(String(b.nome));
-  });
-  let h='<div class="orc-gal-fil">';
-  [['todos','Todos'],['real','<i style="color:#16a34a;font-style:normal;">●</i> Reais'],['estudo','<i style="color:#dc2626;font-style:normal;">●</i> Em estudo'],['modelo','⭐ Modelos']].forEach(function(x){
-    h+='<button class="orc-chip'+(orcGalFiltro===x[0]?' on':'')+' f-'+x[0]+'" onclick="orcGalFiltro=\''+x[0]+'\';orcGaleria()">'+x[1]+' ('+n[x[0]]+')</button>'; });
-  h+='</div><div class="orc-gal">';
+  if(!orcPastasFechadas){ try{orcPastasFechadas=JSON.parse(localStorage.getItem('jbx_orc_pastas_fechadas')||'[]')||[];}catch(e){orcPastasFechadas=[];} }
   /* orçamentos do mesmo evento do Calendário viram uma pilha (um card atrás do outro, como cartas):
      na frente fica o Real mais recente; atrás, as versões em estudo — de cada uma aparece o topo */
   const pilhas=[], porEv={};
-  lista.forEach(function(o){
+  orcLista.forEach(function(o){
     const k=!o.modelo&&o.calendario_id?'c:'+o.calendario_id:'o:'+o.id;
     if(!porEv[k]){ porEv[k]=[]; pilhas.push(porEv[k]); }
     porEv[k].push(o);
   });
   const quando=function(o){ return String(o.atualizado_em||o.criado_em||''); };
-  pilhas.forEach(function(p){
-    if(p.length===1){ h+=orcCardHtml(p[0]); return; }
-    p.sort(function(a,b){ const ra=a.status==='real'?1:0, rb=b.status==='real'?1:0; return ra-rb||quando(a).localeCompare(quando(b)); });
-    h+='<div class="orc-pilha"><div class="pl-n">🃏 '+p.length+' orçamentos deste evento</div>';
-    p.forEach(function(o,i){ h+='<div class="pl'+(i===p.length-1?' ult':'')+'" style="z-index:'+(i+1)+'">'+orcCardHtml(o)+'</div>'; });
-    h+='</div>';
+  pilhas.forEach(function(p){ p.sort(function(a,b){ const ra=a.status==='real'?1:0, rb=b.status==='real'?1:0; return ra-rb||quando(a).localeCompare(quando(b)); }); });
+  const PASTAS=[
+    ['proximos','📅','Próximos eventos','Orçamentos aprovados (verde) de eventos que ainda vão acontecer.'],
+    ['estudos','📝','Propostas e estudos','Versões em estudo e propostas. Arraste um card para cá para guardar.'],
+    ['realizados','✅','Projetos realizados','Orçamentos aprovados (verde) de eventos que já aconteceram.'],
+    ['modelo','⭐','Modelos','Bases para novos orçamentos.']];
+  const grupos={proximos:[],estudos:[],realizados:[],modelo:[]};
+  pilhas.forEach(function(p){ grupos[orcPastaDe(p)].push(p); });
+  const dt=function(p){ return String(p[p.length-1].evento_data||''); };
+  grupos.proximos.sort(function(a,b){ return (dt(a)||'9999').localeCompare(dt(b)||'9999'); });
+  ['estudos','realizados'].forEach(function(k){ grupos[k].sort(function(a,b){ return (dt(b)||'0000').localeCompare(dt(a)||'0000'); }); });
+  let h='';
+  PASTAS.forEach(function(P){
+    const k=P[0], ps=grupos[k], fechada=orcPastasFechadas.indexOf(k)>-1;
+    if(k==='modelo'&&!ps.length) return;
+    const nOrc=ps.reduce(function(t,p){return t+p.length;},0);
+    h+='<section class="orc-pasta p-'+k+(fechada?' fechada':'')+'" data-pasta="'+k+'"'
+      +(k==='modelo'?'':' ondragover="orcDragOver(event,this)" ondragleave="this.classList.remove(\'alvo\')" ondrop="orcDrop(event,\''+k+'\')"')+'>'
+      +'<button class="op-cab" onclick="orcPastaToggle(\''+k+'\')"><span class="op-seta">▾</span><span class="op-ic">'+P[1]+'</span><b>'+P[2]+'</b><span class="op-n">'+nOrc+'</span><small>'+P[3]+'</small></button>'
+      +'<div class="orc-gal">';
+    ps.forEach(function(p){
+      const ids=p.map(function(o){return orcEsc(o.id);}).join(',');
+      const drag=k==='modelo'?'':' draggable="true" ondragstart="orcDragStart(event,\''+ids+'\')" ondragend="orcDragEnd()"';
+      if(p.length===1){ h+='<div class="orc-item"'+drag+'>'+orcCardHtml(p[0],k,ids)+'</div>'; return; }
+      h+='<div class="orc-item orc-pilha"'+drag+'><div class="pl-n">🃏 '+p.length+' orçamentos deste evento</div>';
+      p.forEach(function(o,i){ h+='<div class="pl'+(i===p.length-1?' ult':'')+'" style="z-index:'+(i+1)+'">'+orcCardHtml(o,k,ids)+'</div>'; });
+      h+='</div>';
+    });
+    if(k==='estudos') h+='<div class="orc-card novo" onclick="orcNovoAbrir()"><span>＋</span><b>Novo orçamento</b></div>';
+    else if(!ps.length) h+='<div class="op-vazia">'+(k==='proximos'?'Nenhum evento aprovado pela frente.':'Nada aqui ainda.')+'</div>';
+    h+='</div></section>';
   });
-  h+='<div class="orc-card novo" onclick="orcNovoAbrir()"><span>＋</span><b>Novo orçamento</b></div></div>';
   corpo.innerHTML=h;
 }
-function orcCardHtml(o){
+function orcPastaToggle(k){
+  const i=orcPastasFechadas.indexOf(k); if(i>-1) orcPastasFechadas.splice(i,1); else orcPastasFechadas.push(k);
+  try{localStorage.setItem('jbx_orc_pastas_fechadas',JSON.stringify(orcPastasFechadas));}catch(e){}
+  const s=document.querySelector('.orc-pasta[data-pasta="'+k+'"]'); if(s) s.classList.toggle('fechada');
+}
+function orcDragStart(ev,ids){ orcCardArrast=ids; try{ev.dataTransfer.setData('text/plain',ids); ev.dataTransfer.effectAllowed='move';}catch(e){} document.body.classList.add('orc-arrastando'); }
+function orcDragEnd(){ orcCardArrast=null; document.body.classList.remove('orc-arrastando'); document.querySelectorAll('.orc-pasta.alvo').forEach(function(s){s.classList.remove('alvo');}); }
+function orcDragOver(ev,el){ if(!orcCardArrast)return; ev.preventDefault(); el.classList.add('alvo'); }
+function orcDrop(ev,k){ ev.preventDefault(); const ids=orcCardArrast; orcDragEnd(); if(ids) orcMoverPasta(ids,k); }
+/* menu "Mover para" (funciona também no celular, onde não dá para arrastar) */
+function orcMoverMenu(ev,ids,atual){
+  ev.stopPropagation(); orcMoverFechar();
+  const m=document.createElement('div'); m.className='orc-mover-menu'; m.id='orc-mover-menu';
+  m.innerHTML='<div class="omm-t">Mover para</div>'+[['proximos','📅 Próximos eventos'],['estudos','📝 Propostas e estudos'],['realizados','✅ Projetos realizados']].map(function(x){
+    return '<button'+(x[0]===atual?' class="on" disabled':'')+' onclick="event.stopPropagation();orcMoverFechar();orcMoverPasta(\''+ids+'\',\''+x[0]+'\')">'+x[1]+'</button>'; }).join('');
+  document.body.appendChild(m);
+  const r=ev.currentTarget.getBoundingClientRect();
+  m.style.top=(window.scrollY+r.bottom+6)+'px'; m.style.left=Math.max(8,Math.min(window.scrollX+r.right-220,window.scrollX+document.documentElement.clientWidth-228))+'px';
+  setTimeout(function(){ document.addEventListener('click',orcMoverFechar,{once:true}); },0);
+}
+function orcMoverFechar(){ const m=document.getElementById('orc-mover-menu'); if(m) m.remove(); }
+async function orcMoverPasta(idsStr,k){
+  const ids=String(idsStr).split(',').filter(Boolean);
+  const os=orcLista.filter(function(o){return ids.indexOf(String(o.id))>-1;}); if(!os.length)return;
+  const nova=k==='estudos'?'estudos':'evento';
+  const atual=orcPastaDe(os); if(atual===k) return;
+  const ant=os.map(function(o){return o.pasta||null;});
+  os.forEach(function(o){ o.pasta=nova; });
+  const dest=orcPastaDe(os);
+  orcGaleria();
+  if(dest!==k){
+    const d=String(os[os.length-1].evento_data||'').slice(0,10);
+    alert(k==='realizados'?'Esse evento ainda não aconteceu'+(d?' ('+orcDataBR(d)+')':' (sem data)')+', então ele fica em Próximos eventos. Quando a data passar, ele vai sozinho para Projetos realizados.'
+      :'A data desse evento ('+orcDataBR(d)+') já passou, então ele fica em Projetos realizados.');
+  }
+  try{ const r=await rpc('orc_pasta',{p_ids:ids,p_pasta:nova}); if(!r||!r.ok) throw new Error((r&&r.erro)||'falhou'); }
+  catch(e){ os.forEach(function(o,i){ o.pasta=ant[i]; }); orcGaleria(); alert('Não consegui mover: '+orcErro(e)); }
+}
+function orcCardHtml(o,pasta,ids){
     let h='';
     const cls=o.modelo?'modelo':(o.status==='real'?'real':'estudo');
     const pc=o.total?Math.round((Number(o.pago)||0)/Number(o.total)*100):0;
     const id=orcEsc(o.id);
     h+='<div class="orc-card '+cls+'" onclick="orcAbrir(\''+id+'\')" title="Abrir orçamento">'
       +'<div class="oc-top"><span class="oc-data">'+(o.modelo?'⭐ Modelo':(o.evento_data?orcDataBR(o.evento_data):'Sem data'))+'</span>'
-      +'<span class="oc-tag">'+(o.modelo?'Base':(o.status==='real'?'Real':'Em estudo'))+'</span></div>'
+      +'<span class="oc-dir"><span class="oc-tag">'+(o.modelo?'Base':(o.status==='real'?'Real':'Em estudo'))+'</span>'
+      +(o.modelo||!ids?'':'<button class="oc-mover" title="Mover para outra pasta" onclick="orcMoverMenu(event,\''+ids+'\',\''+pasta+'\')">📁</button>')+'</span></div>'
       +(function(){ /* resumo de uma linha: só aparece quando o card está atrás, numa pilha */
         const R=orcResultado(o,Number(o.total)||0);
         return '<div class="oc-mini">'+(o.atletas?Number(o.atletas).toLocaleString('pt-BR')+' atletas · ':'')
