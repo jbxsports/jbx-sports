@@ -2393,20 +2393,22 @@ table.dir-t{--df:clamp(11.5px,.71vw,15px);font-size:var(--df);}
 .orc-prop-aviso{background:#ecfdf5;border:1px solid #99f6e4;color:#115e59;border-radius:10px;padding:10px 14px;font-size:12.5px;line-height:1.5;margin-bottom:14px;}
 .orc-prop-aviso a{color:#0f766e;font-weight:700;}
 .orc-gal-fil{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 16px;}
-/* pastas da tela de orçamentos */
-.orc-pasta{border-radius:18px;padding:6px 6px 14px;margin:0 -6px 14px;border:2px dashed transparent;transition:background .15s,border-color .15s;}
-body.orc-arrastando .orc-pasta:not(.p-modelo){border-color:#e6ded4;}
-.orc-pasta.alvo{background:#fff7ed;border-color:var(--orange)!important;}
-.op-cab{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;width:100%;background:none;border:0;padding:8px 6px 12px;cursor:pointer;text-align:left;font:inherit;color:var(--text);}
-.op-cab b{font-size:17px;letter-spacing:-.3px;}
-.op-ic{font-size:17px;}
-.op-seta{font-size:12px;color:var(--muted);display:inline-block;transition:transform .15s;width:12px;}
-.orc-pasta.fechada .op-seta{transform:rotate(-90deg);}
-.orc-pasta.fechada .orc-gal{display:none;}
-.orc-pasta.fechada{padding-bottom:4px;}
+/* pastas da tela de orçamentos (abas lado a lado) */
+.orc-abas{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 8px;}
+.orc-aba{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #e6ded4;border-radius:14px;padding:10px 16px;font:inherit;color:var(--text);cursor:pointer;transition:background .15s,border-color .15s,transform .15s;}
+.orc-aba b{font-size:14.5px;letter-spacing:-.2px;}
+.orc-aba .op-ic{font-size:16px;}
+.orc-aba:hover{border-color:#d6cfc6;}
+.orc-aba.on{background:var(--text);border-color:var(--text);color:#fff;}
+.orc-aba.on .op-n{background:rgba(255,255,255,.2)!important;color:#fff!important;}
+body.orc-arrastando .orc-aba:not(.on):not(.p-modelo){border-style:dashed;border-color:var(--orange);}
+.orc-aba.alvo{background:#fff7ed!important;color:var(--text)!important;border-color:var(--orange)!important;border-style:solid!important;transform:scale(1.05);}
+.orc-aba.pisca{animation:orcPisca .5s 3;}
+@keyframes orcPisca{50%{box-shadow:0 0 0 4px rgba(249,115,22,.45);}}
 .op-n{font-size:12px;font-weight:700;background:#f1ece5;color:var(--muted);border-radius:99px;padding:1px 9px;}
 .p-proximos .op-n{background:#dcfce7;color:#15803d;} .p-estudos .op-n{background:#fee2e2;color:#b91c1c;} .p-realizados .op-n{background:#e5e7eb;color:#374151;}
-.op-cab small{font-size:12px;color:var(--muted);flex-basis:100%;margin-left:20px;}
+.orc-aba-desc{font-size:12.5px;color:var(--muted);margin:0 2px 16px;}
+.orc-aba-desc span{opacity:.8;}
 .op-vazia{font-size:13px;color:var(--muted);padding:18px 4px;}
 .orc-item[draggable="true"]{cursor:grab;}
 .orc-item[draggable="true"]:active{cursor:grabbing;}
@@ -4481,7 +4483,7 @@ async function orcInit(){
    📝 Propostas e estudos = vermelhos (estudo) e o que for arrastado pra lá
    ⭐ Modelos           = orçamentos-base
    A pasta manual fica em orc_orcamentos.pasta ('estudos' | 'evento' | null = automático). */
-let orcAbrirDireto=false, orcPastasFechadas=null, orcCardArrast=null;
+let orcAbrirDireto=false, orcPastaAtiva=null, orcCardArrast=null;
 function orcHojeISO(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
 function orcPastaDe(p){ /* p = pilha (lista de orçamentos do mesmo evento); a da frente manda */
   const f=p[p.length-1];
@@ -4496,7 +4498,7 @@ function orcGaleria(){
   orcCab=null; orcItens=[];
   document.getElementById('orc-top').style.display='none';
   const corpo=document.getElementById('orc-corpo');
-  if(!orcPastasFechadas){ try{orcPastasFechadas=JSON.parse(localStorage.getItem('jbx_orc_pastas_fechadas')||'[]')||[];}catch(e){orcPastasFechadas=[];} }
+  if(!orcPastaAtiva){ try{orcPastaAtiva=localStorage.getItem('jbx_orc_pasta_ativa')||'proximos';}catch(e){orcPastaAtiva='proximos';} }
   /* orçamentos do mesmo evento do Calendário viram uma pilha (um card atrás do outro, como cartas):
      na frente fica o Real mais recente; atrás, as versões em estudo — de cada uma aparece o topo */
   const pilhas=[], porEv={};
@@ -4517,36 +4519,38 @@ function orcGaleria(){
   const dt=function(p){ return String(p[p.length-1].evento_data||''); };
   grupos.proximos.sort(function(a,b){ return (dt(a)||'9999').localeCompare(dt(b)||'9999'); });
   ['estudos','realizados'].forEach(function(k){ grupos[k].sort(function(a,b){ return (dt(b)||'0000').localeCompare(dt(a)||'0000'); }); });
-  let h='';
+  /* pastas lado a lado (abas): mostra os cards de uma pasta por vez, sem rolar a página */
+  if(!grupos.modelo.length&&orcPastaAtiva==='modelo') orcPastaAtiva='proximos';
+  let h='<div class="orc-abas">';
   PASTAS.forEach(function(P){
-    const k=P[0], ps=grupos[k], fechada=orcPastasFechadas.indexOf(k)>-1;
+    const k=P[0], ps=grupos[k];
     if(k==='modelo'&&!ps.length) return;
     const nOrc=ps.reduce(function(t,p){return t+p.length;},0);
-    h+='<section class="orc-pasta p-'+k+(fechada?' fechada':'')+'" data-pasta="'+k+'"'
+    h+='<button class="orc-aba p-'+k+(k===orcPastaAtiva?' on':'')+'" data-pasta="'+k+'" title="'+orcEsc(P[3])+'" onclick="orcPastaAbrir(\''+k+'\')"'
       +(k==='modelo'?'':' ondragover="orcDragOver(event,this)" ondragleave="this.classList.remove(\'alvo\')" ondrop="orcDrop(event,\''+k+'\')"')+'>'
-      +'<button class="op-cab" onclick="orcPastaToggle(\''+k+'\')"><span class="op-seta">▾</span><span class="op-ic">'+P[1]+'</span><b>'+P[2]+'</b><span class="op-n">'+nOrc+'</span><small>'+P[3]+'</small></button>'
-      +'<div class="orc-gal">';
-    ps.forEach(function(p){
-      const ids=p.map(function(o){return orcEsc(o.id);}).join(',');
-      const drag=k==='modelo'?'':' draggable="true" ondragstart="orcDragStart(event,\''+ids+'\')" ondragend="orcDragEnd()"';
-      if(p.length===1){ h+='<div class="orc-item"'+drag+'>'+orcCardHtml(p[0],k,ids)+'</div>'; return; }
-      h+='<div class="orc-item orc-pilha"'+drag+'><div class="pl-n">🃏 '+p.length+' orçamentos deste evento</div>';
-      p.forEach(function(o,i){ h+='<div class="pl'+(i===p.length-1?' ult':'')+'" style="z-index:'+(i+1)+'">'+orcCardHtml(o,k,ids)+'</div>'; });
-      h+='</div>';
-    });
-    if(k==='estudos') h+='<div class="orc-card novo" onclick="orcNovoAbrir()"><span>＋</span><b>Novo orçamento</b></div>';
-    else if(!ps.length) h+='<div class="op-vazia">'+(k==='proximos'?'Nenhum evento aprovado pela frente.':'Nada aqui ainda.')+'</div>';
-    h+='</div></section>';
+      +'<span class="op-ic">'+P[1]+'</span><b>'+P[2]+'</b><span class="op-n">'+nOrc+'</span></button>';
   });
+  const P=PASTAS.filter(function(x){return x[0]===orcPastaAtiva;})[0], k=P[0], ps=grupos[k];
+  h+='</div><div class="orc-aba-desc">'+P[3]+(k==='modelo'?'':' <span>Para mudar um card de pasta, arraste-o até a aba ou use o 📁.</span>')+'</div><div class="orc-gal">';
+  ps.forEach(function(p){
+    const ids=p.map(function(o){return orcEsc(o.id);}).join(',');
+    const drag=k==='modelo'?'':' draggable="true" ondragstart="orcDragStart(event,\''+ids+'\')" ondragend="orcDragEnd()"';
+    if(p.length===1){ h+='<div class="orc-item"'+drag+'>'+orcCardHtml(p[0],k,ids)+'</div>'; return; }
+    h+='<div class="orc-item orc-pilha"'+drag+'><div class="pl-n">🃏 '+p.length+' orçamentos deste evento</div>';
+    p.forEach(function(o,i){ h+='<div class="pl'+(i===p.length-1?' ult':'')+'" style="z-index:'+(i+1)+'">'+orcCardHtml(o,k,ids)+'</div>'; });
+    h+='</div>';
+  });
+  if(k==='estudos') h+='<div class="orc-card novo" onclick="orcNovoAbrir()"><span>＋</span><b>Novo orçamento</b></div>';
+  else if(!ps.length) h+='<div class="op-vazia">'+(k==='proximos'?'Nenhum evento aprovado pela frente.':'Nada aqui ainda.')+'</div>';
+  h+='</div>';
   corpo.innerHTML=h;
 }
-function orcPastaToggle(k){
-  const i=orcPastasFechadas.indexOf(k); if(i>-1) orcPastasFechadas.splice(i,1); else orcPastasFechadas.push(k);
-  try{localStorage.setItem('jbx_orc_pastas_fechadas',JSON.stringify(orcPastasFechadas));}catch(e){}
-  const s=document.querySelector('.orc-pasta[data-pasta="'+k+'"]'); if(s) s.classList.toggle('fechada');
+function orcPastaAbrir(k){
+  orcPastaAtiva=k; try{localStorage.setItem('jbx_orc_pasta_ativa',k);}catch(e){}
+  orcGaleria();
 }
 function orcDragStart(ev,ids){ orcCardArrast=ids; try{ev.dataTransfer.setData('text/plain',ids); ev.dataTransfer.effectAllowed='move';}catch(e){} document.body.classList.add('orc-arrastando'); }
-function orcDragEnd(){ orcCardArrast=null; document.body.classList.remove('orc-arrastando'); document.querySelectorAll('.orc-pasta.alvo').forEach(function(s){s.classList.remove('alvo');}); }
+function orcDragEnd(){ orcCardArrast=null; document.body.classList.remove('orc-arrastando'); document.querySelectorAll('.orc-aba.alvo').forEach(function(s){s.classList.remove('alvo');}); }
 function orcDragOver(ev,el){ if(!orcCardArrast)return; ev.preventDefault(); el.classList.add('alvo'); }
 function orcDrop(ev,k){ ev.preventDefault(); const ids=orcCardArrast; orcDragEnd(); if(ids) orcMoverPasta(ids,k); }
 /* menu "Mover para" (funciona também no celular, onde não dá para arrastar) */
@@ -4570,6 +4574,7 @@ async function orcMoverPasta(idsStr,k){
   os.forEach(function(o){ o.pasta=nova; });
   const dest=orcPastaDe(os);
   orcGaleria();
+  const ab=document.querySelector('.orc-aba[data-pasta="'+dest+'"]'); if(ab){ ab.classList.add('pisca'); setTimeout(function(){ab.classList.remove('pisca');},1600); }
   if(dest!==k){
     const d=String(os[os.length-1].evento_data||'').slice(0,10);
     alert(k==='realizados'?'Esse evento ainda não aconteceu'+(d?' ('+orcDataBR(d)+')':' (sem data)')+', então ele fica em Próximos eventos. Quando a data passar, ele vai sozinho para Projetos realizados.'
