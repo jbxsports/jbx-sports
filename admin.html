@@ -2341,6 +2341,22 @@ table.dir-t{--df:clamp(11.5px,.71vw,15px);font-size:var(--df);}
 .orc-pg small{display:block;font-size:9.5px;font-weight:400;opacity:.85;}
 .orc-pg.meio{background:#fff7ed;border-color:#f59e0b;color:#b45309;}
 .orc-t tr.parcial td{background:rgba(245,158,11,.05);}
+.pp-p.perm{background:#f5f3ff;border-left-color:#7c3aed;}
+.pf-perm-tag{font-size:11.5px;font-weight:700;color:#6d28d9;white-space:nowrap;}
+.pf-perm-obs{flex:1 1 160px;min-width:140px;font-family:'Ubuntu',sans-serif;font-size:12.5px;padding:4px 8px;border:1px solid #ddd6fe;border-radius:7px;background:#fff;}
+.pf-perm-ck{display:inline-flex!important;align-items:center;gap:4px;font-size:11.5px;color:#6d28d9;cursor:pointer;white-space:nowrap;}
+.pf-perm-ck input{width:auto!important;margin:0;}
+.pf-mini-perm{color:#6d28d9!important;border-color:#ddd6fe!important;}
+.pp-perm-s{display:block;font-size:10.5px;color:#6d28d9;font-weight:600;}
+.orc-t tr.permuta td{background:rgba(124,58,237,.07);}
+.orc-t tr.permuta:hover td{background:rgba(124,58,237,.11);}
+.orc-t tr.permuta td:first-child{box-shadow:inset 4px 0 0 #7c3aed;}
+.orc-pg.perm{background:#7c3aed;border-color:#7c3aed;color:#fff;}
+.orc-pg.perm small{color:rgba(255,255,255,.85);}
+.opg-perm{margin-top:16px;padding:12px 14px;border-radius:12px;background:#f5f3ff;border:1px solid #ddd6fe;}
+.opg-perm-t{font-size:12.5px;font-weight:700;color:#5b21b6;margin-bottom:3px;}
+.opg-perm-d{font-size:12px;color:#6d6178;margin-bottom:10px;line-height:1.4;}
+.opg-perm input{font-family:'Ubuntu',sans-serif;font-size:13px;padding:8px 10px;border:1px solid #ddd6fe;border-radius:8px;background:#fff;}
 .opg-resumo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#faf9f7;border-radius:10px;padding:12px;margin-bottom:6px;}
 .opg-resumo span{display:block;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);}
 .opg-resumo b{font-size:15px;}
@@ -4769,10 +4785,11 @@ function orcLinhaHtml(i,num){
   const tot=(i.v_unit==null||i.v_unit==='')?'<td class="r orc-tot zero">—</td>':'<td class="r orc-tot'+(v<0?' neg':'')+'" id="orc-tot-'+id+'">'+orcR(v)+'</td>';
   const parc=orcParcial(i);
   let pgBtn;
-  if(i.pago) pgBtn='✓ Pago'+(i.pago_em?'<small>'+orcDataBR(i.pago_em)+'</small>':'');
+  if(i.patrocinador) pgBtn='🤝 Permuta<small>'+orcEsc(i.patrocinador)+'</small>';
+  else if(i.pago) pgBtn='✓ Pago'+(i.pago_em?'<small>'+orcDataBR(i.pago_em)+'</small>':'');
   else if(parc) pgBtn='◐ Parcial<small>'+orcR0(i.valor_pago)+' de '+orcR0(v).replace('R$','').trim()+'</small>';
   else pgBtn='A pagar';
-  return '<tr id="orc-tr-'+id+'" data-id="'+id+'" data-num="'+num+'"'+(i.pago?' class="pago"':parc?' class="parcial"':'')
+  return '<tr id="orc-tr-'+id+'" data-id="'+id+'" data-num="'+num+'"'+(i.patrocinador?' class="permuta" title="Dado por patrocinador ('+orcEsc(i.patrocinador)+'): entra no custo e já conta como pago"':i.pago?' class="pago"':parc?' class="parcial"':'')
     +' ondragstart="orcDragIni(event)" ondragend="orcDragFim(event)" ondragover="orcDragSobre(event)" ondragleave="orcDragSai(event)" ondrop="orcSoltar(event)">'
     +'<td class="orc-num"><span class="orc-alca" title="Arraste para mover" onmousedown="orcAlca(this)" ontouchstart="orcAlca(this)">⠿</span>'+num+'</td>'
     +'<td style="width:30%;min-width:260px;"><input class="orc-in item" value="'+orcEsc(i.item)+'" placeholder="Item" onchange="orcCampo(\''+id+'\',\'item\',this.value)"></td>'
@@ -4784,7 +4801,7 @@ function orcLinhaHtml(i,num){
     +'<td style="width:120px;"><input class="orc-in n" inputmode="decimal" value="'+orcEsc(orcNumFmt(i.v_unit,2))+'" placeholder="R$" onchange="orcCampo(\''+id+'\',\'v_unit\',this.value,this)"></td>'
     +tot
     +'<td style="min-width:160px;"><input class="orc-in forn" list="orc-dl-forn" value="'+orcEsc(i.fornecedor||'')+'" placeholder="Fornecedor" onchange="orcCampo(\''+id+'\',\'fornecedor\',this.value)"></td>'
-    +'<td style="width:150px;"><button class="orc-pg'+(i.pago?' on':parc?' meio':'')+'" onclick="orcPgAbrir(\''+id+'\')">'+pgBtn+'</button></td>'
+    +'<td style="width:150px;"><button class="orc-pg'+(i.patrocinador?' perm':i.pago?' on':parc?' meio':'')+'" onclick="orcPgAbrir(\''+id+'\')">'+pgBtn+'</button></td>'
     +'<td style="width:64px;white-space:nowrap;"><button class="orc-del orc-mv" title="Mover para outro grupo" onclick="orcMoverPara(\''+id+'\')">⇄</button><button class="orc-del" title="Excluir item" onclick="orcExcluirItem(\''+id+'\')">✕</button></td></tr>';
 }
 
@@ -4842,7 +4859,7 @@ function orcAtualizarTotais(){
   const k=document.getElementById('orc-kpis');
   if(k) k.innerHTML=
     '<div class="orc-k" style="--c:#2a2520"><span>Custo total</span><b>'+orcR(t.total)+'</b><small>'+t.n+' itens</small></div>'
-   +'<div class="orc-k" style="--c:#16a34a"><span>Pago</span><b>'+orcR(t.pago)+'</b><small>'+pc+'% do total</small><div class="bar"><i style="width:'+pc+'%"></i></div></div>'
+   +'<div class="orc-k" style="--c:#16a34a"><span>Pago</span><b>'+orcR(t.pago)+'</b><small>'+pc+'% do total'+(function(){ const pm=orcItens.filter(function(i){return i.patrocinador;}).reduce(function(a,i){return a+orcTotalItem(i);},0); return pm?' · 🤝 '+orcR0(pm)+' em permuta':''; })()+'</small><div class="bar"><i style="width:'+pc+'%"></i></div></div>'
    +'<div class="orc-k" style="--c:#2563eb"><span>A pagar</span><b>'+orcR(t.apagar)+'</b><small>'+orcItens.filter(function(i){return !i.pago&&orcTotalItem(i)>0;}).length+' itens em aberto'+(function(){const n=orcItens.filter(orcParcial).length;return n?' · '+n+' pago'+(n>1?'s':'')+' em parte':'';})()+'</small></div>'
    +'<div class="orc-k" style="--c:#FF751F"><span>Custo por atleta</span><b>'+(atl?orcR(t.total/atl):'—')+'</b><small>'+(atl?atl.toLocaleString('pt-BR')+' atletas':'informe os atletas')+'</small></div>'
    +'<div class="orc-k" style="--c:'+(t.semForn||t.semValor?'#d97706':'#16a34a')+'"><span>Pendências</span><b>'+(t.semForn+t.semValor)+'</b><small>'+t.semForn+' sem fornecedor · '+t.semValor+' sem valor</small></div>';
@@ -5021,9 +5038,44 @@ function orcPgAbrir(id){
   document.getElementById('opg-valor').value=pg?orcNumFmt(pg,2):'';
   document.getElementById('opg-data').value=i.pago_em||new Date().toISOString().slice(0,10);
   document.getElementById('opg-msg').textContent='';
-  document.getElementById('opg-zerar').style.display=pg?'':'none';
+  document.getElementById('opg-zerar').style.display=pg&&!i.patrocinador?'':'none';
+  document.getElementById('opg-perm-marca').value=i.patrocinador||'';
+  document.getElementById('opg-perm-tirar').style.display=i.patrocinador?'':'none';
+  document.getElementById('opg-perm-on').textContent=i.patrocinador?'Salvar patrocinador':'🤝 Marcar como permuta';
+  orcPermDatalist();
   document.getElementById('orc-pg-ov').classList.add('aberto');
   setTimeout(function(){ const e=document.getElementById('opg-valor'); e.focus(); e.select(); },50);
+}
+/* permuta: item que um patrocinador entrega no lugar de parte da verba (ex.: ambulâncias).
+   O custo continua no orçamento (é o custo real do evento), mas já conta como pago: não sai dinheiro. */
+function orcPermDatalist(){
+  const dl=document.getElementById('opg-perm-dl'); if(!dl) return;
+  const nomes={};
+  try{ const ops=((typeof patDados!=='undefined'&&patDados&&patDados.oportunidades)||[]).filter(function(o){return o.etapa==='fechado';});
+    const ev=orcCab&&orcCab.calendario_id?String(orcCab.calendario_id):'';
+    ops.sort(function(a,b){ return (String(b.evento_id)===ev?1:0)-(String(a.evento_id)===ev?1:0); })
+      .forEach(function(o){ const m=patMarca(o.marca_id); if(m&&m.nome) nomes[m.nome]=1; }); }catch(e){}
+  orcItens.forEach(function(i){ if(i.patrocinador) nomes[i.patrocinador]=1; });
+  dl.innerHTML=Object.keys(nomes).map(function(n){return '<option value="'+orcEsc(n)+'">';}).join('');
+  if(!Object.keys(nomes).length&&typeof patCarregar==='function'&&!orcPermDatalist._carregou){
+    orcPermDatalist._carregou=true; Promise.resolve(patCarregar()).then(orcPermDatalist).catch(function(){});
+  }
+}
+async function orcPgPermuta(on){
+  const i=orcItens.find(function(x){return x.id===orcPgId;}); if(!i)return;
+  const marca=String(document.getElementById('opg-perm-marca').value||'').trim();
+  if(on&&!marca){ document.getElementById('opg-msg').textContent='Escreva qual patrocinador entrega este item.'; return; }
+  const v=orcTotalItem(i), hoje=new Date().toISOString().slice(0,10);
+  const ant={pago:i.pago,valor_pago:i.valor_pago,pago_em:i.pago_em,patrocinador:i.patrocinador};
+  const d=on?{patrocinador:marca,pago:true,valor_pago:v,pago_em:i.pago_em||hoje}:{patrocinador:'',pago:false,valor_pago:'',pago_em:''};
+  i.patrocinador=on?marca:null; i.pago=d.pago; i.valor_pago=on?v:null; i.pago_em=on?d.pago_em:null;
+  const tr=document.getElementById('orc-tr-'+i.id);
+  if(tr){ const tmp=document.createElement('tbody'); tmp.innerHTML=orcLinhaHtml(i,tr.dataset.num); tr.replaceWith(tmp.firstChild); }
+  orcAtualizarTotais(); orcPgFechar();
+  d.id=i.id;
+  const r=await orcSalvarItem(d);
+  if(!r){ Object.assign(i,ant); orcRenderGrupos(); orcAtualizarTotais(); return; }
+  if(orcFiltro!=='todos') orcRenderGrupos();
 }
 function orcPgFechar(){ document.getElementById('orc-pg-ov').classList.remove('aberto'); orcPgId=null; }
 async function orcPgGravar(modo){
@@ -5038,12 +5090,13 @@ async function orcPgGravar(modo){
     else if(v>0&&x>=v){ pago=true; vp=x; em=data; }
     else { pago=false; vp=x; em=data; }
   }
-  const ant={pago:i.pago,valor_pago:i.valor_pago,pago_em:i.pago_em};
-  i.pago=pago; i.valor_pago=vp; i.pago_em=em;
+  const ant={pago:i.pago,valor_pago:i.valor_pago,pago_em:i.pago_em,patrocinador:i.patrocinador};
+  i.pago=pago; i.valor_pago=vp; i.pago_em=em; const eraPerm=!!i.patrocinador; i.patrocinador=null;
   const tr=document.getElementById('orc-tr-'+i.id);
   if(tr){ const tmp=document.createElement('tbody'); tmp.innerHTML=orcLinhaHtml(i,tr.dataset.num); tr.replaceWith(tmp.firstChild); }
   orcAtualizarTotais(); orcPgFechar();
-  const r=await orcSalvarItem({id:i.id,pago:pago,valor_pago:vp==null?'':vp,pago_em:em||''});
+  const dd={id:i.id,pago:pago,valor_pago:vp==null?'':vp,pago_em:em||''}; if(eraPerm) dd.patrocinador='';
+  const r=await orcSalvarItem(dd);
   if(!r){ Object.assign(i,ant); orcRenderGrupos(); return; }
   if(orcFiltro!=='todos') orcRenderGrupos();
 }
@@ -5428,7 +5481,7 @@ function orcExportar(){
     const its=orcGrupoItens(g); let s=0; its.forEach(function(i){s+=orcTotalItem(i);});
     L.push([String(gi+1),g.toUpperCase(),'','','',Math.round(s*100)/100,'','','']);
     its.forEach(function(i,k){ L.push([(gi+1)+'.'+(k+1),i.item||'',i.descricao||'',i.qtde==null?'':Number(i.qtde),i.v_unit==null?'':Number(i.v_unit),
-      (i.v_unit==null||i.v_unit==='')?'':orcTotalItem(i),i.fornecedor||'',i.pago?'Pago':orcParcial(i)?'Parcial':'A pagar',orcPagoValor(i)||'',i.pago_em?orcDataBR(i.pago_em):'']); });
+      (i.v_unit==null||i.v_unit==='')?'':orcTotalItem(i),i.fornecedor||'',i.patrocinador?'Permuta ('+i.patrocinador+')':i.pago?'Pago':orcParcial(i)?'Parcial':'A pagar',orcPagoValor(i)||'',i.pago_em?orcDataBR(i.pago_em):'']); });
     L.push([]);
   });
   const t=orcTotais();
@@ -20115,8 +20168,8 @@ async function pfCarregar(){
     if(pfChave()!==pfChaveAtual) return;
     pfLinhas=(todas||[]).filter(p=>p.chave===pfChaveAtual)
       .sort((a,b)=>(a.parcela||0)-(b.parcela||0))
-      .map(p=>({id:p.id,parcela:p.parcela,vencimento:p.vencimento||'',valor:Number(p.valor)||0,pago:!!p.pago,pago_em:p.pago_em||'',obs:p.obs||'',forma:p.forma||'',conta:p.conta||''}));
-    const ref=pfLinhas.find(l=>l.forma||l.conta);
+      .map(p=>({id:p.id,parcela:p.parcela,vencimento:p.vencimento||'',valor:Number(p.valor)||0,pago:!!p.pago,pago_em:p.pago_em||'',obs:p.obs||'',forma:p.forma||'',conta:p.conta||'',permuta:ppEhPermuta(p)}));
+    const ref=pfLinhas.find(l=>!l.permuta&&(l.forma||l.conta))||pfLinhas.find(l=>l.conta);
     if(ref){ document.getElementById('pf-forma').value=ref.forma||''; document.getElementById('pf-conta').value=ref.conta||''; }
     pfPintar();
   }catch(e){ pfPintar('Rode o 03 e o 04 (pagamentos) no Supabase para lançar as parcelas aqui.'); }
@@ -20127,11 +20180,17 @@ function pfPintar(msg){
   if(msg){ box.innerHTML='<div class="pp-vz">'+patEsc(msg)+'</div>'; document.getElementById('pf-soma').textContent=''; return; }
   if(!pfLinhas.length){ box.innerHTML='<div class="pp-vz">Nenhuma parcela. Use “Gerar” acima ou “＋ Parcela”.</div>'; }
   else box.innerHTML=pfLinhas.map(function(l,i){
+    if(l.permuta) return '<div class="pp-p perm"><span class="n">'+(i+1)+'ª</span><span class="pf-perm-tag">🤝 Permuta</span>'
+      +'<label>R$<input type="number" step="0.01" min="0" value="'+l.valor+'" oninput="pfLinhas['+i+'].valor=Number(this.value)||0;pfSoma()"></label>'
+      +'<input type="text" class="pf-perm-obs" placeholder="O que a marca entrega (ex.: 2 ambulâncias)" value="'+patEsc(l.obs||'')+'" oninput="pfLinhas['+i+'].obs=this.value">'
+      +'<label class="pf-perm-ck" title="Desmarque se esta parte for paga em dinheiro"><input type="checkbox" checked onchange="pfLinhas['+i+'].permuta=this.checked;pfPintar()"> permuta</label>'
+      +'<button type="button" class="pp-del" title="Tirar parcela" onclick="pfDel('+i+')">✕</button></div>';
     return '<div class="pp-p '+(l.pago?'pago':'')+'"><span class="n">'+(i+1)+'ª</span>'
       +'<label>Vence<input type="date" value="'+patEsc(l.vencimento)+'" '+(l.pago?'disabled':'')+' onchange="pfLinhas['+i+'].vencimento=this.value"></label>'
       +'<label>R$<input type="number" step="0.01" min="0" value="'+l.valor+'" '+(l.pago?'disabled':'')+' oninput="pfLinhas['+i+'].valor=Number(this.value)||0;pfSoma()"></label>'
       +(l.pago?'<span class="st" style="color:#15803d">✓ pago '+ppDtBR(l.pago_em)+'</span>'
-              :'<button type="button" class="pp-del" title="Tirar parcela" onclick="pfDel('+i+')">✕</button>')+'</div>';
+              :'<label class="pf-perm-ck" title="Marque se esta parte vem como produto/serviço da marca (permuta)"><input type="checkbox" onchange="pfLinhas['+i+'].permuta=this.checked;pfPintar()"> permuta</label>'
+               +'<button type="button" class="pp-del" title="Tirar parcela" onclick="pfDel('+i+')">✕</button>')+'</div>';
   }).join('');
   pfSoma();
 }
@@ -20141,7 +20200,9 @@ function pfSoma(){
   document.getElementById('pf-cont').textContent=pfLinhas.length?(pfLinhas.length+(pfLinhas.length===1?' parcela':' parcelas')):'sem parcelas';
   if(!pfLinhas.length){ el.textContent=''; return; }
   const ok=Math.abs(soma-tot)<0.01;
-  el.innerHTML='Soma: <b>'+ppBRL(soma)+'</b>'+(tot?(ok?' <span style="color:#15803d">✓ bate com o valor</span>':' <span style="color:#b45309">· valor fechado '+ppBRL(tot)+'</span>'):'');
+  const perm=pfLinhas.filter(l=>l.permuta).reduce((a,l)=>a+(Number(l.valor)||0),0);
+  el.innerHTML='Soma: <b>'+ppBRL(soma)+'</b>'+(perm?' <span style="color:#6d28d9">(💵 '+ppBRL(soma-perm)+' em dinheiro + 🤝 '+ppBRL(perm)+' em permuta)</span>':'')
+    +(tot?(ok?' <span style="color:#15803d">✓ bate com o valor</span>':' <span style="color:#b45309">· valor fechado '+ppBRL(tot)+'</span>'):'');
 }
 function pfMudouCampo(){}
 function pfGerar(){
@@ -20170,6 +20231,11 @@ function pfAdd(){
   pfLinhas.push({id:'',vencimento:v,valor:falta,pago:false,pago_em:'',obs:''});
   pfPintar();
 }
+function pfAddPermuta(){
+  const falta=Math.max(0,Math.round((pfValorTotal()-pfLinhas.reduce((a,l)=>a+(Number(l.valor)||0),0))*100)/100);
+  pfLinhas.push({id:'',vencimento:document.getElementById('pt-op-previsao').value||ppHoje(),valor:falta,pago:false,pago_em:'',obs:'',permuta:true});
+  pfPintar();
+}
 function pfDel(i){ const l=pfLinhas[i]; if(l&&l.id) pfApagar.push(l.id); pfLinhas.splice(i,1); pfPintar(); }
 async function pfSalvar(){
   if(!patOportAtual) return;
@@ -20181,7 +20247,7 @@ async function pfSalvar(){
     for(let i=0;i<pfLinhas.length;i++){
       const l=pfLinhas[i];
       await rpc('pat_pag_salvar',{dados:{id:l.id||'',marca_id:marca,evento_id:ev,parcela:i+1,vencimento:l.vencimento||'',
-        valor:l.valor,pago:!!l.pago,pago_em:l.pago_em||'',obs:l.obs||'',forma:forma,conta:conta,por:(admUser&&admUser.nome)||''}});
+        valor:l.valor,pago:l.permuta?false:!!l.pago,pago_em:l.permuta?'':(l.pago_em||''),obs:l.obs||'',forma:l.permuta?'Permuta':(forma==='Permuta'?'':forma),conta:l.permuta?'':conta,por:(admUser&&admUser.nome)||''}});
     }
     pfApagar=[];
   }catch(e){ alert('O fechamento foi salvo, mas as parcelas não: '+(e.message||'')+'\nJá rodou o 04_pagamento_forma_conta.sql?'); }
@@ -20195,6 +20261,7 @@ let ppPags=[], ppFech=[], ppFiltroAtual='todos', ppMontado=false;
 function ppBRL(v){ return (Number(v)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); }
 function ppHoje(){ const d=new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,10); }
 function ppDtBR(d){ return d?String(d).slice(0,10).split('-').reverse().join('/'):''; }
+function ppEhPermuta(p){ return String((p&&p.forma)||'').trim().toLowerCase()==='permuta'; }
 function ppStatus(p){
   if(p.pago) return 'pago';
   if(p.vencimento&&p.vencimento<ppHoje()) return 'atraso';
@@ -20274,12 +20341,14 @@ function ppFiltro(f){
 function ppResumoFech(f){
   if(f.historico) return {ps:[],pago:f.valor,parc:0,base:f.valor,aberto:0,atr:[],atrValor:0,quitado:true};
   const ps=ppPags.filter(p=>p.chave===f.chave);
-  const pago=ps.filter(p=>p.pago).reduce((a,p)=>a+(Number(p.valor)||0),0);
+  /* permuta: parte do contrato que a marca entrega em produto/serviço — conta no fechado, mas não é dinheiro a receber */
+  const perm=ps.filter(ppEhPermuta).reduce((a,p)=>a+(Number(p.valor)||0),0);
+  const pago=ps.filter(p=>p.pago&&!ppEhPermuta(p)).reduce((a,p)=>a+(Number(p.valor)||0),0);
   const parc=ps.reduce((a,p)=>a+(Number(p.valor)||0),0);
-  const atr=ps.filter(p=>ppStatus(p)==='atraso');
+  const atr=ps.filter(p=>!ppEhPermuta(p)&&ppStatus(p)==='atraso');
   const base=f.valor||parc;
-  return {ps:ps,pago:pago,parc:parc,base:base,aberto:Math.max(0,base-pago),atr:atr,
-    atrValor:atr.reduce((a,p)=>a+(Number(p.valor)||0),0),quitado:base>0&&pago>=base-0.009};
+  return {ps:ps,pago:pago,perm:perm,parc:parc,base:base,aberto:Math.max(0,base-perm-pago),atr:atr,
+    atrValor:atr.reduce((a,p)=>a+(Number(p.valor)||0),0),quitado:base>0&&pago+perm>=base-0.009};
 }
 function ppPassa(f,r){
   const F=ppFiltroAtual;
@@ -20310,12 +20379,12 @@ function ppRender(){
   const el=document.getElementById('pp-lista'); if(!el) return;
   const q=(document.getElementById('pp-busca').value||'').trim().toLowerCase();
   /* KPIs gerais */
-  let tFech=0,tPago=0,tAtr=0,nAtr=0,nSem=0;
-  FS.forEach(f=>{ const r=ppResumoFech(f); tFech+=r.base; tPago+=r.pago; tAtr+=r.atrValor; nAtr+=r.atr.length; if(!r.ps.length&&!f.historico)nSem++; });
+  let tFech=0,tPago=0,tAtr=0,nAtr=0,nSem=0,tPerm=0;
+  FS.forEach(f=>{ const r=ppResumoFech(f); tFech+=r.base; tPago+=r.pago; tPerm+=r.perm||0; tAtr+=r.atrValor; nAtr+=r.atr.length; if(!r.ps.length&&!f.historico)nSem++; });
   document.getElementById('pp-kpis').innerHTML=
-     '<div class="pp-kpi" style="--c:#2a2520"><span>Total fechado</span><b>'+ppBRL(tFech)+'</b><small>'+FS.length+' fechamento(s)'+(ppAnoSel()?' em '+ppAnoSel():' · todos os anos')+'</small></div>'
+     '<div class="pp-kpi" style="--c:#2a2520"><span>Total fechado</span><b>'+ppBRL(tFech)+'</b><small>'+FS.length+' fechamento(s)'+(ppAnoSel()?' em '+ppAnoSel():' · todos os anos')+(tPerm?' · 🤝 '+ppBRL(tPerm)+' em permuta':'')+'</small></div>'
     +'<div class="pp-kpi" style="--c:#16a34a"><span>Recebido</span><b>'+ppBRL(tPago)+'</b><small>'+(tFech?Math.round(tPago/tFech*100):0)+'% do total</small></div>'
-    +'<div class="pp-kpi" style="--c:#2563eb"><span>A receber</span><b>'+ppBRL(Math.max(0,tFech-tPago))+'</b><small>&nbsp;</small></div>'
+    +'<div class="pp-kpi" style="--c:#2563eb"><span>A receber</span><b>'+ppBRL(Math.max(0,tFech-tPerm-tPago))+'</b><small>'+(tPerm?'só dinheiro (sem permuta)':'&nbsp;')+'</small></div>'
     +'<div class="pp-kpi" style="--c:#dc2626"><span>Atrasado</span><b>'+ppBRL(tAtr)+'</b><small>'+nAtr+' parcela(s) vencida(s)</small></div>'
     +'<div class="pp-kpi" style="--c:#d97706"><span>Sem parcelas</span><b>'+nSem+'</b><small>fechamento(s) sem datas</small></div>';
   /* seletor de evento */
@@ -20346,8 +20415,8 @@ function ppRender(){
         ||String(a.data||'9999').localeCompare(String(b.data||'9999')));
     if(!fs.length) return;
     n++;
-    let eF=0,eP=0,eA=0; E.fs.forEach(f=>{ const r=ppResumoFech(f); eF+=r.base; eP+=r.pago; eA+=r.atrValor; });
-    const pct=eF?Math.min(100,Math.round(eP/eF*100)):0;
+    let eF=0,eP=0,eA=0,eM=0; E.fs.forEach(f=>{ const r=ppResumoFech(f); eF+=r.base; eP+=r.pago; eA+=r.atrValor; eM+=r.perm||0; });
+    const pct=eF?Math.min(100,Math.round((eP+eM)/eF*100)):0;
     let dt='<div class="lk-dt" style="font-size:18px;padding:8px 0;">📅</div>';
     if(E.data){ const pp=E.data.split('-'); dt='<div class="lk-dt"><b>'+pp[2]+'</b><span>'+LNK_MES[parseInt(pp[1],10)-1]+'/'+pp[0].slice(2)+'</span></div>'; }
     const fech=ppRecolhidos.indexOf(String(E.id))>-1;
@@ -20357,7 +20426,8 @@ function ppRender(){
             return nm+(nm===1?' marca':' marcas')+' · '+ne+(ne===1?' evento':' eventos')+' · somado de cada evento'; })()
         :(E.fs.every(f=>f.historico)?'valor lançado no Calendário':E.fs.length+(E.fs.length===1?' marca fechada':' marcas fechadas')))+' · '+pct+'% recebido</small></div>'
       +'<div class="pp-tot"><div><span>Fechado</span><b>'+ppBRL(eF)+'</b></div><div><span>Recebido</span><b style="color:#16a34a">'+ppBRL(eP)+'</b></div>'
-      +'<div><span>A receber</span><b style="color:#2563eb">'+ppBRL(Math.max(0,eF-eP))+'</b></div>'
+      +(eM?'<div><span>🤝 Permuta</span><b style="color:#6d28d9">'+ppBRL(eM)+'</b></div>':'')
+      +'<div><span>A receber</span><b style="color:#2563eb">'+ppBRL(Math.max(0,eF-eM-eP))+'</b></div>'
       +(eA?'<div><span>Atrasado</span><b style="color:#dc2626">'+ppBRL(eA)+'</b></div>':'')+'</div></div>'
       +'<div class="pp-tab-wrap"><table class="pp-t"><colgroup><col style="width:19%"><col style="width:11%"><col style="width:42%"><col style="width:9%"><col style="width:9%"><col style="width:10%"></colgroup><thead><tr><th>Empresa</th><th class="r">Valor fechado</th><th>Parcelas — marque ✓ quando pagar</th><th class="r">Recebido</th><th class="r">Falta</th><th>Situação</th></tr></thead><tbody>';
     fs.forEach(function(f){ h+=ppLinhaHtml(f,E.pac); });
@@ -20409,6 +20479,10 @@ function ppLinhaHtml(f,agrupado){
   let parc='';
   r.ps.slice().sort((a,b)=>(a.parcela||0)-(b.parcela||0)||String(a.vencimento||'').localeCompare(String(b.vencimento||''))).forEach(function(p){
     const st=ppStatus(p), id=jsAttr(p.id);
+    if(ppEhPermuta(p)){ parc+='<div class="pp-p perm"><span class="pf-perm-tag">🤝</span><span class="n">'+(p.parcela||1)+'ª</span>'
+      +'<label>R$<input type="number" step="0.01" min="0" value="'+(Number(p.valor)||0)+'" onchange="ppCampo(\''+id+'\',\'valor\',this.value)"></label>'
+      +'<input type="text" class="pf-perm-obs" placeholder="O que a marca entrega" value="'+patEsc(p.obs||'')+'" onchange="ppCampo(\''+id+'\',\'obs\',this.value)">'
+      +'<span class="st">permuta</span><button class="pp-del" title="Excluir" onclick="ppExcluir(\''+id+'\')">✕</button></div>'; return; }
     parc+='<div class="pp-p '+st+'">'
       +'<input type="checkbox" title="Pago?" '+(p.pago?'checked':'')+' onchange="ppMarcarPago(\''+id+'\',this.checked)">'
       +'<span class="n">'+(p.parcela||1)+'ª</span>'
@@ -20425,11 +20499,11 @@ function ppLinhaHtml(f,agrupado){
       +(agrupado&&f.via?'<small class="pp-via-ev">📍 '+patEsc(f.evento)+(f.data?' · '+ppDtBR(f.data):'')+'</small>':'')
       +(!agrupado&&f.via?'<small class="pp-via">via '+patEsc(String(f.via.nome).replace(/^\W+\s*/,''))+'</small>':'')
       +(f.pacoteAntigo?'<small class="pp-via">lançado no pacote</small>':'')+'</div></div>'
-    +(function(){ const ref=r.ps.find(p=>p.forma||p.conta); return ref?'<div class="pp-fc">'+(ref.forma?'<span>'+patEsc(ref.forma)+'</span>':'')+(ref.conta?'<span>🏦 '+patEsc(ref.conta)+'</span>':'')+'</div>'
+    +(function(){ const ref=r.ps.find(p=>!ppEhPermuta(p)&&(p.forma||p.conta))||r.ps.find(p=>p.forma||p.conta); return ref?'<div class="pp-fc">'+(ref.forma?'<span>'+patEsc(ref.forma)+'</span>':'')+(ref.conta?'<span>🏦 '+patEsc(ref.conta)+'</span>':'')+'</div>'
       :(r.ps.length?'<div class="pp-fc"><span class="vz">forma/conta não informadas</span></div>':''); })()+'</td>'
     +'<td class="r"><b>'+ppBRL(f.valor)+'</b></td>'
     +'<td class="pp-parc">'+parc+'</td>'
-    +'<td class="r" style="color:#16a34a;font-weight:700;">'+ppBRL(r.pago)+'</td>'
+    +'<td class="r" style="color:#16a34a;font-weight:700;">'+ppBRL(r.pago)+(r.perm?'<small class="pp-perm-s">+ 🤝 '+ppBRL(r.perm)+' permuta</small>':'')+'</td>'
     +'<td class="r" style="color:#2563eb;font-weight:700;">'+ppBRL(r.aberto)+'</td>'
     +'<td>'+sit+'</td></tr>';
 }
@@ -22044,7 +22118,7 @@ document.addEventListener('DOMContentLoaded',function(){
         <input type="date" id="pf-d1"><button type="button" class="mkt-btn sm" onclick="pfGerar()">Gerar</button>
       </div>
       <div id="pf-lista"></div>
-      <div class="pf-rod"><button type="button" class="pp-mini" onclick="pfAdd()">＋ Parcela</button><span id="pf-soma"></span></div>
+      <div class="pf-rod"><button type="button" class="pp-mini" onclick="pfAdd()">＋ Parcela</button><button type="button" class="pp-mini pf-mini-perm" onclick="pfAddPermuta()" title="Parte do valor que a marca entrega em produto/serviço (ex.: ambulâncias). Não entra no &quot;a receber&quot;.">＋ 🤝 Permuta</button><span id="pf-soma"></span></div>
     </div>
     <div class="pt-ent" id="pt-op-social" style="display:none;">
       <div class="pt-ent-hd">
@@ -22237,6 +22311,16 @@ document.addEventListener('DOMContentLoaded',function(){
             <button class="mkt-btn" onclick="orcPgGravar('parcial')">Salvar valor pago</button>
             <button class="mkt-btn" id="opg-zerar" onclick="document.getElementById('opg-valor').value='0';orcPgGravar('parcial')" style="color:#dc2626;">Desmarcar pagamento</button>
             <button class="mkt-btn" onclick="orcPgFechar()" style="margin-left:auto;">Cancelar</button>
+          </div>
+          <div class="opg-perm">
+            <div class="opg-perm-t">🤝 Dado por patrocinador (permuta)</div>
+            <div class="opg-perm-d">Quando a marca entrega este item no lugar de parte da verba. O custo continua no orçamento e já conta como pago.</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <input id="opg-perm-marca" list="opg-perm-dl" placeholder="Qual patrocinador? (ex.: Unimed)" style="flex:1 1 180px;">
+              <datalist id="opg-perm-dl"></datalist>
+              <button class="mkt-btn" id="opg-perm-on" onclick="orcPgPermuta(true)">🤝 Marcar como permuta</button>
+              <button class="mkt-btn" id="opg-perm-tirar" onclick="orcPgPermuta(false)" style="color:#dc2626;">Tirar permuta</button>
+            </div>
           </div>
           <div class="form-feedback" id="opg-msg" style="color:#dc2626;"></div>
         </div>
