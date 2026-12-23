@@ -14133,7 +14133,12 @@ function dirCalc(ev){
   const fotoVal = Number(ex.meta_ticket) || 0;
   const fotoPct = Number(ex.real_ticket) || 0;
   const cashPct = Number(ex.custo_previsto) || 0;
-  const fotoRec = projQ * fotoVal * fotoPct / 100;
+  /* prova realizada com venda lida da Fotop (linha "fotop:<id>": custo_real = receita da JBX,
+     real_inscritos = fotos, meta_inscritos = vídeos): vale o real no lugar da projeção */
+  const fx = dirD['fotop:' + id] || {};
+  const fotoReal = fechado && dirN(fx.custo_real) !== null ? Number(fx.custo_real) : null;
+  const fotoProj = projQ * fotoVal * fotoPct / 100;
+  const fotoRec = fotoReal !== null ? fotoReal : fotoProj;
   const cashBase = contrato ? ((fechado && insTicketReal !== null) ? insTicketReal : insTicketMeta) : projInsR;
   const cashRec = cashBase * cashPct / 100;
   const projEnt = projInsR + projPat + fotoRec + cashRec;
@@ -14160,7 +14165,7 @@ function dirCalc(ev){
     metaEnt:metaEnt, nfM:nfM, despM:despM, resM:resM,
     projQ:projQ, projEnt:projEnt, projNF:projNF, projCusto:projCusto, projDesp:projDesp, projRes:projRes,
     recAtl:recAtl, aliqPct:aliqPct, projInsR:projInsR, projPat:projPat,
-    fotoVal:fotoVal, fotoPct:fotoPct, fotoRec:fotoRec, cashPct:cashPct, cashRec:cashRec, cashBase:cashBase, contrato:contrato};
+    fotoVal:fotoVal, fotoPct:fotoPct, fotoRec:fotoRec, fotoReal:fotoReal, fotoProj:fotoProj, fotoQtd:Number(fx.real_inscritos) || 0, fotoVid:Number(fx.meta_inscritos) || 0, fotoEm:fx.atualizado_em || '', cashPct:cashPct, cashRec:cashRec, cashBase:cashBase, contrato:contrato};
 }
 
 /* ── alíquota da NF por evento ──
@@ -14363,7 +14368,7 @@ function dirLinhaHTML(c, leitura){
       '<td class="prs" title="' + (c.prosp ? 'Simulação: ' + dirR(c.prosp) + ' − NF ' + dirR(c.prospNF) + ' = ' + dirR(c.prosp - c.prospNF) + ' líquido' : 'Nada na simulação de prospecção') + '">' + (c.prosp ? '<b>' + dirR(c.prosp) + '</b><small>NF −' + dirR(c.prospNF) + '</small>' : '<span class="nd">—</span>') + '</td>' +
       (leitura ? '<td>' + (c.fotoVal ? dirR2(c.fotoVal) : '<span class="nd">—</span>') + '</td>' : '<td class="aliq" onclick="event.stopPropagation()">R$ ' + dirInpExtra(c.id, 'foto_val', c.fotoVal, 50) + '</td>') +
       (leitura ? '<td>' + (c.fotoPct ? dirAliqTxt(c.fotoPct) + '%' : '<span class="nd">—</span>') + '</td>' : '<td class="aliq" onclick="event.stopPropagation()">' + dirInpExtra(c.id, 'foto_pct', c.fotoPct, 34) + '%</td>') +
-      '<td>' + (c.fotoRec ? '<b>' + dirR(c.fotoRec) + '</b><small>' + fmt(q) + ' insc.</small>' : '<span class="nd">—</span>') + '</td>' +
+      '<td' + (c.fotoReal !== null ? ' title="Venda real na Fotop: ' + fmt(c.fotoQtd) + ' fotos e ' + fmt(c.fotoVid) + ' vídeos · projetado era ' + dirR(c.fotoProj) + (c.fotoEm ? ' · lido em ' + new Date(c.fotoEm).toLocaleDateString('pt-BR') : '') + '"' : '') + '>' + (c.fotoReal !== null ? '<b>' + dirR(c.fotoRec) + '</b><small>real Fotop</small>' : c.fotoRec ? '<b>' + dirR(c.fotoRec) + '</b><small>' + fmt(q) + ' insc.</small>' : '<span class="nd">—</span>') + '</td>' +
       (leitura ? '<td>' + (c.cashPct ? dirAliqTxt(c.cashPct) + '%' : '<span class="nd">—</span>') + '</td>' : '<td class="aliq" onclick="event.stopPropagation()">' + dirInpExtra(c.id, 'cash_pct', c.cashPct, 34) + '%</td>') +
       '<td>' + (c.cashRec ? '<b>' + dirR(c.cashRec) + '</b><small>sobre ' + dirR(c.cashBase) + '</small>' : '<span class="nd">—</span>') + '</td>' +
       '<td class="rec" title="' + recTit + '">' + (c.projEnt ? '<b>' + dirR(c.projEnt) + '</b>' + (q ? '<small>' + dirR2(c.recAtl) + ' por atleta</small>' : '') : '<span class="nd">—</span>') + '</td>' +
@@ -14434,7 +14439,7 @@ function dirRender(){
     h += '<div class="empty-state">Nenhum evento do Calendário neste período.</div>';
     el.innerHTML = h; dirGraficos([]); return;
   }
-  h += '<div class="dir-leg">Clique no evento para lançar metas, realizado e o custo por atleta. A <b>NF</b> é a alíquota do evento sobre a meta de patrocínio. <b>FOTOP</b> = inscritos × valor × %. <b>Cashback</b> = % sobre o faturamento de inscrições. <b>Projetado (meta)</b> = meta nos eventos futuros, real nos que já aconteceram. <b style="color:#c2410c">Prospecção</b> = patrocínio extra da simulação do Resumo de cotas (eventos futuros); <b style="color:#c2410c">c/ prospecção</b> = projetado trocando a meta de patrocínio por captado + prospecção quando isso passa da meta (com a NF sobre esse total); se não passar, fica igual ao projetado. <b style="color:#1d4ed8">Só captado</b> = projetado considerando de patrocínio apenas o que já foi captado (NF sobre o captado); inscrições, FOTOP e cashback iguais.</div>';
+  h += '<div class="dir-leg">Clique no evento para lançar metas, realizado e o custo por atleta. A <b>NF</b> é a alíquota do evento sobre a meta de patrocínio. <b>FOTOP</b> = inscritos × valor × %; nas provas realizadas, a venda <b>real</b> lida da Fotop. <b>Cashback</b> = % sobre o faturamento de inscrições. <b>Projetado (meta)</b> = meta nos eventos futuros, real nos que já aconteceram. <b style="color:#c2410c">Prospecção</b> = patrocínio extra da simulação do Resumo de cotas (eventos futuros); <b style="color:#c2410c">c/ prospecção</b> = projetado trocando a meta de patrocínio por captado + prospecção quando isso passa da meta (com a NF sobre esse total); se não passar, fica igual ao projetado. <b style="color:#1d4ed8">Só captado</b> = projetado considerando de patrocínio apenas o que já foi captado (NF sobre o captado); inscrições, FOTOP e cashback iguais.</div>';
   h += '<div class="dir-wrap"><table class="dir-t"><thead>' + dirTheadHTML() + '<tbody>';
   L.forEach(function(c){ h += dirLinhaHTML(c); });
   h += '</tbody><tfoot><tr><td class="dir-c1">Total ' + (dirAno === 'todos' ? 'geral' : dirAno) + '<div class="cd">' + L.length + ' eventos</div></td>' +
